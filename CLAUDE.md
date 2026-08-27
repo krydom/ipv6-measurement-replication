@@ -59,6 +59,16 @@ Tranco top-100k 域名 + DNS 解析结果，三次快照（2024-11-15 / 2025-04-
 原论文关键数字（对照基线）：首页 AAAA 42.4%，full 12.6%，partial 29.8%，损耗 16.8%，
 只查 AAAA 不测连通，vantage 美国西部。
 
+## 4.5 测量机（2026-08-28 就绪）
+
+- **日本 vantage = ConoHa VPS**：`measure@163.44.119.182`（密钥登录，密码已禁用），
+  Ubuntu 24.04 / 6C / 12GB，原生 IPv6 `2400:8500:2002:3320:163:44:119:182`，
+  **AS58791 GMO Internet**（geo 库标 Osaka，以面板所选机房为准）→ 这些进 meta.json。
+  仓库在 `~/ipv6-measurement-replication`，venv `.venv` 已装 playwright+dnspython+Chromium。
+  同步用 deploy key `git pull`。长任务一律 tmux。
+- 本机 WSL：宿主无 IPv6，只用于开发与 IPv4 调试（§5.1 的 fallback 路线）。
+- pilot 前待办：给 VPS IP 设反向 DNS + 80 端口挂测量说明页（研究目的/联系方式/opt-out）。
+
 ## 5. 本环境首要任务（按序）
 
 1. **环境自检（先做，失败则后面全部无意义）**：`curl -6 https://www.google.com -sI | head -1`
