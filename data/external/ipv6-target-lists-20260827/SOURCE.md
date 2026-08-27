@@ -16,10 +16,12 @@
 | `report/`, `docs/` | `docs/dataset/` | ✅ |
 | `scripts/` | `code/dataset/` | ✅ |
 | `CLAUDE.md` | 仓库根 `CLAUDE.md`（已适配路径） | ✅ |
-| `dataset/`, `sources/`, `intermediate/` | 本目录 | ❌（gitignore，本文件与 README 除外） |
+| `dataset/`, `sources/`, `intermediate/` | 本目录 | ✅ 临时（2026-08-28 起） |
 
-本目录数据不入 Git，**请另行备份**（可由 `code/dataset/` 脚本 + CrUX/Chinaz 快照复现，
-复现步骤见 `docs/dataset/ipv6_dataset_report.md` 及本目录 `README.md`）。
+本目录数据在**私有仓库期间临时入库**以便合作者同步（2026-08-28 决定）；
+**公开仓库前需移除并用 `git filter-repo` 清理历史**（或另开公开仓库）。
+数据亦可由 `code/dataset/` 脚本 + CrUX/Chinaz 快照复现
+（复现步骤见 `docs/dataset/ipv6_dataset_report.md` 及本目录 `README.md`）。
 
 ## 文件清单
 

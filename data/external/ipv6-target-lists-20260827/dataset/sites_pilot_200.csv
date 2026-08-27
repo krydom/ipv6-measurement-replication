@@ -1,0 +1,201 @@
+domain,country,in_country_pos,crux_country_bucket,crux_global_bucket,n_origins_top_bucket,classification_method,evidence,flags
+yahoo.co.jp,Japan,1,1000,1000,26,manual_curated,curated dictionary,cc_variant_of_global
+rakuten.co.jp,Japan,2,1000,1000,25,manual_curated,curated dictionary,
+docomo.ne.jp,Japan,3,1000,1000,23,ccTLD,.ne.jp,
+mbga.jp,Japan,4,1000,1000,11,ccTLD,.jp,
+dmm.co.jp,Japan,5,1000,1000,9,manual_curated,curated dictionary,
+gree-pf.net,Japan,6,1000,1000,9,target_market_crux,crux only in: jp(1000),
+auone.jp,Japan,7,1000,5000,9,ccTLD,.jp,
+benesse.ne.jp,Japan,8,1000,5000,6,ccTLD,.ne.jp,
+nicovideo.jp,Japan,9,1000,5000,6,manual_curated,curated dictionary,
+sbisec.co.jp,Japan,10,1000,5000,6,ccTLD,.co.jp,
+japanpost.jp,Japan,11,1000,5000,5,ccTLD,.jp,government
+sengokuixa.jp,Japan,12,1000,5000,5,ccTLD,.jp,
+amazon.co.jp,Japan,13,1000,1000,4,manual_curated,curated dictionary,cc_variant_of_global
+ameba.jp,Japan,14,1000,1000,4,ccTLD,.jp,
+gree-apps.net,Japan,15,1000,1000,4,target_market_crux,crux only in: jp(1000),
+dmm.com,Japan,16,1000,5000,4,manual_curated,curated dictionary,
+pia.jp,Japan,17,1000,5000,4,ccTLD,.jp,
+kuronekoyamato.co.jp,Japan,18,1000,5000,4,ccTLD,.co.jp,
+ib-game.jp,Japan,19,1000,5000,4,ccTLD,.jp,
+monex.co.jp,Japan,20,1000,10000,4,ccTLD,.co.jp,
+qq.com,China,1,1000,5000,17,manual_curated,curated dictionary,
+baidu.com,China,2,1000,5000,15,manual_curated,curated dictionary,
+feishu.cn,China,3,1000,50000,14,manual_curated,curated dictionary,
+taobao.com,China,4,1000,10000,9,manual_curated,curated dictionary,
+alibaba.com,China,5,1000,1000,8,manual_curated,curated dictionary,
+bilibili.com,China,6,1000,1000,7,manual_curated,curated dictionary,
+aliyun.com,China,7,1000,50000,7,manual_curated,curated dictionary,
+mioffice.cn,China,8,1000,500000,7,ccTLD,.cn,
+jd.com,China,9,1000,50000,6,manual_curated,curated dictionary,
+douban.com,China,10,1000,10000,5,manual_curated,curated dictionary,
+163.com,China,11,1000,50000,5,manual_curated,curated dictionary,
+temu.com,China,12,1000,1000,4,manual_curated,curated dictionary,
+baidu-int.com,China,13,1000,50000,4,target_market_crux,"crux only in: cn(1000),jp(50000),us(5000)",needs_review
+xiaohongshu.com,China,14,1000,5000,3,manual_curated,curated dictionary,
+douyin.com,China,15,1000,10000,3,manual_curated,curated dictionary,
+xiaomi.com,China,16,1000,50000,3,manual_curated,curated dictionary,
+chsi.com.cn,China,17,1000,50000,3,ccTLD,.com.cn,
+shopee.io,China,18,1000,500000,3,target_market_crux,crux only in: cn(1000),
+zhihu.com,China,19,1000,5000,2,manual_curated,curated dictionary,
+eastmoney.com,China,20,1000,50000,2,manual_curated,curated dictionary,
+naver.com,Korea,1,1000,1000,58,manual_curated,curated dictionary,
+coupang.com,Korea,2,1000,1000,12,manual_curated,curated dictionary,
+kakao.com,Korea,3,1000,5000,11,manual_curated,curated dictionary,
+daum.net,Korea,4,1000,1000,10,manual_curated,curated dictionary,
+xbbg.tv,Korea,5,1000,50000,9,target_market_crux,"crux only in: jp(100000),kr(1000),us(500000)",needs_review
+dcinside.com,Korea,6,1000,1000,7,manual_curated,curated dictionary,
+inven.co.kr,Korea,7,1000,1000,4,manual_curated,curated dictionary,
+ruliweb.com,Korea,8,1000,1000,4,manual_curated,curated dictionary,
+gmarket.co.kr,Korea,9,1000,5000,4,manual_curated,curated dictionary,
+chosun.com,Korea,10,1000,5000,4,manual_curated,curated dictionary,
+donga.com,Korea,11,1000,1000,3,manual_curated,curated dictionary,
+ppomppu.co.kr,Korea,12,1000,1000,3,ccTLD,.co.kr,
+dhlottery.co.kr,Korea,13,1000,5000,3,ccTLD,.co.kr,
+saramin.co.kr,Korea,14,1000,10000,3,ccTLD,.co.kr,
+khan.co.kr,Korea,15,1000,10000,3,ccTLD,.co.kr,
+filejo.com,Korea,16,1000,10000,3,target_market_crux,"crux only in: jp(100000),kr(1000),us(500000)",needs_review
+11st.co.kr,Korea,17,1000,50000,3,ccTLD,.co.kr,
+danawa.com,Korea,18,1000,50000,3,manual_curated,curated dictionary,
+pdpop.com,Korea,19,1000,50000,3,target_market_crux,"crux only in: jp(100000),kr(1000),us(500000)",needs_review
+ddal.xyz,Korea,20,1000,50000,3,target_market_crux,"crux only in: jp(500000),kr(1000),us(500000)",needs_review
+google.com,USA,1,1000,1000,30,manual_curated,curated dictionary,
+yahoo.com,USA,2,1000,1000,10,manual_curated,curated dictionary,
+facebook.com,USA,3,1000,1000,5,manual_curated,curated dictionary,
+youtube.com,USA,4,1000,1000,5,manual_curated,curated dictionary,
+amazon.com,USA,5,1000,1000,4,manual_curated,curated dictionary,
+apple.com,USA,6,1000,1000,4,manual_curated,curated dictionary,
+ebay.com,USA,7,1000,1000,4,manual_curated,curated dictionary,
+usps.com,USA,8,1000,1000,4,manual_curated,curated dictionary,government
+indeed.com,USA,9,1000,1000,3,manual_curated,curated dictionary,
+walmart.com,USA,10,1000,1000,3,manual_curated,curated dictionary,
+weather.gov,USA,11,1000,5000,3,ccTLD,US-specific TLD .gov,government
+uscis.gov,USA,12,1000,10000,3,ccTLD,US-specific TLD .gov,government
+microsoft.com,USA,13,1000,1000,2,manual_curated,curated dictionary,
+wikipedia.org,USA,14,1000,1000,2,manual_curated,curated dictionary,
+archive.org,USA,15,1000,1000,2,manual_curated,curated dictionary,
+ups.com,USA,16,1000,1000,2,manual_curated,curated dictionary,
+nytimes.com,USA,17,1000,1000,2,manual_curated,curated dictionary,
+espn.com,USA,18,1000,1000,2,manual_curated,curated dictionary,
+roblox.com,USA,19,1000,1000,2,manual_curated,curated dictionary,
+reddit.com,USA,20,1000,1000,2,manual_curated,curated dictionary,
+t-online.de,Germany,1,1000,1000,5,manual_curated,curated dictionary,
+bild.de,Germany,2,1000,1000,5,manual_curated,curated dictionary,
+mobile.de,Germany,3,1000,5000,4,manual_curated,curated dictionary,
+ebay.de,Germany,4,1000,1000,3,ccTLD,.de,cc_variant_of_global
+markt.de,Germany,5,1000,1000,3,ccTLD,.de,
+arbeitsagentur.de,Germany,6,1000,5000,3,ccTLD,.de,
+vodafone.de,Germany,7,1000,10000,3,manual_curated,curated dictionary,
+rtl.de,Germany,8,1000,10000,3,manual_curated,curated dictionary,
+check24.de,Germany,9,1000,50000,3,manual_curated,curated dictionary,
+amazon.de,Germany,10,1000,1000,2,ccTLD,.de,cc_variant_of_global
+otto.de,Germany,11,1000,1000,2,manual_curated,curated dictionary,
+kleinanzeigen.de,Germany,12,1000,1000,2,manual_curated,curated dictionary,
+ladies.de,Germany,13,1000,1000,2,ccTLD,.de,adult_suspect
+zalando.de,Germany,14,1000,1000,2,manual_curated,curated dictionary,
+telekom.de,Germany,15,1000,5000,2,manual_curated,curated dictionary,
+gmx.net,Germany,16,1000,5000,2,manual_curated,curated dictionary,
+immobilienscout24.de,Germany,17,1000,5000,2,manual_curated,curated dictionary,
+comdirect.de,Germany,18,1000,5000,2,ccTLD,.de,
+bahn.de,Germany,19,1000,5000,2,manual_curated,curated dictionary,
+dhl.de,Germany,20,1000,5000,2,manual_curated,curated dictionary,
+karnataka.gov.in,India,1,1000,1000,13,ccTLD,.gov.in,government
+bihar.gov.in,India,2,1000,1000,9,ccTLD,.gov.in,government
+sbi.bank.in,India,3,1000,1000,7,ccTLD,.bank.in,
+mp.gov.in,India,4,1000,1000,6,ccTLD,.gov.in,government
+dord.gov.in,India,5,1000,1000,6,ccTLD,.gov.in,government
+wb.gov.in,India,6,1000,1000,5,ccTLD,.gov.in,government
+parivahan.gov.in,India,7,1000,1000,5,ccTLD,.gov.in,government
+tn.gov.in,India,8,1000,5000,5,ccTLD,.gov.in,government
+rajasthan.gov.in,India,9,1000,1000,4,ccTLD,.gov.in,government
+up.gov.in,India,10,1000,1000,4,ccTLD,.gov.in,government
+gst.gov.in,India,11,1000,1000,4,ccTLD,.gov.in,government
+epfindia.gov.in,India,12,1000,1000,4,ccTLD,.gov.in,government
+gujarat.gov.in,India,13,1000,5000,4,ccTLD,.gov.in,government
+up.nic.in,India,14,1000,5000,4,ccTLD,.nic.in,government
+digilocker.gov.in,India,15,1000,5000,4,ccTLD,.gov.in,government
+indianrail.gov.in,India,16,1000,1000,3,ccTLD,.gov.in,government
+eci.gov.in,India,17,1000,1000,3,ccTLD,.gov.in,government
+uidai.gov.in,India,18,1000,1000,3,ccTLD,.gov.in,government
+kerala.gov.in,India,19,1000,5000,3,ccTLD,.gov.in,government
+samarth.edu.in,India,20,1000,5000,3,ccTLD,.edu.in,
+orange.fr,France,1,1000,5000,11,manual_curated,curated dictionary,
+ouest-france.fr,France,2,1000,1000,9,manual_curated,curated dictionary,
+free.fr,France,3,1000,5000,6,manual_curated,curated dictionary,
+lefigaro.fr,France,4,1000,1000,5,manual_curated,curated dictionary,
+impots.gouv.fr,France,5,1000,5000,5,manual_curated,curated dictionary,government
+ameli.fr,France,6,1000,5000,4,manual_curated,curated dictionary,government
+interieur.gouv.fr,France,7,1000,50000,4,ccTLD,.gouv.fr,government
+cdiscount.com,France,8,1000,1000,3,manual_curated,curated dictionary,
+franceinfo.fr,France,9,1000,1000,3,manual_curated,curated dictionary,
+bfmtv.com,France,10,1000,1000,3,manual_curated,curated dictionary,
+credit-agricole.fr,France,11,1000,5000,3,manual_curated,curated dictionary,
+laposte.fr,France,12,1000,5000,3,manual_curated,curated dictionary,
+20minutes.fr,France,13,1000,5000,3,ccTLD,.fr,
+journaldesfemmes.fr,France,14,1000,5000,3,ccTLD,.fr,
+maxifoot.fr,France,15,1000,5000,3,ccTLD,.fr,
+leclercdrive.fr,France,16,1000,50000,3,ccTLD,.fr,
+urssaf.fr,France,17,1000,50000,3,ccTLD,.fr,
+amazon.fr,France,18,1000,1000,2,ccTLD,.fr,cc_variant_of_global
+leparisien.fr,France,19,1000,1000,2,ccTLD,.fr,
+ladepeche.fr,France,20,1000,1000,2,ccTLD,.fr,
+agenziaentrate.gov.it,Italy,1,1000,5000,9,manual_curated,curated dictionary,government
+corriere.it,Italy,2,1000,1000,8,manual_curated,curated dictionary,
+repubblica.it,Italy,3,1000,1000,7,manual_curated,curated dictionary,
+mediaset.it,Italy,4,1000,5000,4,manual_curated,curated dictionary,
+virgilio.it,Italy,5,1000,10000,4,manual_curated,curated dictionary,
+everyeye.it,Italy,6,1000,50000,4,ccTLD,.it,
+poste.it,Italy,7,1000,1000,3,manual_curated,curated dictionary,government
+subito.it,Italy,8,1000,1000,3,manual_curated,curated dictionary,
+inps.it,Italy,9,1000,1000,3,manual_curated,curated dictionary,government
+tim.it,Italy,10,1000,5000,3,manual_curated,curated dictionary,
+interno.gov.it,Italy,11,1000,5000,3,ccTLD,.gov.it,government
+snai.it,Italy,12,1000,5000,3,ccTLD,.it,
+giallozafferano.it,Italy,13,1000,5000,3,manual_curated,curated dictionary,
+aruba.it,Italy,14,1000,10000,3,ccTLD,.it,
+vivaticket.it,Italy,15,1000,50000,3,ccTLD,.it,
+istruzione.it,Italy,16,1000,50000,3,ccTLD,.it,
+lavoro.gov.it,Italy,17,1000,50000,3,ccTLD,.gov.it,government
+amazon.it,Italy,18,1000,1000,2,ccTLD,.it,cc_variant_of_global
+gazzetta.it,Italy,19,1000,1000,2,manual_curated,curated dictionary,
+immobiliare.it,Italy,20,1000,1000,2,manual_curated,curated dictionary,
+ebay.co.uk,UK,1,1000,1000,3,ccTLD,.co.uk,cc_variant_of_global
+sky.com,UK,2,1000,5000,3,manual_curated,curated dictionary,
+account.gov.uk,UK,3,1000,5000,3,ccTLD,.gov.uk,government
+lloydsbank.co.uk,UK,4,1000,5000,3,ccTLD,.co.uk,
+tesco.com,UK,5,1000,5000,3,manual_curated,curated dictionary,
+santander.co.uk,UK,6,1000,10000,3,ccTLD,.co.uk,
+sainsburys.co.uk,UK,7,1000,10000,3,manual_curated,curated dictionary,
+asda.com,UK,8,1000,10000,3,manual_curated,curated dictionary,
+morrisons.com,UK,9,1000,50000,3,manual_curated,curated dictionary,
+amazon.co.uk,UK,10,1000,1000,2,ccTLD,.co.uk,cc_variant_of_global
+tax.service.gov.uk,UK,11,1000,1000,2,ccTLD,.service.gov.uk,government
+bbc.com,UK,12,1000,1000,2,manual_curated,curated dictionary,
+homeoffice.gov.uk,UK,13,1000,5000,2,ccTLD,.gov.uk,government
+next.co.uk,UK,14,1000,5000,2,ccTLD,.co.uk,
+company-information.service.gov.uk,UK,15,1000,5000,2,ccTLD,.service.gov.uk,government
+vivastreet.co.uk,UK,16,1000,5000,2,ccTLD,.co.uk,
+newsnow.co.uk,UK,17,1000,5000,2,ccTLD,.co.uk,
+shein.co.uk,UK,18,1000,5000,2,ccTLD,.co.uk,
+ee.co.uk,UK,19,1000,10000,2,ccTLD,.co.uk,
+citizensadvice.org.uk,UK,20,1000,10000,2,ccTLD,.org.uk,
+yandex.ru,Russia,1,1000,5000,24,manual_curated,curated dictionary,
+mail.ru,Russia,2,1000,1000,16,manual_curated,curated dictionary,
+ozon.ru,Russia,3,1000,1000,5,manual_curated,curated dictionary,
+drom.ru,Russia,4,1000,1000,4,manual_curated,curated dictionary,
+vk.ru,Russia,5,1000,1000,4,ccTLD,.ru,
+gosuslugi.ru,Russia,6,1000,5000,4,manual_curated,curated dictionary,government
+hh.ru,Russia,7,1000,5000,4,manual_curated,curated dictionary,
+mos.ru,Russia,8,1000,10000,4,ccTLD,.ru,
+kontur.ru,Russia,9,1000,10000,4,ccTLD,.ru,
+rambler.ru,Russia,10,1000,10000,4,ccTLD,.ru,
+gov.ru,Russia,11,1000,50000,4,ccTLD,.ru,
+wildberries.ru,Russia,12,1000,1000,3,manual_curated,curated dictionary,
+vk.com,Russia,13,1000,1000,3,manual_curated,curated dictionary,
+tutu.ru,Russia,14,1000,5000,3,ccTLD,.ru,
+sberbank.ru,Russia,15,1000,5000,3,manual_curated,curated dictionary,
+vkvideo.ru,Russia,16,1000,5000,3,ccTLD,.ru,
+alfabank.ru,Russia,17,1000,10000,3,manual_curated,curated dictionary,
+max.ru,Russia,18,1000,10000,3,ccTLD,.ru,
+avito.ru,Russia,19,1000,1000,2,manual_curated,curated dictionary,
+dzen.ru,Russia,20,1000,1000,2,manual_curated,curated dictionary,

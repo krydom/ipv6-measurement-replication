@@ -18,20 +18,16 @@ cd ipv6-measurement-replication
 ```
 
 日常同步：`git pull`。提交前先 `git pull --rebase`，推送 `git push`。
-**约定**：`data/` 下的实际数据文件不入库（`.gitignore` 已配置，只放行
+**约定**：`data/` 下的实际数据文件原则上不入库（`.gitignore` 已配置，只放行
 `README.md` / `SOURCE.md` / `meta.json`），不要用 `git add -f` 强加数据文件。
+唯一例外：自建目标数据集 `data/external/ipv6-target-lists-20260827/`
+在私有仓库期间临时入库（见 §2）；原论文数据受 DUA 约束**永远不入库**。
 
-## 2. 放置数据包（`ipv6-target-lists-20260827-package.zip`）
+## 2. 目标数据集（随仓库同步，无需单独获取）
 
-你会单独收到一个 zip（约 5 MB，来自仓库所有者，不走 GitHub）。
-zip 内部路径已按仓库结构打好，**在仓库根目录解压即可**：
-
-```bash
-cd ipv6-measurement-replication        # 必须在仓库根目录
-unzip ~/Downloads/ipv6-target-lists-20260827-package.zip
-```
-
-解压后应得到：
+自建目标数据集 `data/external/ipv6-target-lists-20260827/` **已直接入库**
+（私有仓库期间的临时安排，公开前会连同历史一起移除），`git clone` / `git pull`
+即可拿到，无需额外步骤。目录内容：
 
 ```
 data/external/ipv6-target-lists-20260827/
@@ -61,7 +57,7 @@ wc -l data/external/ipv6-target-lists-20260827/dataset/sites_10x10000_cnfixed.cs
 wc -l data/external/ipv6-target-lists-20260827/dataset/sites_pilot_200.csv          # 201
 ```
 
-输出不符 → zip 版本不对或解压位置错了，先解决再继续任何工作。
+输出不符 → 本地改动了数据或 pull 不完整，先解决再继续任何工作。
 
 ## 3. 原论文数据（需自行申请，**不随包分发**）
 
@@ -96,6 +92,6 @@ wc -l data/external/ipv6-target-lists-20260827/dataset/sites_pilot_200.csv      
 | `docs/dataset/` | 数据集交接报告（中/英）、方法学、CrUX 质量评估 | ✅ |
 | `code/common/dataset_rules.py` | 数据集行级规则（加载/分层筛选/敏感性），测量与分析统一入口 | ✅ |
 | `code/dataset/` | 数据集构建流水线（存档用） | ✅ |
-| `data/external/ipv6-target-lists-20260827/` | 测量目标列表（zip 解压得到） | ❌ |
+| `data/external/ipv6-target-lists-20260827/` | 测量目标列表（随 clone 同步） | ✅ 临时 |
 | `data/external/ipv6-nonbinary-adoption-server-20241016/` | 原论文数据（自行申请） | ❌ |
 | `data/raw/` | 测量原始输出，`YYYY-MM-DD_<vantage>_<target-set>/` + `meta.json` | ❌ |
