@@ -17,6 +17,7 @@
 ```
 .
 ├── code/
+│   ├── dataset/       # 目标数据集构建流水线（A 线交接，见其 README）
 │   ├── measurement/   # 测量端代码：探测、抓取、扫描（对外发包的部分）
 │   ├── analysis/      # 分析端代码：统计、比较、作图
 │   └── common/        # 共用工具：配置、IO、地址处理、日志
@@ -46,7 +47,8 @@
 
 ## 状态
 
-- [ ] 选定复现目标论文
-- [ ] 复现原始测量方法
-- [ ] 扩大 / 改变测量范围
+- [x] 选定复现目标论文 — IMC 2025 "Towards a Non-Binary View of IPv6 Adoption"（见 `CLAUDE.md`）
+- [x] 构建测量目标数据集 — 10 国 × 10,000 站（`docs/dataset/`，数据在 `data/external/`）
+- [ ] 复现原始测量方法（测量 pipeline + pilot 200 站）
+- [ ] 扩大 / 改变测量范围（全量 10 万站，日本测量点 + IPv6 连通实测）
 - [ ] 比较分析与结论

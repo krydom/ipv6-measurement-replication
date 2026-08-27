@@ -1,0 +1,123 @@
+# 多国家网站部分 IPv6 支持复现测量 — 项目上下文
+
+> 数据集构建阶段（A 线）已在云端会话完成并于 2026-08-27 交接入库，
+> 本仓库的任务是**测量阶段（B 线）**：先跑通 pilot，再全量测量，并用原论文数据做校验。
+> 完整设计依据见 `docs/dataset/ipv6_dataset_report.md`（中文）/ `docs/dataset/ipv6_dataset_report_en.md`。
+
+## 1. 项目一句话
+
+复现 IMC 2025 论文 "Towards a Non-Binary View of IPv6 Adoption"（Thottungal Valapu &
+Heidemann）的 full/partial/unavailable 分类方法，扩展为 **10 国 × 10,000 热门网站**的
+国家间比较，从**日本单一测量点**发起，除 AAAA 记录外**实测 IPv6 HTTPS 连通性**。
+
+## 2. 已锁定的设计决策（不要重新发明）
+
+- 10 国：Japan, China, Korea, USA, Germany, India, France, Italy, UK, Russia
+  （覆盖用户侧采用率 78%→低两位数的全光谱，选择依据见报告 §3）。
+- **双 vantage 设计（2026-08-27 定稿）**：每个网站都测两遍——①统一从日本发起（跨国对照基线）；
+  ②从该站所属国家的本地网络发起（本地视角）。日本站两者合一，只需一遍。
+  "日本 vs 本地"的差异（geo-block、CDN 就近解析对 AAAA/连通性的影响）是超越原论文的
+  第一类分析维度。
+- 网站分类：IPv6-full / IPv6-partial / IPv4-only(unavailable) / loading-failure，
+  与原论文对齐；另加一个新维度：**AAAA-but-unreachable**（有 AAAA 但 IPv6 HTTPS 连不通）。
+- 预注册降级规则：pilot 中某国干净测量成功率 < 70% → 该国降级为 case study（重点盯中、俄）。
+- 中国样本 = CrUX 头部 3,000 + Chinaz 递补 7,000（`list_source` 列），论文中做双源敏感性分析。
+- （2026-08-27 决策）**adult_suspect 355 行保留**，不剔除；**government 站保留**，
+  无特殊处理（双 vantage 设计已覆盖"从国内测政府站"的需求）。
+- **中国的本地测量由本人在中国境内直接执行**（不经 VPN），其余 8 国本地出口方式待定（见 §6）。
+
+## 3. 数据集规格（`data/external/ipv6-target-lists-20260827/dataset/`，不入 Git）
+
+**主文件 `sites_10x10000_cnfixed.csv`**：100,000 行 = 10 国 × 10,000 站，零重复域名。
+来源：CrUX 2026-07 分国家榜单（中国另有 Chinaz 2026-08-27 抓取）。9 国的 1 万站全部位于
+本国 top-50k 档位内。分类构成：ccTLD 52,521 / CrUX 市场集中度 39,890 / Chinaz 7,000 /
+人工词典 403。
+
+| 列 | 含义 |
+|---|---|
+| domain | eTLD+1，测量入口 `https://{domain}/`，跟随重定向 |
+| country | Japan / China / … / Russia |
+| in_country_pos | 国内序号（确定性，非精确名次） |
+| crux_country_bucket | 本国档位 1000/5000/10000/50000 —— **统计分层用这个** |
+| crux_global_bucket / n_origins_top_bucket | 全球档位 / 人气代理指标 |
+| classification_method / evidence | 分类方法与依据 |
+| flags | needs_review(7104) government(3622) education(567) adult_suspect(355) 等，均为提示性 |
+| list_source | crux / chinaz / both（中国敏感性分析用） |
+
+其他文件（同目录）：`sites_pilot_200.csv`（每国 20，**从这里开跑**）；
+`sites_backup_10000_cnfixed.csv`（每国 1,000 递补，loading-failure 后按序补）；
+`../sources/chinaz_top.csv`（Chinaz 原始榜单）。数据集构建流水线在 `code/dataset/`
+（全流程可复现，注意脚本内为原云端路径，见其 README）。
+
+## 4. 原论文数据（已下载到本机）
+
+数据集在 `data/external/ipv6-nonbinary-adoption-server-20241016/`：
+Tranco top-100k 域名 + DNS 解析结果，三次快照（2024-11-15 / 2025-04-15 / 2025-07-23）。
+两个用途：
+1. **校验**：用我们的判定逻辑跑他们的域名，对比 full/partial 分类是否一致（先做这个）；
+2. **纵向**：他们 2024–2025 三点 + 我们 2026 一点 = 时间序列。
+原论文关键数字（对照基线）：首页 AAAA 42.4%，full 12.6%，partial 29.8%，损耗 16.8%，
+只查 AAAA 不测连通，vantage 美国西部。
+
+## 5. 本环境首要任务（按序）
+
+1. **环境自检（先做，失败则后面全部无意义）**：`curl -6 https://www.google.com -sI | head -1`
+   —— WSL2 默认 NAT 网络**没有 IPv6**；失败时在 Windows 侧 `.wslconfig` 的 `[wsl2]` 段加
+   `networkingMode=mirrored`（需 Win11 22H2+，`wsl --shutdown` 后重启），且宿主机网络本身要有
+   IPv6。mirrored 不可用或宿主无 IPv6 → pilot 可以先在本机跑 IPv4 部分，连通性测试放到有原生
+   IPv6 的研究室服务器上；全量 10 万站无论如何建议在服务器跑（约 4 天连续机器时间）。
+2. **最小测量程序**（Playwright + Chromium，放 `code/measurement/`）：加载首页（30s 超时，
+   networkidle）→ 记录全部请求 → hostname 去重 → A/AAAA 解析 → 对有 AAAA 的域名做 IPv6
+   TCP/TLS 连通测试 → 按"每资源一行"输出 CSV 到 `data/raw/`。程序必须**可移植**（同一份代码
+   在日本与各国本地 vantage 上跑，vantage 信息进目录名 meta.json 与输出列）。建议输出列：
+   `site,country,in_country_pos,vantage,timestamp,initial_A,initial_AAAA,initial_ipv6_reachable,`
+   `resource_domain,resource_type,resource_A,resource_AAAA,resource_ipv6_reachable,`
+   `first_party,http_status,resource_url`
+   注意：DNS 用固定 resolver 并记录；第三方域名跨站点大量重复，解析与连通测试要做全局缓存。
+3. **跑 pilot 200 站**（先日本 vantage，本地 vantage 就绪后同 200 站再跑一遍验证可移植性）
+   → 看三个门槛：整体损耗率（基线 16.8%）、中国 20 站干净成功率、
+   俄罗斯 20 站干净成功率（≥70% 才保留满配额；从日本测中国的高异常率属预期，
+   降级判定结合中国本地 vantage 的结果再下）。
+4. **原论文数据校验**（§4 用途 1）。
+5. 修正后全量：日本 vantage 10 万站 + 9 国本地 vantage 各 1 万站 ≈ **19 万次加载**
+   （10–15 并发；日本侧约 4 天机器时间，本地侧每国约 0.5 天、可并行；
+   存精简字段合计 ~4–8GB，不存 HAR）。第三方域解析/连通缓存按 vantage 分开建，不可跨 vantage 复用。
+
+## 6. 未决事项（写代码前和 A/教授确认）
+
+- resource_type 分类规则（广告/Analytics/CDN/API/…）：等作者回复 service categorization
+  lists；不给则用 EasyList/EasyPrivacy + 自建映射。
+- "重要资源"的范围（原论文口径 = 全部 embedded resources，建议沿用）。
+- 本地 vantage 的具体实现：中国=本人在境内直接测（已定）；日本=本机/研究室服务器（已定）；
+  其余 8 国（Korea/USA/Germany/India/France/Italy/UK/Russia）用云 VPS 还是 VPN 待定
+  （俄罗斯的付款与合规最麻烦，优先确认；各 vantage 必须有原生 IPv6，选定后逐一 `curl -6` 自检
+  并记录 ASN 入 meta.json）。
+- ~~adult_suspect 355 行的伦理口径~~ → 已决策保留（见 §2）。
+
+## 6.5 数据核对结论与代码约束（2026-08-27 全量核对）
+
+结构核对全部通过（零重复、递补池零重叠、pilot=每国前 20、档位声明属实），
+**数据集本身不修改**。写测量/分析代码时遵守：
+
+- **punycode**：352 个 `xn--` 域名按原样拼 URL 与 SNI，不做 unicode 归一化。
+- **空档位**：Chinaz 7,000 行 `crux_country_bucket` 为空 → 按档位分层时当"无档位"处理，
+  中国的排名分层结论只基于 CrUX 头部 3,000。
+- **`classification_method` 含 `+not_in_own_list` 的 186 行**：其 `crux_country_bucket`
+  借自外国榜单（含 12 个错归 USA 的印/韩 `.edu` 大学）→ ① 排名分层分析中排除；
+  ② 国家间比较做 ±186 敏感性检验。不改 CSV、不逐个改判归属。
+- **~25 个疑似基础设施域**（daumcdn.net、cdnbus.bond 等）：不预删，
+  交给 loading-failure → 递补池机制处理。
+- pilot 分析把 government（pilot 内 35 个）与非政府站分开统计，
+  中国干净成功率的 70% 降级判定按非政府站口径解读。
+
+## 7. 仓库约定（与 README 一致）
+
+- `data/` 全部不入 Git；`data/raw/` 每次测量用 `YYYY-MM-DD_<vantage>_<target-set>/` + `meta.json`。
+- `results/`、`figures/` 中任何文件都要能由 `code/analysis/` 从 `data/processed/` 重新生成。
+- `data/external/` 每个数据集配 `SOURCE.md`（来源、日期、许可）。
+
+## 8. 时间线状态（2026-08-27）
+
+数据集 ✅（已入库交接）｜ COMUNDA 数据申请已提交 ✅ ｜ 给作者的 cover note 已发 ✅（问了爬虫
+配置与分类列表）｜ 原论文数据已到本机 ✅ ｜ 测量 pipeline ⬜ ｜ pilot ⬜ ｜ 9/10 前后如无作者
+回音则跟进。

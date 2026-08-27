@@ -2,9 +2,14 @@
 data/raw/**
 data/processed/**
 data/external/**
+# 放行目录本身（否则下面的文件白名单不生效），文件仍被上面的规则忽略
+!data/raw/**/
+!data/processed/**/
+!data/external/**/
 !data/**/.gitkeep
 !data/**/README.md
 !data/**/meta.json
+!data/**/SOURCE.md
 
 # 常见测量输出格式
 *.pcap
