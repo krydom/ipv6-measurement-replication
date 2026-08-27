@@ -1,0 +1,8 @@
+# docs/
+
+存放实验的文字部分。建议随实验推进补充：
+
+- `paper-selection.md` — 候选论文对比与最终选型理由
+- `methodology.md` — 原论文方法 vs 我们的改动（时间 / 对象 / 地区）
+- `experiment-log.md` — 按时间顺序的实验记录，每次测量一条
+- `findings.md` — 与原论文一致 / 不一致的发现及解释

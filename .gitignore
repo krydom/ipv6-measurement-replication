@@ -1,0 +1,46 @@
+# ---- 测量数据（体积大，不入库） ----
+data/raw/**
+data/processed/**
+data/external/**
+!data/**/.gitkeep
+!data/**/README.md
+!data/**/meta.json
+
+# 常见测量输出格式
+*.pcap
+*.pcapng
+*.warc
+*.warc.gz
+*.jsonl
+*.ndjson
+*.csv.gz
+*.parquet
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- 环境与凭证 ----
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- 大体积产物 ----
+*.log
+tmp/
