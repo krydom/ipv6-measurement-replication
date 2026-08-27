@@ -67,7 +67,9 @@ Tranco top-100k 域名 + DNS 解析结果，三次快照（2024-11-15 / 2025-04-
   仓库在 `~/ipv6-measurement-replication`，venv `.venv` 已装 playwright+dnspython+Chromium。
   同步用 deploy key `git pull`。长任务一律 tmux。
 - 本机 WSL：宿主无 IPv6，只用于开发与 IPv4 调试（§5.1 的 fallback 路线）。
-- pilot 前待办：给 VPS IP 设反向 DNS + 80 端口挂测量说明页（研究目的/联系方式/opt-out）。
+- 测量礼仪：80 端口说明页已上线（`code/measurement/vantage_notice.html`，opt-out 邮箱
+  krydom@g.ecc.u-tokyo.ac.jp）✅；反向 DNS 暂用 ConoHa 默认（方案 B），买域名后补 FCrDNS。
+  注意：ConoHa Ubuntu 镜像自带 ufw（默认只放 SSH），新 vantage 记得 `ufw allow 80,443/tcp`。
 
 ## 5. 本环境首要任务（按序）
 
