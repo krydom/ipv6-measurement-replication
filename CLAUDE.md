@@ -105,6 +105,9 @@ Tranco top-100k 域名 + DNS 解析结果，三次快照（2024-11-15 / 2025-04-
   （俄罗斯的付款与合规最麻烦，优先确认；各 vantage 必须有原生 IPv6，选定后逐一 `curl -6` 自检
   并记录 ASN 入 meta.json）。
 - ~~adult_suspect 355 行的伦理口径~~ → 已决策保留（见 §2）。
+- apex 无 A 记录的域名（pilot 中 japanpost.jp / kuronekoyamato.co.jp 等报 dns_not_found）：
+  是否允许 `www.{domain}` 回退？原论文按域名原样访问 → 暂按原样（算 loading-failure→递补），
+  论文中说明；如改口径需和 A/教授确认并重测受影响站。
 
 ## 6.5 数据核对结论与代码约束（2026-08-27 全量核对）
 
@@ -133,5 +136,8 @@ Tranco top-100k 域名 + DNS 解析结果，三次快照（2024-11-15 / 2025-04-
 ## 8. 时间线状态（2026-08-27）
 
 数据集 ✅（已入库交接）｜ COMUNDA 数据申请已提交 ✅ ｜ 给作者的 cover note 已发 ✅（问了爬虫
-配置与分类列表）｜ 原论文数据已到本机 ✅ ｜ 测量 pipeline ⬜ ｜ pilot ⬜ ｜ 9/10 前后如无作者
-回音则跟进。
+配置与分类列表）｜ 原论文数据已到本机 ✅ ｜ 测量 pipeline ✅（measure.py v2 + classify +
+pilot_report + plan_supplement + setup_vantage.sh）｜ **pilot（日本 vantage）✅ 2026-08-28：
+损耗 10.5% < 基线 16.8%，10 国干净成功率全部 ≥70%（非政府站口径），无国家降级；
+印度政府站从日本测大量超时（56%），印证双 vantage 必要性；AAAA-but-unreachable 站点级 0 例**｜
+下一步：原论文数据校验（§5.4）→ 全量 ｜ 9/10 前后如无作者回音则跟进。

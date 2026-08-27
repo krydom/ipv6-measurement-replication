@@ -1,24 +1,29 @@
 #!/usr/bin/env python3
-"""最小测量程序：加载首页 → 记录全部请求 → A/AAAA 解析 → IPv6 连通测试 → 每资源一行 CSV。
+"""测量引擎：加载首页 → 记录全部请求 → A/AAAA 解析 → IPv6 连通测试 → 每资源一行 CSV。
 
 设计依据 CLAUDE.md §5.2。便携套件：同一份代码在日本 VPS 与各国本地 vantage 上运行。
 
 用法：
     python code/measurement/measure.py --targets <sites.csv> --vantage jp-conoha \\
-        [--concurrency 10] [--limit N] [--out-root data/raw]
+        [--concurrency 10] [--limit N] [--out-dir DIR] [--redo-failures]
 
-- 输出目录 data/raw/YYYY-MM-DD_<vantage>_<targets名>/，含 resources.csv、failures.csv、meta.json。
-- 断点续跑：重复运行同一 (日期, vantage, targets) 会跳过已完成的站点。
-- 无 IPv6 的环境（如 WSL 开发机）自动降级：*_ipv6_reachable 列输出 no_v6_vantage。
+- 输出目录默认 data/raw/YYYY-MM-DD_<vantage>_<targets名>/（resources.csv、failures.csv、
+  meta.json）。跨天的长跑用 --out-dir 固定目录。
+- 断点续跑：重复运行会跳过已出结果的站点；--redo-failures 把上一轮失败站重测一遍
+  （旧 failures.csv 存档为 failures.attemptN.csv）。
+- 无 IPv6 的环境自动降级：*_ipv6_reachable 列输出 no_v6_vantage。
 - DNS 用固定 resolver（--resolver，默认 8.8.8.8）并记入 meta.json；
   解析与连通结果做全局缓存（仅本次运行、本 vantage 内，绝不跨 vantage 复用）。
+- 浏览器每 --browser-restart 站整体重启一次，防止 Chromium 长跑内存泄漏。
 """
 import argparse
 import asyncio
 import csv
 import json
+import re
 import socket
 import ssl
+import subprocess
 import sys
 import time
 from datetime import datetime, timezone
@@ -33,15 +38,35 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 
 RESOURCE_COLUMNS = [
     "site", "country", "in_country_pos", "vantage", "timestamp",
+    "final_url", "main_status",
     "initial_A", "initial_AAAA", "initial_ipv6_reachable",
     "resource_domain", "resource_type", "resource_A", "resource_AAAA",
     "resource_ipv6_reachable", "first_party", "http_status", "resource_url",
 ]
-FAILURE_COLUMNS = ["site", "country", "in_country_pos", "vantage", "timestamp", "failure_reason"]
+FAILURE_COLUMNS = ["site", "country", "in_country_pos", "vantage", "timestamp",
+                   "failure_reason", "failure_detail"]
 
 PAGE_TIMEOUT_MS = 30_000
+NETWORKIDLE_TIMEOUT_MS = 10_000
+SITE_HARD_TIMEOUT = 150          # 整站兜底墙钟（页面 + DNS + 连通测试）
 DNS_TIMEOUT = 5.0
 V6_CONNECT_TIMEOUT = 10.0
+
+# Playwright/Chromium 错误信息 → 失败分类（对齐原论文 failure_reason 风格）
+FAILURE_PATTERNS = [
+    (r"ERR_NAME_NOT_RESOLVED", "dns_not_found"),
+    (r"ERR_CONNECTION_REFUSED", "connection_refused"),
+    (r"ERR_CONNECTION_TIMED_OUT|ERR_TIMED_OUT", "connection_timeout"),
+    (r"ERR_CONNECTION_RESET", "connection_reset"),
+    (r"ERR_CONNECTION_CLOSED", "connection_closed"),
+    (r"ERR_SSL_|ERR_CERT_|ERR_BAD_SSL", "tls_error"),
+    (r"ERR_HTTP2_|ERR_QUIC_", "protocol_error"),
+    (r"ERR_TOO_MANY_REDIRECTS", "too_many_redirects"),
+    (r"ERR_EMPTY_RESPONSE|ERR_INVALID_RESPONSE", "empty_response"),
+    (r"ERR_ADDRESS_UNREACHABLE|ERR_NETWORK", "network_unreachable"),
+    (r"ERR_ABORTED", "aborted"),
+    (r"Timeout \d+ms exceeded", "page_timeout"),
+]
 
 # eTLD+1 提取：用 tldextract 自带的 PSL 快照，禁止运行时联网更新（可复现性）
 _extract = tldextract.TLDExtract(suffix_list_urls=())
@@ -50,6 +75,13 @@ _extract = tldextract.TLDExtract(suffix_list_urls=())
 def etld1(hostname):
     e = _extract(hostname)
     return e.top_domain_under_public_suffix or hostname
+
+
+def classify_failure(message):
+    for pat, label in FAILURE_PATTERNS:
+        if re.search(pat, message):
+            return label
+    return "other"
 
 
 class Prober:
@@ -61,7 +93,7 @@ class Prober:
         self.resolver.lifetime = DNS_TIMEOUT
         self.vantage_has_v6 = vantage_has_v6
         self._dns_cache = {}      # hostname -> (A列表, AAAA列表)
-        self._v6_cache = {}       # hostname -> "yes"/"no"/"no_v6_vantage"
+        self._v6_cache = {}       # hostname -> "yes"/"no"/"no_v6_vantage"/""
         self._dns_sem = asyncio.Semaphore(30)
         self._v6_sem = asyncio.Semaphore(30)
         self._locks = {}
@@ -87,7 +119,7 @@ class Prober:
             return a_recs, aaaa_recs
 
     async def v6_reachable(self, hostname):
-        """对有 AAAA 的域名做 IPv6 TCP:443 + TLS(SNI) 握手。返回 yes/no/no_v6_vantage/'' """
+        """对有 AAAA 的域名做 IPv6 TCP:443 + TLS(SNI) 握手。返回 yes/no/no_v6_vantage/''。"""
         async with self._lock_for(("v6", hostname)):
             if hostname in self._v6_cache:
                 return self._v6_cache[hostname]
@@ -124,33 +156,44 @@ class Prober:
         except Exception:
             return False
 
+    def cache_stats(self):
+        return {"dns_cache": len(self._dns_cache), "v6_cache": len(self._v6_cache)}
+
 
 async def measure_site(browser, prober, row, vantage):
     """加载一个站点首页，返回 (resource_rows, failure_row或None)。"""
     site = row["domain"]
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     requests = []                                # (url, resource_type, status)
+    final_url, main_status, failure_msg = "", "", None
     context = await browser.new_context(ignore_https_errors=True)
     page = await context.new_page()
     page.on("response", lambda resp: requests.append(
         (resp.url, resp.request.resource_type, resp.status)))
-    failure = None
     try:
-        await page.goto(f"https://{site}/", timeout=PAGE_TIMEOUT_MS, wait_until="load")
+        resp = await page.goto(f"https://{site}/", timeout=PAGE_TIMEOUT_MS,
+                               wait_until="load")
+        final_url = page.url
+        main_status = resp.status if resp else ""
         try:  # networkidle 尽力等待；超时不视为站点失败
-            await page.wait_for_load_state("networkidle", timeout=10_000)
+            await page.wait_for_load_state("networkidle",
+                                           timeout=NETWORKIDLE_TIMEOUT_MS)
         except Exception:
             pass
     except Exception as exc:
-        failure = type(exc).__name__ + ": " + str(exc).splitlines()[0][:200]
+        failure_msg = str(exc).splitlines()[0][:300] if str(exc) else type(exc).__name__
     finally:
         await context.close()
 
     base = {"site": site, "country": row.get("country", ""),
             "in_country_pos": row.get("in_country_pos", ""),
             "vantage": vantage, "timestamp": ts}
+    failure = None
+    if failure_msg is not None:
+        failure = {**base, "failure_reason": classify_failure(failure_msg),
+                   "failure_detail": failure_msg}
     if failure and not requests:
-        return [], {**base, "failure_reason": failure}
+        return [], failure
 
     site_e1 = etld1(site)
     init_a, init_aaaa = await prober.resolve(site)
@@ -159,8 +202,10 @@ async def measure_site(browser, prober, row, vantage):
     # hostname 去重：每个 hostname 记一行（保留首个 URL / 状态 / 类型作为代表）
     seen, rows_out = {}, []
     for url, rtype, status in requests:
+        if not url.startswith(("http://", "https://")):
+            continue                             # data:/blob: 等无主机名
         try:
-            host = url.split("/", 3)[2].split(":")[0].lower()
+            host = url.split("/", 3)[2].split(":")[0].lower().strip(".")
         except IndexError:
             continue
         if host and host not in seen:
@@ -169,6 +214,7 @@ async def measure_site(browser, prober, row, vantage):
         a, aaaa = await prober.resolve(host)
         v6 = await prober.v6_reachable(host)
         rows_out.append({**base,
+            "final_url": final_url[:500], "main_status": main_status,
             "initial_A": ";".join(init_a), "initial_AAAA": ";".join(init_aaaa),
             "initial_ipv6_reachable": init_v6,
             "resource_domain": host, "resource_type": rtype,
@@ -176,7 +222,7 @@ async def measure_site(browser, prober, row, vantage):
             "resource_ipv6_reachable": v6,
             "first_party": "yes" if etld1(host) == site_e1 else "no",
             "http_status": status, "resource_url": url[:500]})
-    return rows_out, ({**base, "failure_reason": failure} if failure else None)
+    return rows_out, failure
 
 
 async def detect_vantage_v6():
@@ -189,23 +235,67 @@ async def detect_vantage_v6():
     return await asyncio.get_running_loop().run_in_executor(None, _probe)
 
 
-def load_done_sites(path):
+def detect_public_ips():
+    """best-effort 记录出口地址（curl 可用时）。失败返回空串，不阻塞测量。"""
+    out = {}
+    for fam, flag in (("ipv4", "-4"), ("ipv6", "-6")):
+        try:
+            r = subprocess.run(["curl", flag, "-s", "--max-time", "8",
+                                "https://api64.ipify.org"],
+                               capture_output=True, text=True, timeout=12)
+            out[fam] = r.stdout.strip() if r.returncode == 0 else ""
+        except Exception:
+            out[fam] = ""
+    return out
+
+
+def git_commit():
+    try:
+        return subprocess.run(["git", "-C", str(REPO_ROOT), "rev-parse", "--short", "HEAD"],
+                              capture_output=True, text=True, timeout=10).stdout.strip()
+    except Exception:
+        return ""
+
+
+def load_done_sites(out_dir, redo_failures):
+    """返回可跳过的站点集合。--redo-failures 时把旧 failures.csv 存档并重测其中站点。"""
     done = set()
-    for f in (path / "resources.csv", path / "failures.csv"):
-        if f.exists():
-            with open(f, newline="", encoding="utf-8") as fh:
+    res = out_dir / "resources.csv"
+    if res.exists():
+        with open(res, newline="", encoding="utf-8") as fh:
+            done.update(r["site"] for r in csv.DictReader(fh))
+    fail = out_dir / "failures.csv"
+    if fail.exists():
+        if redo_failures:
+            n = 1
+            while (out_dir / f"failures.attempt{n}.csv").exists():
+                n += 1
+            fail.rename(out_dir / f"failures.attempt{n}.csv")
+        else:
+            with open(fail, newline="", encoding="utf-8") as fh:
                 done.update(r["site"] for r in csv.DictReader(fh))
     return done
 
 
+def chunks(lst, n):
+    for i in range(0, len(lst), n):
+        yield lst[i:i + n]
+
+
 async def main():
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--targets", required=True, help="目标 CSV（需含 domain 列）")
     ap.add_argument("--vantage", required=True, help="观测点标识，如 jp-conoha / cn-home")
     ap.add_argument("--concurrency", type=int, default=10)
     ap.add_argument("--limit", type=int, default=0, help="只测前 N 站（调试用）")
     ap.add_argument("--resolver", default="8.8.8.8")
     ap.add_argument("--out-root", default=str(REPO_ROOT / "data/raw"))
+    ap.add_argument("--out-dir", default="", help="显式输出目录（跨天长跑/重测时用）")
+    ap.add_argument("--redo-failures", action="store_true",
+                    help="重测上一轮的失败站点（旧 failures.csv 自动存档）")
+    ap.add_argument("--browser-restart", type=int, default=100,
+                    help="每 N 站整体重启一次浏览器（防内存泄漏）")
     args = ap.parse_args()
 
     targets_path = Path(args.targets)
@@ -214,29 +304,42 @@ async def main():
     if args.limit:
         targets = targets[: args.limit]
 
-    date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    out_dir = Path(args.out_root) / f"{date}_{args.vantage}_{targets_path.stem}"
+    if args.out_dir:
+        out_dir = Path(args.out_dir)
+    else:
+        date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        out_dir = Path(args.out_root) / f"{date}_{args.vantage}_{targets_path.stem}"
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    done = load_done_sites(out_dir)
+    done = load_done_sites(out_dir, args.redo_failures)
     todo = [r for r in targets if r["domain"] not in done]
-    print(f"targets={len(targets)} done={len(done)} todo={len(todo)} -> {out_dir}", flush=True)
+    print(f"targets={len(targets)} done={len(done)} todo={len(todo)} -> {out_dir}",
+          flush=True)
     if not todo:
+        print("nothing to do", flush=True)
         return
 
     has_v6 = await detect_vantage_v6()
-    print(f"vantage IPv6: {'available' if has_v6 else 'UNAVAILABLE (degraded mode)'}", flush=True)
+    print(f"vantage IPv6: {'available' if has_v6 else 'UNAVAILABLE (degraded mode)'}",
+          flush=True)
     prober = Prober(args.resolver, has_v6)
 
-    meta = {
-        "date_start_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "vantage": {"name": args.vantage, "ipv6": has_v6},
-        "target_set": {"name": targets_path.name, "size": len(targets)},
-        "tool": {"name": "measure.py", "playwright": True,
-                 "resolver": args.resolver, "concurrency": args.concurrency,
-                 "page_timeout_ms": PAGE_TIMEOUT_MS, "argv": sys.argv[1:]},
-    }
-    (out_dir / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
+    # meta.json：保留历史 attempts，附 git 版本与出口地址
+    meta_path = out_dir / "meta.json"
+    meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
+    meta.setdefault("vantage", {})["name"] = args.vantage
+    meta["vantage"]["ipv6"] = has_v6
+    meta["vantage"]["public_ips"] = detect_public_ips()
+    meta["target_set"] = {"name": targets_path.name, "size": len(targets)}
+    meta["tool"] = {"name": "measure.py", "git_commit": git_commit(),
+                    "resolver": args.resolver,
+                    "page_timeout_ms": PAGE_TIMEOUT_MS,
+                    "site_hard_timeout_s": SITE_HARD_TIMEOUT}
+    attempt = {"date_start_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+               "argv": sys.argv[1:], "todo": len(todo),
+               "concurrency": args.concurrency}
+    meta.setdefault("attempts", []).append(attempt)
+    meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False))
 
     res_new = not (out_dir / "resources.csv").exists()
     fail_new = not (out_dir / "failures.csv").exists()
@@ -253,40 +356,48 @@ async def main():
     n_done = n_fail = 0
     t0 = time.monotonic()
 
+    async def worker(row, browser):
+        nonlocal n_done, n_fail
+        async with sem:
+            try:
+                rows_out, failure = await asyncio.wait_for(
+                    measure_site(browser, prober, row, args.vantage),
+                    timeout=SITE_HARD_TIMEOUT)
+            except Exception as exc:  # 兜底：单站异常/超时不拖垮整轮
+                reason = ("site_hard_timeout"
+                          if isinstance(exc, asyncio.TimeoutError)
+                          else "harness_error")
+                rows_out, failure = [], {
+                    "site": row["domain"], "country": row.get("country", ""),
+                    "in_country_pos": row.get("in_country_pos", ""),
+                    "vantage": args.vantage,
+                    "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "failure_reason": reason,
+                    "failure_detail": type(exc).__name__}
+            for r in rows_out:
+                res_w.writerow(r)
+            if failure:
+                fail_w.writerow(failure)
+                n_fail += 1
+            n_done += 1
+            if n_done % 20 == 0 or n_done == len(todo):
+                rate = n_done / (time.monotonic() - t0)
+                eta_h = (len(todo) - n_done) / rate / 3600 if rate else 0
+                print(f"  {n_done}/{len(todo)} ({n_fail} failed, {rate:.2f}/s, "
+                      f"ETA {eta_h:.1f}h)", flush=True)
+                res_f.flush(); fail_f.flush()
+
     async with async_playwright() as pw:
-        browser = await pw.chromium.launch()
+        for batch in chunks(todo, args.browser_restart):
+            browser = await pw.chromium.launch()
+            await asyncio.gather(*(worker(r, browser) for r in batch))
+            await browser.close()
 
-        async def worker(row):
-            nonlocal n_done, n_fail
-            async with sem:
-                try:
-                    rows_out, failure = await measure_site(browser, prober, row, args.vantage)
-                except Exception as exc:  # 兜底：单站异常不拖垮整轮
-                    rows_out, failure = [], {
-                        "site": row["domain"], "country": row.get("country", ""),
-                        "in_country_pos": row.get("in_country_pos", ""),
-                        "vantage": args.vantage,
-                        "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                        "failure_reason": "harness:" + type(exc).__name__}
-                for r in rows_out:
-                    res_w.writerow(r)
-                if failure:
-                    fail_w.writerow(failure)
-                    n_fail += 1
-                n_done += 1
-                if n_done % 10 == 0 or n_done == len(todo):
-                    rate = n_done / (time.monotonic() - t0)
-                    print(f"  {n_done}/{len(todo)} sites ({n_fail} failed, "
-                          f"{rate:.2f}/s)", flush=True)
-                    res_f.flush(); fail_f.flush()
-
-        await asyncio.gather(*(worker(r) for r in todo))
-        await browser.close()
-
-    meta["date_end_utc"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    meta["sites_measured"] = n_done
-    meta["sites_failed"] = n_fail
-    (out_dir / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
+    attempt["date_end_utc"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    attempt["sites_measured"] = n_done
+    attempt["sites_failed"] = n_fail
+    attempt["prober_cache"] = prober.cache_stats()
+    meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False))
     res_f.close(); fail_f.close()
     print(f"DONE: {n_done} sites, {n_fail} load failures -> {out_dir}", flush=True)
 

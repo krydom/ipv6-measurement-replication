@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""站点级 IPv6 支持分类：原论文 DNS 口径 + 本研究的连通性(reachability)口径。
+
+输入 measure.py 的输出目录（data/raw/...），输出：
+  data/processed/<run名>/site_classification.csv   每站一行
+  results/<run名>/summary_by_country.csv           每国汇总
+用法：
+  python code/analysis/classify.py --run-dir data/raw/2026-08-27_jp-conoha_sites_pilot_200 \\
+      [--targets <sites.csv>]      # 提供时联结 flags/crux_country_bucket/list_source
+
+分类定义（与 CLAUDE.md §2 对齐）：
+  class_dns   —— 原论文口径（只看 AAAA 是否存在）：
+    loading_failure  首页未加载成功（无任何资源记录）
+    ipv4_only        首页无 AAAA（= 原论文 unavailable）
+    full             首页有 AAAA 且全部资源域名都有 AAAA
+    partial          首页有 AAAA 但存在无 AAAA 的资源域名
+  class_reach —— 本研究口径（AAAA 存在且 IPv6 TLS 实测可达才算数）：
+    同上四类；vantage 无 IPv6 时输出 no_v6_vantage
+  aaaa_but_unreachable —— 首页有 AAAA 但 IPv6 TLS 连不通（新维度，站点级）
+  load_incomplete —— 首页有部分资源但加载过程报错（计入已测量，单列标记）
+"""
+import argparse
+import csv
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
+OUT_COLUMNS = [
+    "site", "country", "in_country_pos", "vantage",
+    "class_dns", "class_reach", "aaaa_but_unreachable", "load_incomplete",
+    "initial_AAAA", "initial_ipv6_reachable", "main_status", "final_url",
+    "n_hosts", "n_hosts_aaaa", "n_hosts_v6ok", "n_hosts_aaaa_unreachable",
+    "n_first_party", "failure_reason",
+    "crux_country_bucket", "flags", "list_source", "classification_method",
+]
+
+
+def read_csv(path):
+    if not path.exists():
+        return []
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def classify_site(res_rows, failure_row):
+    """res_rows: 该站的资源行；failure_row: 失败行（可为 None）。返回输出行 dict。"""
+    if not res_rows:
+        return {"class_dns": "loading_failure", "class_reach": "loading_failure",
+                "aaaa_but_unreachable": "", "load_incomplete": "",
+                "initial_AAAA": "", "initial_ipv6_reachable": "",
+                "main_status": "", "final_url": "",
+                "n_hosts": 0, "n_hosts_aaaa": 0, "n_hosts_v6ok": 0,
+                "n_hosts_aaaa_unreachable": 0, "n_first_party": 0,
+                "failure_reason": (failure_row or {}).get("failure_reason", "")}
+
+    r0 = res_rows[0]
+    init_aaaa = bool(r0["initial_AAAA"])
+    init_reach = r0["initial_ipv6_reachable"]          # yes/no/no_v6_vantage/''
+    degraded = init_reach == "no_v6_vantage" or any(
+        r["resource_ipv6_reachable"] == "no_v6_vantage" for r in res_rows)
+
+    hosts = {}
+    for r in res_rows:
+        h = r["resource_domain"]
+        if h not in hosts:
+            hosts[h] = r
+    n_hosts = len(hosts)
+    n_aaaa = sum(1 for r in hosts.values() if r["resource_AAAA"])
+    n_v6ok = sum(1 for r in hosts.values() if r["resource_ipv6_reachable"] == "yes")
+    n_aaaa_unreach = sum(1 for r in hosts.values()
+                         if r["resource_AAAA"] and r["resource_ipv6_reachable"] == "no")
+
+    # DNS 口径
+    if not init_aaaa:
+        class_dns = "ipv4_only"
+    elif n_aaaa == n_hosts:
+        class_dns = "full"
+    else:
+        class_dns = "partial"
+
+    # reachability 口径：host 的 IPv6「可用」= 有 AAAA 且实测 yes
+    if degraded:
+        class_reach = "no_v6_vantage"
+    elif not (init_aaaa and init_reach == "yes"):
+        class_reach = "ipv4_only"
+    elif n_v6ok == n_hosts:
+        class_reach = "full"
+    else:
+        class_reach = "partial"
+
+    return {"class_dns": class_dns, "class_reach": class_reach,
+            "aaaa_but_unreachable":
+                "yes" if (init_aaaa and init_reach == "no") else
+                ("" if not init_aaaa or degraded else "no"),
+            "load_incomplete": "yes" if failure_row else "",
+            "initial_AAAA": "yes" if init_aaaa else "no",
+            "initial_ipv6_reachable": init_reach,
+            "main_status": r0.get("main_status", ""),
+            "final_url": r0.get("final_url", ""),
+            "n_hosts": n_hosts, "n_hosts_aaaa": n_aaaa, "n_hosts_v6ok": n_v6ok,
+            "n_hosts_aaaa_unreachable": n_aaaa_unreach,
+            "n_first_party": sum(1 for r in hosts.values()
+                                 if r["first_party"] == "yes"),
+            "failure_reason": (failure_row or {}).get("failure_reason", "")}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run-dir", required=True)
+    ap.add_argument("--targets", default="", help="目标 CSV，用于联结 flags 等元数据")
+    args = ap.parse_args()
+
+    run_dir = Path(args.run_dir)
+    run_name = run_dir.name
+    res_rows = read_csv(run_dir / "resources.csv")
+    fail_rows = read_csv(run_dir / "failures.csv")
+    if not res_rows and not fail_rows:
+        sys.exit(f"no data in {run_dir}")
+
+    target_meta = {}
+    if args.targets:
+        for r in read_csv(Path(args.targets)):
+            target_meta[r["domain"]] = r
+
+    by_site = defaultdict(list)
+    for r in res_rows:
+        by_site[r["site"]].append(r)
+    fail_by_site = {}
+    for r in fail_rows:                      # 同站多条失败取最后一次
+        fail_by_site[r["site"]] = r
+
+    all_sites = list(dict.fromkeys(list(by_site) + list(fail_by_site)))
+    out_rows = []
+    for site in all_sites:
+        rows = by_site.get(site, [])
+        fr = fail_by_site.get(site)
+        base_src = rows[0] if rows else fr
+        tm = target_meta.get(site, {})
+        out = {"site": site,
+               "country": base_src.get("country", ""),
+               "in_country_pos": base_src.get("in_country_pos", ""),
+               "vantage": base_src.get("vantage", ""),
+               **classify_site(rows, fr),
+               "crux_country_bucket": tm.get("crux_country_bucket", ""),
+               "flags": tm.get("flags", ""),
+               "list_source": tm.get("list_source", ""),
+               "classification_method": tm.get("classification_method", "")}
+        out_rows.append(out)
+
+    proc_dir = REPO_ROOT / "data/processed" / run_name
+    proc_dir.mkdir(parents=True, exist_ok=True)
+    with open(proc_dir / "site_classification.csv", "w", newline="",
+              encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=OUT_COLUMNS)
+        w.writeheader()
+        w.writerows(out_rows)
+
+    # 每国汇总
+    res_dir = REPO_ROOT / "results" / run_name
+    res_dir.mkdir(parents=True, exist_ok=True)
+    countries = list(dict.fromkeys(r["country"] for r in out_rows))
+    sum_cols = ["country", "n_sites", "loading_failure", "measured",
+                "dns_full", "dns_partial", "dns_ipv4_only",
+                "reach_full", "reach_partial", "reach_ipv4_only",
+                "aaaa_but_unreachable", "load_incomplete",
+                "initial_aaaa_rate", "loss_rate"]
+    with open(res_dir / "summary_by_country.csv", "w", newline="",
+              encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=sum_cols)
+        w.writeheader()
+        for c in countries + ["TOTAL"]:
+            sub = out_rows if c == "TOTAL" else [r for r in out_rows
+                                                 if r["country"] == c]
+            n = len(sub)
+            lf = sum(1 for r in sub if r["class_dns"] == "loading_failure")
+            meas = n - lf
+            row = {"country": c, "n_sites": n, "loading_failure": lf,
+                   "measured": meas,
+                   "dns_full": sum(1 for r in sub if r["class_dns"] == "full"),
+                   "dns_partial": sum(1 for r in sub if r["class_dns"] == "partial"),
+                   "dns_ipv4_only": sum(1 for r in sub
+                                        if r["class_dns"] == "ipv4_only"),
+                   "reach_full": sum(1 for r in sub if r["class_reach"] == "full"),
+                   "reach_partial": sum(1 for r in sub
+                                        if r["class_reach"] == "partial"),
+                   "reach_ipv4_only": sum(1 for r in sub
+                                          if r["class_reach"] == "ipv4_only"),
+                   "aaaa_but_unreachable": sum(1 for r in sub
+                                               if r["aaaa_but_unreachable"] == "yes"),
+                   "load_incomplete": sum(1 for r in sub
+                                          if r["load_incomplete"] == "yes"),
+                   "initial_aaaa_rate": round(sum(1 for r in sub
+                                                  if r["initial_AAAA"] == "yes")
+                                              / meas, 3) if meas else "",
+                   "loss_rate": round(lf / n, 3) if n else ""}
+            w.writerow(row)
+    print(f"sites={len(out_rows)} -> {proc_dir/'site_classification.csv'}")
+    print(f"summary -> {res_dir/'summary_by_country.csv'}")
+
+
+if __name__ == "__main__":
+    main()
