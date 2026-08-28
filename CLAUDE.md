@@ -151,5 +151,10 @@ pilot_report + plan_supplement + setup_vantage.sh）｜ **pilot（日本 vantage
 首页+5内链、12 并发、我们的 reachability 探测照常；输出
 `data/raw/2026-08-28_jp-conoha_tranco100k-20241016/`，目标清单由
 `make_tranco_targets.py` 生成；预计 3.5–4 天，跑完 `--redo-failures` 一轮）｜
-下一步：Tranco 轮收尾 → 我们的 10 国全量（日本轮；5内链口径待定，基准数据已备）→
-各国本地轮 ｜ 9/10 前后如无作者回音则跟进。
+**新队列已备好（2026-08-29）**：Tranco **W36Q9**（2026-08-27 生成，默认配置与原论文
+Z3Z3G 同款）top-100k → `data/processed/tranco100k_20260827.csv`（已预置 VPS）；
+与固定队列重叠仅 **67.7%**（22 个月换血 1/3）→ 固定队列答纵向、新队列答当下，
+两轮互补，churn 率本身入论文 ｜
+纵向分析待写：`longitudinal.py`（四点轨迹、平衡面板转移矩阵、死亡/停放归类、流失偏差检验）｜
+下一步：Tranco 固定队列轮收尾（redo→classify）→ 新队列轮 or 10 国全量（日本轮；
+5内链口径待定，×2.5 基准已备）→ 各国本地轮 ｜ 9/10 前后如无作者回音则跟进。
