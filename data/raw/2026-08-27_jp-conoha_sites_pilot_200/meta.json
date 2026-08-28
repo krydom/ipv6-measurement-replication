@@ -1,0 +1,29 @@
+{
+  "date_start_utc": "2026-08-27T16:16:22+00:00",
+  "vantage": {
+    "name": "jp-conoha",
+    "ipv6": true
+  },
+  "target_set": {
+    "name": "sites_pilot_200.csv",
+    "size": 200
+  },
+  "tool": {
+    "name": "measure.py",
+    "playwright": true,
+    "resolver": "8.8.8.8",
+    "concurrency": 10,
+    "page_timeout_ms": 30000,
+    "argv": [
+      "--targets",
+      "data/external/ipv6-target-lists-20260827/dataset/sites_pilot_200.csv",
+      "--vantage",
+      "jp-conoha",
+      "--concurrency",
+      "10"
+    ]
+  },
+  "date_end_utc": "2026-08-27T16:21:33+00:00",
+  "sites_measured": 197,
+  "sites_failed": 33
+}

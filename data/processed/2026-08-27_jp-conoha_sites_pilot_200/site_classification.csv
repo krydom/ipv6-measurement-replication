@@ -1,0 +1,201 @@
+site,country,in_country_pos,vantage,class_dns,class_reach,aaaa_but_unreachable,load_incomplete,initial_AAAA,initial_ipv6_reachable,main_status,final_url,n_hosts,n_hosts_aaaa,n_hosts_v6ok,n_hosts_aaaa_unreachable,n_first_party,failure_reason,crux_country_bucket,flags,list_source,classification_method
+docomo.ne.jp,Japan,3,jp-conoha,ipv4_only,ipv4_only,,,no,,,,1,0,0,0,1,,1000,,,ccTLD
+yahoo.co.jp,Japan,1,jp-conoha,ipv4_only,ipv4_only,,,no,,,,22,7,7,0,9,,1000,cc_variant_of_global,,manual_curated
+rakuten.co.jp,Japan,2,jp-conoha,ipv4_only,ipv4_only,,,no,,,,73,26,26,0,20,,1000,,,manual_curated
+benesse.ne.jp,Japan,8,jp-conoha,ipv4_only,ipv4_only,,,no,,,,1,0,0,0,1,,1000,,,ccTLD
+ameba.jp,Japan,14,jp-conoha,ipv4_only,ipv4_only,,,no,,,,3,0,0,0,3,,1000,,,ccTLD
+amazon.co.jp,Japan,13,jp-conoha,ipv4_only,ipv4_only,,,no,,,,4,2,2,0,2,,1000,cc_variant_of_global,,manual_curated
+monex.co.jp,Japan,20,jp-conoha,ipv4_only,ipv4_only,,,no,,,,1,0,0,0,1,,1000,,,ccTLD
+mbga.jp,Japan,4,jp-conoha,ipv4_only,ipv4_only,,,no,,,,9,6,6,0,3,,1000,,,ccTLD
+sengokuixa.jp,Japan,12,jp-conoha,ipv4_only,ipv4_only,,,no,,,,22,9,9,0,2,,1000,,,ccTLD
+ib-game.jp,Japan,19,jp-conoha,ipv4_only,ipv4_only,,,no,,,,6,5,5,0,1,,1000,,,ccTLD
+dmm.co.jp,Japan,5,jp-conoha,ipv4_only,ipv4_only,,,no,,,,18,10,10,0,3,,1000,,,manual_curated
+pia.jp,Japan,17,jp-conoha,ipv4_only,ipv4_only,,,no,,,,59,19,19,0,6,,1000,,,ccTLD
+bilibili.com,China,6,jp-conoha,ipv4_only,ipv4_only,,,no,,,,10,1,1,0,6,,1000,,,manual_curated
+auone.jp,Japan,7,jp-conoha,ipv4_only,ipv4_only,,,no,,,,56,27,27,0,4,,1000,,,ccTLD
+feishu.cn,China,3,jp-conoha,ipv4_only,ipv4_only,,,no,,,,36,19,19,0,2,,1000,,,manual_curated
+sbisec.co.jp,Japan,10,jp-conoha,ipv4_only,ipv4_only,,,no,,,,117,33,33,0,4,,1000,,,ccTLD
+baidu.com,China,2,jp-conoha,ipv4_only,ipv4_only,,,no,,,,11,2,2,0,9,,1000,,,manual_curated
+nicovideo.jp,Japan,9,jp-conoha,ipv4_only,ipv4_only,,,no,,,,176,48,48,0,12,,1000,,,manual_curated
+dmm.com,Japan,16,jp-conoha,ipv4_only,ipv4_only,,yes,no,,,,41,14,14,0,21,TimeoutError: Page.goto: Timeout 30000ms exceeded.,1000,,,manual_curated
+temu.com,China,12,jp-conoha,ipv4_only,ipv4_only,,,no,,,,11,6,6,0,5,,1000,,,manual_curated
+baidu-int.com,China,13,jp-conoha,ipv4_only,ipv4_only,,,no,,,,1,0,0,0,1,,1000,needs_review,,target_market_crux
+xiaomi.com,China,16,jp-conoha,ipv4_only,ipv4_only,,,no,,,,2,1,1,0,1,,1000,,,manual_curated
+qq.com,China,1,jp-conoha,ipv4_only,ipv4_only,,,no,,,,24,18,18,0,17,,1000,,,manual_curated
+douban.com,China,10,jp-conoha,ipv4_only,ipv4_only,,,no,,,,9,4,4,0,5,,1000,,,manual_curated
+chsi.com.cn,China,17,jp-conoha,ipv4_only,ipv4_only,,,no,,,,1,0,0,0,1,,1000,,,ccTLD
+jd.com,China,9,jp-conoha,ipv4_only,ipv4_only,,,no,,,,24,5,5,0,14,,1000,,,manual_curated
+coupang.com,Korea,2,jp-conoha,ipv4_only,ipv4_only,,,no,,,,2,0,0,0,2,,1000,,,manual_curated
+xiaohongshu.com,China,14,jp-conoha,ipv4_only,ipv4_only,,,no,,,,11,6,6,0,6,,1000,,,manual_curated
+kakao.com,Korea,3,jp-conoha,ipv4_only,ipv4_only,,,no,,,,9,4,4,0,2,,1000,,,manual_curated
+douyin.com,China,15,jp-conoha,ipv4_only,ipv4_only,,,no,,,,14,6,6,0,2,,1000,,,manual_curated
+zhihu.com,China,19,jp-conoha,ipv4_only,ipv4_only,,,no,,,,15,10,10,0,7,,1000,,,manual_curated
+alibaba.com,China,5,jp-conoha,ipv4_only,ipv4_only,,,no,,,,56,26,26,0,21,,1000,,,manual_curated
+xbbg.tv,Korea,5,jp-conoha,full,full,no,,yes,yes,,,2,2,2,0,1,,1000,needs_review,,target_market_crux
+naver.com,Korea,1,jp-conoha,ipv4_only,ipv4_only,,,no,,,,18,0,0,0,11,,1000,,,manual_curated
+aliyun.com,China,7,jp-conoha,partial,partial,no,,yes,yes,,,16,8,8,0,4,,1000,,,manual_curated
+dcinside.com,Korea,6,jp-conoha,ipv4_only,ipv4_only,,,no,,,,14,7,7,0,6,,1000,,,manual_curated
+daum.net,Korea,4,jp-conoha,ipv4_only,ipv4_only,,,no,,,,30,12,12,0,10,,1000,,,manual_curated
+ppomppu.co.kr,Korea,12,jp-conoha,ipv4_only,ipv4_only,,,no,,,,1,0,0,0,1,,1000,,,ccTLD
+taobao.com,China,4,jp-conoha,partial,partial,no,,yes,yes,,,29,16,16,0,9,,1000,,,manual_curated
+inven.co.kr,Korea,7,jp-conoha,ipv4_only,ipv4_only,,,no,,,,26,11,11,0,6,,1000,,,manual_curated
+ruliweb.com,Korea,8,jp-conoha,ipv4_only,ipv4_only,,,no,,,,47,21,21,0,8,,1000,,,manual_curated
+dhlottery.co.kr,Korea,13,jp-conoha,ipv4_only,ipv4_only,,,no,,,,11,8,8,0,3,,1000,,,ccTLD
+11st.co.kr,Korea,17,jp-conoha,ipv4_only,ipv4_only,,,no,,,,1,0,0,0,1,,1000,,,ccTLD
+donga.com,Korea,11,jp-conoha,ipv4_only,ipv4_only,,,no,,,,47,24,24,0,5,,1000,,,manual_curated
+filejo.com,Korea,16,jp-conoha,ipv4_only,ipv4_only,,,no,,,,23,9,9,0,5,,1000,needs_review,,target_market_crux
+ddal.xyz,Korea,20,jp-conoha,full,full,no,,yes,yes,,,1,1,1,0,1,,1000,needs_review,,target_market_crux
+chosun.com,Korea,10,jp-conoha,ipv4_only,ipv4_only,,,no,,,,40,25,25,0,3,,1000,,,manual_curated
+gmarket.co.kr,Korea,9,jp-conoha,ipv4_only,ipv4_only,,,no,,,,4,1,1,0,2,,1000,,,manual_curated
+google.com,USA,1,jp-conoha,full,full,no,,yes,yes,,,5,5,5,0,4,,1000,,,manual_curated
+pdpop.com,Korea,19,jp-conoha,ipv4_only,ipv4_only,,,no,,,,10,3,3,0,5,,1000,needs_review,,target_market_crux
+facebook.com,USA,3,jp-conoha,full,full,no,,yes,yes,,,4,4,4,0,2,,1000,,,manual_curated
+163.com,China,11,jp-conoha,ipv4_only,ipv4_only,,yes,no,,,,25,10,10,0,9,TimeoutError: Page.goto: Timeout 30000ms exceeded.,1000,,,manual_curated
+apple.com,USA,6,jp-conoha,partial,partial,no,,yes,yes,,,3,2,2,0,3,,1000,,,manual_curated
+ebay.com,USA,7,jp-conoha,ipv4_only,ipv4_only,,,no,,,,3,0,0,0,2,,1000,,,manual_curated
+khan.co.kr,Korea,15,jp-conoha,ipv4_only,ipv4_only,,,no,,,,55,27,27,0,8,,1000,,,ccTLD
+danawa.com,Korea,18,jp-conoha,ipv4_only,ipv4_only,,,no,,,,36,10,10,0,9,,1000,,,manual_curated
+indeed.com,USA,9,jp-conoha,ipv4_only,ipv4_only,,,no,,,,2,0,0,0,2,,1000,,,manual_curated
+weather.gov,USA,11,jp-conoha,full,full,no,,yes,yes,,,6,6,6,0,2,,1000,government,,ccTLD
+wikipedia.org,USA,14,jp-conoha,full,full,no,,yes,yes,,,2,2,2,0,2,,1000,,,manual_curated
+youtube.com,USA,4,jp-conoha,full,full,no,,yes,yes,,,11,11,11,0,2,,1000,,,manual_curated
+ups.com,USA,16,jp-conoha,ipv4_only,ipv4_only,,yes,no,,,,1,0,0,0,1,Error: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://ups.com/,1000,,,manual_curated
+microsoft.com,USA,13,jp-conoha,partial,partial,no,,yes,yes,,,35,20,20,0,7,,1000,,,manual_curated
+archive.org,USA,15,jp-conoha,ipv4_only,ipv4_only,,,no,,,,4,0,0,0,4,,1000,,,manual_curated
+usps.com,USA,8,jp-conoha,ipv4_only,ipv4_only,,,no,,,,71,28,28,0,2,,1000,government,,manual_curated
+amazon.com,USA,5,jp-conoha,ipv4_only,ipv4_only,,,no,,,,45,6,6,0,5,,1000,,,manual_curated
+reddit.com,USA,20,jp-conoha,partial,partial,no,,yes,yes,,,2,1,1,0,2,,1000,,,manual_curated
+uscis.gov,USA,12,jp-conoha,partial,partial,no,,yes,yes,,,26,24,24,0,2,,1000,government,,ccTLD
+walmart.com,USA,10,jp-conoha,ipv4_only,ipv4_only,,,no,,,,9,3,3,0,3,,1000,,,manual_curated
+mobile.de,Germany,3,jp-conoha,full,full,no,,yes,yes,,,3,3,3,0,2,,1000,,,manual_curated
+yahoo.com,USA,2,jp-conoha,partial,partial,no,,yes,yes,,,117,40,40,0,17,,1000,,,manual_curated
+ebay.de,Germany,4,jp-conoha,ipv4_only,ipv4_only,,,no,,,,3,0,0,0,2,,1000,cc_variant_of_global,,ccTLD
+roblox.com,USA,19,jp-conoha,ipv4_only,ipv4_only,,,no,,,,15,3,3,0,7,,1000,,,manual_curated
+t-online.de,Germany,1,jp-conoha,ipv4_only,ipv4_only,,,no,,,,12,7,7,0,8,,1000,,,manual_curated
+eastmoney.com,China,20,jp-conoha,partial,partial,no,,yes,yes,,,28,25,24,1,17,,1000,,,manual_curated
+bild.de,Germany,2,jp-conoha,ipv4_only,ipv4_only,,,no,,,,31,11,11,0,14,,1000,,,manual_curated
+nytimes.com,USA,17,jp-conoha,ipv4_only,ipv4_only,,,no,,,,93,29,29,0,10,,1000,,,manual_curated
+arbeitsagentur.de,Germany,6,jp-conoha,ipv4_only,ipv4_only,,,no,,,,4,0,0,0,4,,1000,,,ccTLD
+rtl.de,Germany,8,jp-conoha,ipv4_only,ipv4_only,,,no,,,,14,8,8,0,5,,1000,,,manual_curated
+markt.de,Germany,5,jp-conoha,ipv4_only,ipv4_only,,,no,,,,9,3,3,0,6,,1000,,,ccTLD
+check24.de,Germany,9,jp-conoha,ipv4_only,ipv4_only,,,no,,,,16,2,2,0,12,,1000,,,manual_curated
+espn.com,USA,18,jp-conoha,partial,partial,no,,yes,yes,,,132,48,48,0,9,,1000,,,manual_curated
+immobilienscout24.de,Germany,17,jp-conoha,ipv4_only,ipv4_only,,,no,,,,4,0,0,0,2,,1000,,,manual_curated
+amazon.de,Germany,10,jp-conoha,ipv4_only,ipv4_only,,,no,,,,11,4,4,0,4,,1000,cc_variant_of_global,,ccTLD
+ladies.de,Germany,13,jp-conoha,full,full,no,,yes,yes,,,5,5,5,0,2,,1000,adult_suspect,,ccTLD
+kleinanzeigen.de,Germany,12,jp-conoha,partial,partial,no,,yes,yes,,,9,8,8,0,6,,1000,,,manual_curated
+gmx.net,Germany,16,jp-conoha,ipv4_only,ipv4_only,,,no,,,,9,0,0,0,6,,1000,,,manual_curated
+otto.de,Germany,11,jp-conoha,ipv4_only,ipv4_only,,,no,,,,7,2,2,0,5,,1000,,,manual_curated
+comdirect.de,Germany,18,jp-conoha,ipv4_only,ipv4_only,,,no,,,,4,0,0,0,4,,1000,,,ccTLD
+telekom.de,Germany,15,jp-conoha,partial,partial,no,,yes,yes,,,9,5,5,0,6,,1000,,,manual_curated
+bahn.de,Germany,19,jp-conoha,ipv4_only,ipv4_only,,,no,,,,6,5,5,0,3,,1000,,,manual_curated
+dord.gov.in,India,5,jp-conoha,ipv4_only,ipv4_only,,,no,,,,2,1,1,0,2,,1000,government,,ccTLD
+sbi.bank.in,India,3,jp-conoha,ipv4_only,ipv4_only,,,no,,,,7,4,4,0,2,,1000,,,ccTLD
+dhl.de,Germany,20,jp-conoha,full,full,no,,yes,yes,,,5,5,5,0,2,,1000,,,manual_curated
+vodafone.de,Germany,7,jp-conoha,ipv4_only,ipv4_only,,yes,no,,,,9,4,4,0,7,TimeoutError: Page.goto: Timeout 30000ms exceeded.,1000,,,manual_curated
+zalando.de,Germany,14,jp-conoha,full,full,no,yes,yes,yes,,,1,1,1,0,1,TimeoutError: Page.goto: Timeout 30000ms exceeded.,1000,,,manual_curated
+gst.gov.in,India,11,jp-conoha,ipv4_only,ipv4_only,,,no,,,,10,7,7,0,3,,1000,government,,ccTLD
+rajasthan.gov.in,India,9,jp-conoha,partial,partial,no,,yes,yes,,,9,6,6,0,5,,1000,government,,ccTLD
+up.nic.in,India,14,jp-conoha,ipv4_only,ipv4_only,,,no,,,,4,3,3,0,1,,1000,government,,ccTLD
+eci.gov.in,India,17,jp-conoha,ipv4_only,ipv4_only,,,no,,,,16,12,12,0,2,,1000,government,,ccTLD
+digilocker.gov.in,India,15,jp-conoha,ipv4_only,ipv4_only,,,no,,,,10,6,6,0,3,,1000,government,,ccTLD
+tn.gov.in,India,8,jp-conoha,ipv4_only,ipv4_only,,yes,no,,,,1,0,0,0,1,TimeoutError: Page.goto: Timeout 30000ms exceeded.,1000,government,,ccTLD
+samarth.edu.in,India,20,jp-conoha,ipv4_only,ipv4_only,,,no,,,,5,3,3,0,1,,1000,,,ccTLD
+indianrail.gov.in,India,16,jp-conoha,ipv4_only,ipv4_only,,,no,,,,77,35,35,0,2,,1000,government,,ccTLD
+cdiscount.com,France,8,jp-conoha,ipv4_only,ipv4_only,,,no,,,,2,0,0,0,2,,1000,,,manual_curated
+lefigaro.fr,France,4,jp-conoha,partial,partial,no,,yes,yes,,,19,9,9,0,7,,1000,,,manual_curated
+interieur.gouv.fr,France,7,jp-conoha,full,full,no,,yes,yes,,,3,3,3,0,2,,1000,government,,ccTLD
+laposte.fr,France,12,jp-conoha,ipv4_only,ipv4_only,,,no,,,,2,0,0,0,2,,1000,,,manual_curated
+impots.gouv.fr,France,5,jp-conoha,ipv4_only,ipv4_only,,,no,,,,3,1,1,0,3,,1000,government,,manual_curated
+ameli.fr,France,6,jp-conoha,ipv4_only,ipv4_only,,,no,,,,4,2,2,0,2,,1000,government,,manual_curated
+free.fr,France,3,jp-conoha,partial,partial,no,,yes,yes,,,12,7,7,0,3,,1000,,,manual_curated
+kerala.gov.in,India,19,jp-conoha,ipv4_only,ipv4_only,,,no,,,,10,9,9,0,1,,1000,government,,ccTLD
+20minutes.fr,France,13,jp-conoha,ipv4_only,ipv4_only,,,no,,,,11,8,8,0,5,,1000,,,ccTLD
+franceinfo.fr,France,9,jp-conoha,ipv4_only,ipv4_only,,,no,,,,19,8,8,0,4,,1000,,,manual_curated
+leparisien.fr,France,19,jp-conoha,ipv4_only,ipv4_only,,,no,,,,2,1,1,0,2,,1000,,,ccTLD
+uidai.gov.in,India,18,jp-conoha,ipv4_only,ipv4_only,,yes,no,,,,1,0,0,0,1,TimeoutError: Page.goto: Timeout 30000ms exceeded.,1000,government,,ccTLD
+amazon.fr,France,18,jp-conoha,ipv4_only,ipv4_only,,,no,,,,8,3,3,0,4,,1000,cc_variant_of_global,,ccTLD
+bfmtv.com,France,10,jp-conoha,ipv4_only,ipv4_only,,,no,,,,23,14,14,0,3,,1000,,,manual_curated
+credit-agricole.fr,France,11,jp-conoha,ipv4_only,ipv4_only,,,no,,,,9,1,1,0,3,,1000,,,manual_curated
+repubblica.it,Italy,3,jp-conoha,ipv4_only,ipv4_only,,,no,,,,26,12,12,0,3,,1000,,,manual_curated
+agenziaentrate.gov.it,Italy,1,jp-conoha,ipv4_only,ipv4_only,,,no,,,,3,0,0,0,2,,1000,government,,manual_curated
+everyeye.it,Italy,6,jp-conoha,full,full,no,,yes,yes,,,9,9,9,0,5,,1000,,,ccTLD
+tim.it,Italy,10,jp-conoha,ipv4_only,ipv4_only,,,no,,,,1,0,0,0,1,,1000,,,manual_curated
+interno.gov.it,Italy,11,jp-conoha,ipv4_only,ipv4_only,,,no,,,,1,0,0,0,1,,1000,government,,ccTLD
+inps.it,Italy,9,jp-conoha,ipv4_only,ipv4_only,,,no,,,,7,3,3,0,2,,1000,government,,manual_curated
+virgilio.it,Italy,5,jp-conoha,ipv4_only,ipv4_only,,,no,,,,18,9,9,0,2,,1000,,,manual_curated
+snai.it,Italy,12,jp-conoha,ipv4_only,ipv4_only,,,no,,,,2,0,0,0,2,,1000,,,ccTLD
+subito.it,Italy,8,jp-conoha,ipv4_only,ipv4_only,,,no,,,,28,17,17,0,7,,1000,,,manual_curated
+ladepeche.fr,France,20,jp-conoha,ipv4_only,ipv4_only,,,no,,,,39,17,17,0,5,,1000,,,ccTLD
+orange.fr,France,1,jp-conoha,ipv4_only,ipv4_only,,,no,,,,26,20,20,0,6,,1000,,,manual_curated
+corriere.it,Italy,2,jp-conoha,ipv4_only,ipv4_only,,,no,,,,57,31,31,0,7,,1000,,,manual_curated
+giallozafferano.it,Italy,13,jp-conoha,ipv4_only,ipv4_only,,,no,,,,21,18,18,0,2,,1000,,,manual_curated
+poste.it,Italy,7,jp-conoha,ipv4_only,ipv4_only,,,no,,,,9,2,2,0,3,,1000,government,,manual_curated
+aruba.it,Italy,14,jp-conoha,ipv4_only,ipv4_only,,,no,,,,9,7,7,0,3,,1000,,,ccTLD
+mediaset.it,Italy,4,jp-conoha,partial,partial,no,,yes,yes,,,22,15,15,0,7,,1000,,,manual_curated
+amazon.it,Italy,18,jp-conoha,ipv4_only,ipv4_only,,,no,,,,7,3,3,0,4,,1000,cc_variant_of_global,,ccTLD
+ebay.co.uk,UK,1,jp-conoha,ipv4_only,ipv4_only,,,no,,,,3,0,0,0,2,,1000,cc_variant_of_global,,ccTLD
+immobiliare.it,Italy,20,jp-conoha,ipv4_only,ipv4_only,,,no,,,,5,1,1,0,2,,1000,,,manual_curated
+tesco.com,UK,5,jp-conoha,ipv4_only,ipv4_only,,,no,,,,1,0,0,0,1,,1000,,,manual_curated
+account.gov.uk,UK,3,jp-conoha,ipv4_only,ipv4_only,,,no,,,,1,0,0,0,1,,1000,government,,ccTLD
+sainsburys.co.uk,UK,7,jp-conoha,full,full,no,,yes,yes,,,1,1,1,0,1,,1000,,,manual_curated
+lloydsbank.co.uk,UK,4,jp-conoha,ipv4_only,ipv4_only,,,no,,,,2,0,0,0,1,,1000,,,ccTLD
+asda.com,UK,8,jp-conoha,full,full,no,,yes,yes,,,3,3,3,0,2,,1000,,,manual_curated
+journaldesfemmes.fr,France,14,jp-conoha,ipv4_only,ipv4_only,,yes,no,,,,227,43,43,0,7,TimeoutError: Page.goto: Timeout 30000ms exceeded.,1000,,,ccTLD
+santander.co.uk,UK,6,jp-conoha,ipv4_only,ipv4_only,,,no,,,,7,3,3,0,3,,1000,,,ccTLD
+gazzetta.it,Italy,19,jp-conoha,ipv4_only,ipv4_only,,,no,,,,33,21,21,0,4,,1000,,,manual_curated
+morrisons.com,UK,9,jp-conoha,ipv4_only,ipv4_only,,,no,,,,8,4,4,0,2,,1000,,,manual_curated
+tax.service.gov.uk,UK,11,jp-conoha,ipv4_only,ipv4_only,,,no,,,,4,2,2,0,3,,1000,government,,ccTLD
+homeoffice.gov.uk,UK,13,jp-conoha,ipv4_only,ipv4_only,,,no,,,,3,2,2,0,1,,1000,government,,ccTLD
+next.co.uk,UK,14,jp-conoha,full,full,no,,yes,yes,,,2,2,2,0,2,,1000,,,ccTLD
+company-information.service.gov.uk,UK,15,jp-conoha,ipv4_only,ipv4_only,,,no,,,,2,1,1,0,1,,1000,government,,ccTLD
+sky.com,UK,2,jp-conoha,ipv4_only,ipv4_only,,,no,,,,21,10,10,0,5,,1000,,,manual_curated
+amazon.co.uk,UK,10,jp-conoha,ipv4_only,ipv4_only,,,no,,,,9,4,4,0,4,,1000,cc_variant_of_global,,ccTLD
+lavoro.gov.it,Italy,17,jp-conoha,ipv4_only,ipv4_only,,,no,,,,4,2,2,0,1,,1000,government,,ccTLD
+bbc.com,UK,12,jp-conoha,partial,partial,no,,yes,yes,,,46,27,27,0,4,,1000,,,manual_curated
+citizensadvice.org.uk,UK,20,jp-conoha,ipv4_only,ipv4_only,,,no,,,,4,2,2,0,2,,1000,,,ccTLD
+ozon.ru,Russia,3,jp-conoha,ipv4_only,ipv4_only,,,no,,,,3,0,0,0,1,,1000,,,manual_curated
+newsnow.co.uk,UK,17,jp-conoha,ipv4_only,ipv4_only,,,no,,,,23,17,17,0,2,,1000,,,ccTLD
+istruzione.it,Italy,16,jp-conoha,ipv4_only,ipv4_only,,yes,no,,,,3,0,0,0,2,TimeoutError: Page.goto: Timeout 30000ms exceeded.,1000,,,ccTLD
+vivastreet.co.uk,UK,16,jp-conoha,ipv4_only,ipv4_only,,,no,,,,3,1,1,0,1,,1000,,,ccTLD
+ee.co.uk,UK,19,jp-conoha,ipv4_only,ipv4_only,,,no,,,,12,10,10,0,1,,1000,,,ccTLD
+gosuslugi.ru,Russia,6,jp-conoha,ipv4_only,ipv4_only,,,no,,,,2,0,0,0,1,,1000,government,,manual_curated
+shein.co.uk,UK,18,jp-conoha,ipv4_only,ipv4_only,,,no,,,,15,3,3,0,2,,1000,,,ccTLD
+wildberries.ru,Russia,12,jp-conoha,full,full,no,,yes,yes,,,2,2,2,0,2,,1000,,,manual_curated
+drom.ru,Russia,4,jp-conoha,ipv4_only,ipv4_only,,,no,,,,11,2,2,0,7,,1000,,,manual_curated
+yandex.ru,Russia,1,jp-conoha,partial,partial,no,,yes,yes,,,22,12,12,0,3,,1000,,,manual_curated
+mos.ru,Russia,8,jp-conoha,ipv4_only,ipv4_only,,yes,no,,,,9,2,2,0,4,TimeoutError: Page.goto: Timeout 30000ms exceeded.,1000,,,ccTLD
+hh.ru,Russia,7,jp-conoha,ipv4_only,ipv4_only,,,no,,,,47,7,7,0,4,,1000,,,manual_curated
+kontur.ru,Russia,9,jp-conoha,ipv4_only,ipv4_only,,,no,,,,54,9,9,0,7,,1000,,,ccTLD
+alfabank.ru,Russia,17,jp-conoha,ipv4_only,ipv4_only,,,no,,,,1,0,0,0,1,,1000,,,manual_curated
+sberbank.ru,Russia,15,jp-conoha,ipv4_only,ipv4_only,,,no,,,,1,0,0,0,1,,1000,,,manual_curated
+vk.ru,Russia,5,jp-conoha,ipv4_only,ipv4_only,,,no,,,,19,4,4,0,10,,1000,,,ccTLD
+vk.com,Russia,13,jp-conoha,ipv4_only,ipv4_only,,,no,,,,21,4,4,0,3,,1000,,,manual_curated
+mail.ru,Russia,2,jp-conoha,partial,partial,no,yes,yes,yes,,,47,19,19,0,13,TimeoutError: Page.goto: Timeout 30000ms exceeded.,1000,,,manual_curated
+rambler.ru,Russia,10,jp-conoha,ipv4_only,ipv4_only,,,no,,,,64,11,11,0,25,,1000,,,ccTLD
+tutu.ru,Russia,14,jp-conoha,ipv4_only,ipv4_only,,,no,,,,44,6,6,0,15,,1000,,,ccTLD
+max.ru,Russia,18,jp-conoha,ipv4_only,ipv4_only,,,no,,,,4,2,2,0,1,,1000,,,ccTLD
+dzen.ru,Russia,20,jp-conoha,partial,partial,no,,yes,yes,,,30,14,14,0,4,,1000,,,manual_curated
+vkvideo.ru,Russia,16,jp-conoha,ipv4_only,ipv4_only,,,no,,,,49,7,7,0,3,,1000,,,ccTLD
+avito.ru,Russia,19,jp-conoha,ipv4_only,ipv4_only,,yes,no,,,,118,14,14,0,5,TimeoutError: Page.goto: Timeout 30000ms exceeded.,1000,,,manual_curated
+japanpost.jp,Japan,11,jp-conoha,loading_failure,loading_failure,,,,,,,0,0,0,0,0,Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://japanpost.jp/,1000,government,,ccTLD
+gree-pf.net,Japan,6,jp-conoha,loading_failure,loading_failure,,,,,,,0,0,0,0,0,Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://gree-pf.net/,1000,,,target_market_crux
+gree-apps.net,Japan,15,jp-conoha,loading_failure,loading_failure,,,,,,,0,0,0,0,0,Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://gree-apps.net/,1000,,,target_market_crux
+kuronekoyamato.co.jp,Japan,18,jp-conoha,loading_failure,loading_failure,,,,,,,0,0,0,0,0,Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://kuronekoyamato.co.jp/,1000,,,ccTLD
+mioffice.cn,China,8,jp-conoha,loading_failure,loading_failure,,,,,,,0,0,0,0,0,Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://mioffice.cn/,1000,,,ccTLD
+shopee.io,China,18,jp-conoha,loading_failure,loading_failure,,,,,,,0,0,0,0,0,Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://shopee.io/,1000,,,target_market_crux
+saramin.co.kr,Korea,14,jp-conoha,loading_failure,loading_failure,,,,,,,0,0,0,0,0,TimeoutError: Page.goto: Timeout 30000ms exceeded.,1000,,,ccTLD
+bihar.gov.in,India,2,jp-conoha,loading_failure,loading_failure,,,,,,,0,0,0,0,0,Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://bihar.gov.in/,1000,government,,ccTLD
+parivahan.gov.in,India,7,jp-conoha,loading_failure,loading_failure,,,,,,,0,0,0,0,0,Error: Page.goto: net::ERR_CONNECTION_RESET at https://parivahan.gov.in/,1000,government,,ccTLD
+karnataka.gov.in,India,1,jp-conoha,loading_failure,loading_failure,,,,,,,0,0,0,0,0,TimeoutError: Page.goto: Timeout 30000ms exceeded.,1000,government,,ccTLD
+mp.gov.in,India,4,jp-conoha,loading_failure,loading_failure,,,,,,,0,0,0,0,0,TimeoutError: Page.goto: Timeout 30000ms exceeded.,1000,government,,ccTLD
+wb.gov.in,India,6,jp-conoha,loading_failure,loading_failure,,,,,,,0,0,0,0,0,TimeoutError: Page.goto: Timeout 30000ms exceeded.,1000,government,,ccTLD
+ouest-france.fr,France,2,jp-conoha,loading_failure,loading_failure,,,,,,,0,0,0,0,0,Error: Page.goto: net::ERR_CONNECTION_REFUSED at https://ouest-france.fr/,1000,,,manual_curated
+up.gov.in,India,10,jp-conoha,loading_failure,loading_failure,,,,,,,0,0,0,0,0,TimeoutError: Page.goto: Timeout 30000ms exceeded.,1000,government,,ccTLD
+gujarat.gov.in,India,13,jp-conoha,loading_failure,loading_failure,,,,,,,0,0,0,0,0,TimeoutError: Page.goto: Timeout 30000ms exceeded.,1000,government,,ccTLD
+epfindia.gov.in,India,12,jp-conoha,loading_failure,loading_failure,,,,,,,0,0,0,0,0,TimeoutError: Page.goto: Timeout 30000ms exceeded.,1000,government,,ccTLD
+maxifoot.fr,France,15,jp-conoha,loading_failure,loading_failure,,,,,,,0,0,0,0,0,Error: Page.goto: net::ERR_CONNECTION_REFUSED at https://maxifoot.fr/,1000,,,ccTLD
+leclercdrive.fr,France,16,jp-conoha,loading_failure,loading_failure,,,,,,,0,0,0,0,0,Error: Page.goto: net::ERR_CONNECTION_RESET at https://leclercdrive.fr/,1000,,,ccTLD
+urssaf.fr,France,17,jp-conoha,loading_failure,loading_failure,,,,,,,0,0,0,0,0,Error: Page.goto: net::ERR_CONNECTION_RESET at https://urssaf.fr/,1000,,,ccTLD
+vivaticket.it,Italy,15,jp-conoha,loading_failure,loading_failure,,,,,,,0,0,0,0,0,TimeoutError: Page.goto: Timeout 30000ms exceeded.,1000,,,ccTLD
+gov.ru,Russia,11,jp-conoha,loading_failure,loading_failure,,,,,,,0,0,0,0,0,TimeoutError: Page.goto: Timeout 30000ms exceeded.,1000,,,ccTLD

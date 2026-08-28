@@ -1,0 +1,22 @@
+domain,country,in_country_pos,crux_country_bucket,crux_global_bucket,n_origins_top_bucket,classification_method,evidence,flags,list_source
+miz-site.com,Japan,10001,50000,500000,0,target_market_crux,crux only in: jp(50000),,crux
+mizujin.co.jp,Japan,10002,50000,500000,0,ccTLD,.co.jp,,crux
+mkyuyo.jp,Japan,10003,50000,500000,0,ccTLD,.jp,,crux
+mmt-tv.co.jp,Japan,10004,50000,500000,0,ccTLD,.co.jp,,crux
+jinzhou360.com,China,10001,,,,chinaz_rank,chinaz #13057,,chinaz
+kenli.gov.cn,China,10002,,,,chinaz_rank,chinaz #13058,government,chinaz
+noblesse.com,Korea,10001,50000,1000000,0,target_market_crux,"crux only in: de(1000000),kr(50000),us(500000)",needs_review,crux
+ezssc.in,India,10001,50000,500000,0,ccTLD,.in,,crux
+ezypay.co.in,India,10002,50000,500000,0,ccTLD,.co.in,,crux
+f1infoservices.com,India,10003,50000,500000,0,target_market_crux,crux only in: in(50000),,crux
+faballey.com,India,10004,50000,500000,0,target_market_crux,crux only in: in(50000),,crux
+fabklean.com,India,10005,50000,500000,0,target_market_crux,crux only in: in(50000),,crux
+adn-encheres-live.fr,France,10001,50000,1000000,0,ccTLD,.fr,,crux
+fablestreet.com,India,10006,50000,500000,0,target_market_crux,"crux only in: gb(1000000),in(50000)",,crux
+facescanada.com,India,10007,50000,500000,0,target_market_crux,"crux only in: gb(1000000),in(50000)",,crux
+fair24play.win,India,10008,50000,500000,0,target_market_crux,crux only in: in(50000),,crux
+adoma-services.fr,France,10002,50000,1000000,0,ccTLD,.fr,,crux
+aegpresents.fr,France,10003,50000,1000000,0,ccTLD,.fr,,crux
+aeroports-voyages.fr,France,10004,50000,1000000,0,ccTLD,.fr,,crux
+agriferstore.it,Italy,10001,50000,1000000,0,ccTLD,.it,,crux
+60m.org,Russia,10001,50000,1000000,0,target_market_crux,"crux only in: de(500000),ru(50000)",,crux
