@@ -110,11 +110,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-dir", required=True)
     ap.add_argument("--targets", default="", help="目标 CSV，用于联结 flags 等元数据")
+    ap.add_argument("--home-only", action="store_true",
+                    help="只用首页出现的资源（把 +links 数据降到仅首页口径）")
     args = ap.parse_args()
 
     run_dir = Path(args.run_dir)
     run_name = run_dir.name
     res_rows = read_csv(run_dir / "resources.csv")
+    if args.home_only:            # 旧数据无 source_page 列 → 视为 home
+        res_rows = [r for r in res_rows
+                    if r.get("source_page", "home") in ("home", "")]
     fail_rows = read_csv(run_dir / "failures.csv")
     if not res_rows and not fail_rows:
         sys.exit(f"no data in {run_dir}")

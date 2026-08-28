@@ -42,6 +42,7 @@ RESOURCE_COLUMNS = [
     "initial_A", "initial_AAAA", "initial_ipv6_reachable",
     "resource_domain", "resource_type", "resource_A", "resource_AAAA",
     "resource_ipv6_reachable", "first_party", "http_status", "resource_url",
+    "source_page",
 ]
 FAILURE_COLUMNS = ["site", "country", "in_country_pos", "vantage", "timestamp",
                    "failure_reason", "failure_detail"]
@@ -160,16 +161,38 @@ class Prober:
         return {"dns_cache": len(self._dns_cache), "v6_cache": len(self._v6_cache)}
 
 
-async def measure_site(browser, prober, row, vantage):
-    """加载一个站点首页，返回 (resource_rows, failure_row或None)。"""
+def pick_links(hrefs, site_e1, final_url, n, seed):
+    """从页面锚链接中确定性抽取 n 个站内链接（同 eTLD+1，去重，种子可复现）。"""
+    import random
+    seen, cands = set(), []
+    for href in hrefs:
+        if not href.startswith(("http://", "https://")):
+            continue
+        try:
+            host = href.split("/", 3)[2].split(":")[0].lower().strip(".")
+        except IndexError:
+            continue
+        url = href.split("#")[0]
+        if (etld1(host) == site_e1 and url not in seen
+                and url.rstrip("/") != final_url.rstrip("/")):
+            seen.add(url)
+            cands.append(url)
+    if len(cands) <= n:
+        return cands
+    return random.Random(seed).sample(cands, n)
+
+
+async def measure_site(browser, prober, row, vantage, n_links=0):
+    """加载首页（可选：再访问 n_links 个站内链接），返回 (resource_rows, failure_row或None)。"""
     site = row["domain"]
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    requests = []                                # (url, resource_type, status)
+    requests = []                                # (url, resource_type, status, source_page)
+    tag = {"cur": "home"}
     final_url, main_status, failure_msg = "", "", None
     context = await browser.new_context(ignore_https_errors=True)
     page = await context.new_page()
     page.on("response", lambda resp: requests.append(
-        (resp.url, resp.request.resource_type, resp.status)))
+        (resp.url, resp.request.resource_type, resp.status, tag["cur"])))
     try:
         resp = await page.goto(f"https://{site}/", timeout=PAGE_TIMEOUT_MS,
                                wait_until="load")
@@ -180,6 +203,19 @@ async def measure_site(browser, prober, row, vantage):
                                            timeout=NETWORKIDLE_TIMEOUT_MS)
         except Exception:
             pass
+        if n_links > 0:                          # 原论文协议：首页 + n 个站内链接
+            try:
+                hrefs = await page.eval_on_selector_all(
+                    "a[href]", "els => els.map(e => e.href)")
+            except Exception:
+                hrefs = []
+            links = pick_links(hrefs, etld1(site), final_url, n_links, seed=site)
+            for i, url in enumerate(links, 1):
+                tag["cur"] = f"link{i}"
+                try:
+                    await page.goto(url, timeout=PAGE_TIMEOUT_MS, wait_until="load")
+                except Exception:
+                    pass                         # 单个内链失败不影响站点
     except Exception as exc:
         failure_msg = str(exc).splitlines()[0][:300] if str(exc) else type(exc).__name__
     finally:
@@ -199,9 +235,10 @@ async def measure_site(browser, prober, row, vantage):
     init_a, init_aaaa = await prober.resolve(site)
     init_v6 = await prober.v6_reachable(site)
 
-    # hostname 去重：每个 hostname 记一行（保留首个 URL / 状态 / 类型作为代表）
+    # hostname 去重：每个 hostname 记一行（保留首次出现的 URL/状态/类型；
+    # source_page = 首次出现的页面，home 在前 → "home" 即「首页就出现过」）
     seen, rows_out = {}, []
-    for url, rtype, status in requests:
+    for url, rtype, status, src in requests:
         if not url.startswith(("http://", "https://")):
             continue                             # data:/blob: 等无主机名
         try:
@@ -209,8 +246,8 @@ async def measure_site(browser, prober, row, vantage):
         except IndexError:
             continue
         if host and host not in seen:
-            seen[host] = (url, rtype, status)
-    for host, (url, rtype, status) in seen.items():
+            seen[host] = (url, rtype, status, src)
+    for host, (url, rtype, status, src) in seen.items():
         a, aaaa = await prober.resolve(host)
         v6 = await prober.v6_reachable(host)
         rows_out.append({**base,
@@ -221,7 +258,8 @@ async def measure_site(browser, prober, row, vantage):
             "resource_A": ";".join(a), "resource_AAAA": ";".join(aaaa),
             "resource_ipv6_reachable": v6,
             "first_party": "yes" if etld1(host) == site_e1 else "no",
-            "http_status": status, "resource_url": url[:500]})
+            "http_status": status, "resource_url": url[:500],
+            "source_page": src})
     return rows_out, failure
 
 
@@ -296,6 +334,8 @@ async def main():
                     help="重测上一轮的失败站点（旧 failures.csv 自动存档）")
     ap.add_argument("--browser-restart", type=int, default=100,
                     help="每 N 站整体重启一次浏览器（防内存泄漏）")
+    ap.add_argument("--links", type=int, default=0,
+                    help="首页之外再访问 N 个站内链接（原论文协议 N=5；0=仅首页）")
     args = ap.parse_args()
 
     targets_path = Path(args.targets)
@@ -332,7 +372,7 @@ async def main():
     meta["vantage"]["public_ips"] = detect_public_ips()
     meta["target_set"] = {"name": targets_path.name, "size": len(targets)}
     meta["tool"] = {"name": "measure.py", "git_commit": git_commit(),
-                    "resolver": args.resolver,
+                    "links": args.links, "resolver": args.resolver,
                     "page_timeout_ms": PAGE_TIMEOUT_MS,
                     "site_hard_timeout_s": SITE_HARD_TIMEOUT}
     attempt = {"date_start_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -361,8 +401,8 @@ async def main():
         async with sem:
             try:
                 rows_out, failure = await asyncio.wait_for(
-                    measure_site(browser, prober, row, args.vantage),
-                    timeout=SITE_HARD_TIMEOUT)
+                    measure_site(browser, prober, row, args.vantage, args.links),
+                    timeout=SITE_HARD_TIMEOUT + 35 * args.links)
             except Exception as exc:  # 兜底：单站异常/超时不拖垮整轮
                 reason = ("site_hard_timeout"
                           if isinstance(exc, asyncio.TimeoutError)
