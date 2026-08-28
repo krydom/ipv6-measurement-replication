@@ -33,7 +33,7 @@ Heidemann）的 full/partial/unavailable 分类方法，并做三个扩展：
 │   └── external/      目标数据集、Tranco 榜单（入库同步）＋原论文数据（DUA 禁分发，自行申请）
 ├── results/           分析产出（pilot 报告、校验报告、汇总表）
 ├── figures/           论文/报告用图
-├── docs/              数据集交接报告、方法学、实验记录
+├── docs/              数据集交接报告、方法学、findings.md 发现清单（论文素材）
 ├── notebooks/         探索性分析
 └── scripts/           setup_vantage.sh：新测量点一键置备
 ```
