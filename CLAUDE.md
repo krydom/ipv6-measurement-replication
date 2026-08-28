@@ -131,8 +131,9 @@ Tranco top-100k 域名 + DNS 解析结果，三次快照（2024-11-15 / 2025-04-
 
 ## 7. 仓库约定（与 README 一致）
 
-- `data/` 原则上不入 Git；例外：`data/external/ipv6-target-lists-20260827/` 私有仓库期间
-  临时入库（公开前 filter-repo 清历史），原论文数据（DUA 禁分发）**永远不入库**。
+- 数据入库策略（2026-08-29 起）：**非大文件（<50MB）且非原论文数据 → 都入库同步**
+  （目标数据集、Tranco 榜单、目标清单等；私有仓库期间，公开前 filter-repo 清理）。
+  原论文数据（DUA 禁分发）**永远不入库**；大体积测量原始输出仍走 rsync。
   `data/raw/` 每次测量用 `YYYY-MM-DD_<vantage>_<target-set>/` + `meta.json`。
 - `results/`、`figures/` 中任何文件都要能由 `code/analysis/` 从 `data/processed/` 重新生成。
 - `data/external/` 每个数据集配 `SOURCE.md`（来源、日期、许可）。

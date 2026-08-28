@@ -30,7 +30,7 @@ Heidemann）的 full/partial/unavailable 分类方法，并做三个扩展：
 ├── data/
 │   ├── raw/           测量原始输出 YYYY-MM-DD_<vantage>_<target-set>/ + meta.json（不入库）
 │   ├── processed/     清洗/聚合中间数据（不入库）
-│   └── external/      目标数据集（临时入库）＋原论文数据（DUA 禁分发，自行申请）
+│   └── external/      目标数据集、Tranco 榜单（入库同步）＋原论文数据（DUA 禁分发，自行申请）
 ├── results/           分析产出（pilot 报告、校验报告、汇总表）
 ├── figures/           论文/报告用图
 ├── docs/              数据集交接报告、方法学、实验记录
