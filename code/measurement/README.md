@@ -18,6 +18,9 @@ tmux new -s run
 .venv/bin/python code/measurement/measure.py --targets <同上> --vantage <同上> \
     --out-dir <同一目录> --redo-failures
 
+# 2.5 失败站死亡判定阶梯（权威 DNS / 裸 TCP+TLS / 轻量 HTTP，区分真死亡与反爬误伤）
+.venv/bin/python code/measurement/verify_failures.py --run-dir <目录>
+
 # 3. 纯失败站从递补池补位
 .venv/bin/python code/measurement/plan_supplement.py --run-dir <目录> \
     --backup data/external/ipv6-target-lists-20260827/dataset/sites_backup_10000_cnfixed.csv
@@ -49,4 +52,6 @@ rsync -az measure@<vps>:~/ipv6-measurement-replication/data/raw/<目录> data/ra
 |---|---|
 | `measure.py` | 测量引擎 |
 | `plan_supplement.py` | loading-failure → 递补池按序补位 |
+| `verify_failures.py` | 失败站复核：dead_domain / no_address / server_down / browser_only_failure |
+| `make_tranco_targets.py` | Tranco 目标清单（固定队列/新队列两种模式） |
 | `vantage_notice.html` | 测量说明页模板 |

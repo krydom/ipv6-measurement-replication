@@ -53,6 +53,16 @@
   天然排除了大量非网站域与死域，作为"网站"研究的目标集质量更高。
 - **数据**：pilot_report.md；全量日本轮后给出 10 万站级别的对照。
 
+### A7. 🟡 "损耗"的解剖：近半失败不是站点死亡
+
+- **主张**：浏览器口径的 loading-failure 显著高估不可达——需要死亡判定阶梯
+  （权威 DNS NXDOMAIN / 裸 TCP+TLS / 轻量 HTTP）把真死亡与反爬误伤分开。
+- **证据（pilot，21 个纯失败站复核）**：dead_domain **0**、browser_only_failure **9**
+  （轻量探测有响应，浏览器测不到）、no_address 7（apex 未配地址）、server_down 5。
+- **推论**：原论文 16.8% 损耗与我们 Tranco 轮 ~25% 失败中，均混有相当比例的
+  "活着但浏览器测不到"；纵向死亡分析只认权威 NXDOMAIN（+跨天+第二 vantage 复核）。
+- **数据**：`data/raw/.../failure_verdicts.csv`（`verify_failures.py`）；Tranco 轮 redo 后更新。
+
 ## B. 原论文的边界（公允表述 = 我们的扩展空间）
 
 ### B1. ✅ 只查 AAAA，不测连通

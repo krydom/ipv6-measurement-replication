@@ -1,0 +1,22 @@
+site,browser_failure_reason,dns_status,tcp_tls,http_status,failure_verdict,verified_at
+japanpost.jp,Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://japanpost.jp/,no_address,,,no_address,2026-08-29T22:08:13Z
+kuronekoyamato.co.jp,Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://kuronekoyamato.co.jp/,no_address,,,no_address,2026-08-29T22:08:13Z
+gree-pf.net,Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://gree-pf.net/,no_address,,,no_address,2026-08-29T22:08:13Z
+shopee.io,Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://shopee.io/,no_address,,,no_address,2026-08-29T22:08:13Z
+gree-apps.net,Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://gree-apps.net/,no_address,,,no_address,2026-08-29T22:08:13Z
+mioffice.cn,Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://mioffice.cn/,no_address,,,no_address,2026-08-29T22:08:13Z
+bihar.gov.in,Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://bihar.gov.in/,no_address,,,no_address,2026-08-29T22:08:13Z
+parivahan.gov.in,Error: Page.goto: net::ERR_CONNECTION_RESET at https://parivahan.gov.in/,has_address,tls_ok,200,browser_only_failure,2026-08-29T22:08:16Z
+leclercdrive.fr,Error: Page.goto: net::ERR_CONNECTION_RESET at https://leclercdrive.fr/,has_address,tcp_ok,,browser_only_failure,2026-08-29T22:08:16Z
+ouest-france.fr,Error: Page.goto: net::ERR_CONNECTION_REFUSED at https://ouest-france.fr/,has_address,none,403,browser_only_failure,2026-08-29T22:08:17Z
+saramin.co.kr,TimeoutError: Page.goto: Timeout 30000ms exceeded.,has_address,tls_ok,200,browser_only_failure,2026-08-29T22:08:17Z
+maxifoot.fr,Error: Page.goto: net::ERR_CONNECTION_REFUSED at https://maxifoot.fr/,has_address,none,200,browser_only_failure,2026-08-29T22:08:18Z
+urssaf.fr,Error: Page.goto: net::ERR_CONNECTION_RESET at https://urssaf.fr/,has_address,tls_ok,,browser_only_failure,2026-08-29T22:08:18Z
+vivaticket.it,TimeoutError: Page.goto: Timeout 30000ms exceeded.,has_address,tcp_ok,200,browser_only_failure,2026-08-29T22:08:18Z
+karnataka.gov.in,TimeoutError: Page.goto: Timeout 30000ms exceeded.,has_address,none,,server_down,2026-08-29T22:08:42Z
+up.gov.in,TimeoutError: Page.goto: Timeout 30000ms exceeded.,has_address,none,,server_down,2026-08-29T22:08:42Z
+mp.gov.in,TimeoutError: Page.goto: Timeout 30000ms exceeded.,has_address,none,,server_down,2026-08-29T22:08:42Z
+epfindia.gov.in,TimeoutError: Page.goto: Timeout 30000ms exceeded.,has_address,none,,server_down,2026-08-29T22:08:43Z
+wb.gov.in,TimeoutError: Page.goto: Timeout 30000ms exceeded.,has_address,tcp_ok,,browser_only_failure,2026-08-29T22:08:43Z
+gov.ru,TimeoutError: Page.goto: Timeout 30000ms exceeded.,has_address,none,200,browser_only_failure,2026-08-29T22:08:53Z
+gujarat.gov.in,TimeoutError: Page.goto: Timeout 30000ms exceeded.,has_address,none,,server_down,2026-08-29T22:09:12Z
