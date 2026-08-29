@@ -15,7 +15,13 @@
 且建议再经 24h 复测 + 第二 vantage（住宅网络）确认。
 
 用法：
+  # 模式 1：复核一个 run 目录的纯失败站（需要 failures.csv/resources.csv）
   python code/measurement/verify_failures.py --run-dir data/raw/<run名> [--concurrency 30]
+  # 模式 2：第二 vantage 复核——只凭仓库里的 failure_verdicts.csv 即可（合作者用）
+  python code/measurement/verify_failures.py \\
+      --candidates data/raw/<run名>/failure_verdicts.csv \\
+      --filter dead_domain,server_down,dns_error \\
+      --label jp-home --out data/raw/<run名>/failure_verdicts_jp-home.csv
 """
 import argparse
 import asyncio
@@ -123,19 +129,42 @@ async def verify_one(resolver, loop, row):
 
 async def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run-dir", required=True)
+    ap.add_argument("--run-dir", default="", help="模式 1：run 目录")
+    ap.add_argument("--candidates", default="",
+                    help="模式 2：含 site 列的 CSV（如 failure_verdicts.csv）")
+    ap.add_argument("--filter", default="",
+                    help="模式 2：只复核 failure_verdict 属于这些值的行（逗号分隔）")
+    ap.add_argument("--label", default="", help="第二 vantage 标识（如 jp-home）")
+    ap.add_argument("--out", default="", help="输出路径（默认 <run>/failure_verdicts.csv）")
     ap.add_argument("--concurrency", type=int, default=30)
     ap.add_argument("--resolver", default="8.8.8.8")
     args = ap.parse_args()
-    run_dir = Path(args.run_dir)
 
-    measured = {r["site"] for r in read_csv(run_dir / "resources.csv")}
-    fails, seen = [], set()
-    for r in read_csv(run_dir / "failures.csv"):     # 最新一轮失败（redo 后）
-        if r["site"] not in measured and r["site"] not in seen:
-            seen.add(r["site"])
-            fails.append(r)
-    print(f"pure failures to verify: {len(fails)}", flush=True)
+    if args.candidates:                              # 模式 2：第二 vantage 复核
+        rows = read_csv(Path(args.candidates))
+        keep = set(args.filter.split(",")) if args.filter else None
+        fails, seen = [], set()
+        for r in rows:
+            if keep and r.get("failure_verdict", "") not in keep:
+                continue
+            if r["site"] not in seen:
+                seen.add(r["site"])
+                fails.append({"site": r["site"],
+                              "failure_reason": r.get("browser_failure_reason", "")})
+        out_path = Path(args.out or Path(args.candidates).parent
+                        / f"failure_verdicts_{args.label or 'v2'}.csv")
+    elif args.run_dir:                               # 模式 1：run 目录纯失败站
+        run_dir = Path(args.run_dir)
+        measured = {r["site"] for r in read_csv(run_dir / "resources.csv")}
+        fails, seen = [], set()
+        for r in read_csv(run_dir / "failures.csv"): # 最新一轮失败（redo 后）
+            if r["site"] not in measured and r["site"] not in seen:
+                seen.add(r["site"])
+                fails.append(r)
+        out_path = Path(args.out or run_dir / "failure_verdicts.csv")
+    else:
+        raise SystemExit("需要 --run-dir 或 --candidates 之一")
+    print(f"sites to verify: {len(fails)}", flush=True)
 
     resolver = dns.asyncresolver.Resolver(configure=False)
     resolver.nameservers = [args.resolver]
@@ -161,16 +190,20 @@ async def main():
 
     await asyncio.gather(*(worker(r) for r in fails))
 
+    if args.label:
+        for r in out:
+            r["vantage"] = args.label
     cols = ["site", "browser_failure_reason", "dns_status", "tcp_tls",
-            "http_status", "failure_verdict", "verified_at"]
-    with open(run_dir / "failure_verdicts.csv", "w", newline="",
-              encoding="utf-8") as f:
+            "http_status", "failure_verdict", "verified_at"] \
+        + (["vantage"] if args.label else [])
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(out_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
         w.writerows(out)
     from collections import Counter
     print("verdicts:", dict(Counter(r["failure_verdict"] for r in out)))
-    print(f"-> {run_dir/'failure_verdicts.csv'}")
+    print(f"-> {out_path}")
 
 
 if __name__ == "__main__":

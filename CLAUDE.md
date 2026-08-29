@@ -109,6 +109,8 @@ Tranco top-100k 域名 + DNS 解析结果，三次快照（2024-11-15 / 2025-04-
   （俄罗斯的付款与合规最麻烦，优先确认；各 vantage 必须有原生 IPv6，选定后逐一 `curl -6` 自检
   并记录 ASN 入 meta.json）。
 - ~~adult_suspect 355 行的伦理口径~~ → 已决策保留（见 §2）。
+- 第二 vantage 失败站复核：**由合作者回日本后从住宅/校园网执行**（任务书
+  `docs/second-vantage-check.md`，verify_failures.py 模式 2，只需 dnspython）。
 - apex 无 A 记录的域名（pilot 中 japanpost.jp / kuronekoyamato.co.jp 等报 dns_not_found）：
   是否允许 `www.{domain}` 回退？原论文按域名原样访问 → 暂按原样（算 loading-failure→递补），
   论文中说明；如改口径需和 A/教授确认并重测受影响站。

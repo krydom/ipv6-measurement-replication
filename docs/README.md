@@ -4,6 +4,7 @@
 
 - `dataset/` — 目标数据集交接报告（中/英）、构建方法与 CrUX 质量评估（A 线，2026-08-27）
 - **`findings.md` — 发现与论点清单（living doc：主张+证据+成熟度，写论文/report 的素材库）**
+- `second-vantage-check.md` — 合作者任务书：第二 vantage 失败站复核（回日本后执行）
 - `paper-selection.md` — 候选论文对比与最终选型理由
 - `methodology.md` — 原论文方法 vs 我们的改动（时间 / 对象 / 地区）
 - `experiment-log.md` — 按时间顺序的实验记录，每次测量一条
