@@ -427,11 +427,34 @@ async def main():
                       f"ETA {eta_h:.1f}h)", flush=True)
                 res_f.flush(); fail_f.flush()
 
-    async with async_playwright() as pw:
-        for batch in chunks(todo, args.browser_restart):
-            browser = await pw.chromium.launch()
-            await asyncio.gather(*(worker(r, browser) for r in batch))
-            await browser.close()
+    # 驱动级自愈：Playwright driver/Chromium 崩溃 → 重启驱动继续剩余批次。
+    # worker 内部已兜底单站异常；这里兜底的是驱动整体死亡（长跑必遇）。
+    batches = list(chunks(todo, args.browser_restart))
+    bi, driver_crashes = 0, 0
+    while bi < len(batches):
+        try:
+            async with async_playwright() as pw:
+                while bi < len(batches):
+                    browser = await pw.chromium.launch()
+                    try:
+                        await asyncio.gather(*(worker(r, browser)
+                                               for r in batches[bi]))
+                    finally:
+                        try:
+                            await browser.close()
+                        except Exception:
+                            pass                 # 驱动已死时 close 必然失败，无害
+                    bi += 1
+        except Exception as exc:
+            driver_crashes += 1
+            print(f"!! playwright driver crashed "
+                  f"({type(exc).__name__}: {str(exc).splitlines()[0][:120]}), "
+                  f"restart #{driver_crashes} at batch {bi}/{len(batches)}",
+                  flush=True)
+            res_f.flush(); fail_f.flush()
+            if driver_crashes > 100:
+                raise                            # 反复崩说明环境坏了，别死循环
+            await asyncio.sleep(10)
 
     attempt["date_end_utc"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     attempt["sites_measured"] = n_done
