@@ -156,16 +156,20 @@ def main():
 
     # ---- 3. 流失偏差：2026 失败率是否与早期 IPv6 状态相关 ----
     base = theirs[ROUNDS[0]]
+    GONE = ("dead_domain", "no_address")      # 站点已消失（域名注销 / 注册但无地址记录）
     L += ["## 3. 流失偏差检验：2026 不可达率 vs 2024-11 状态", "",
-          "| 2024-11 状态 | n | 2026 失败率 | 其中 dead_domain | browser_only | server_down |",
-          "|---|---|---|---|---|---|"]
+          "gone = dead_domain + no_address（任何人都访问不到）；browser_only = 活着但浏览器测不到；",
+          "各列为占该组**全部站**的比例，便于比较不同 IPv6 状态组的真实消失率。", "",
+          "| 2024-11 状态 | n | 2026 失败率 | gone | server_down | browser_only | dns_error |",
+          "|---|---|---|---|---|---|---|"]
     for lab in ["v4only", "partial", "full"]:
         grp = [s for s in sites if base.get(s) == lab]
         failed = [s for s in grp if ours.get(s, "fail") == "fail"]
         vc = Counter(verdicts.get(s, "") for s in failed)
+        gone = vc["dead_domain"] + vc["no_address"]
         L.append(f"| {lab} | {len(grp):,} | {pct(len(failed), len(grp))} | "
-                 f"{pct(vc['dead_domain'], len(failed))} | {pct(vc['browser_only_failure'], len(failed))} | "
-                 f"{pct(vc['server_down'], len(failed))} |")
+                 f"{pct(gone, len(grp))} | {pct(vc['server_down'], len(grp))} | "
+                 f"{pct(vc['browser_only_failure'], len(grp))} | {pct(vc['dns_error'], len(grp))} |")
     L.append("")
 
     # ---- 4. 死亡分类（判定阶梯）----
@@ -177,10 +181,17 @@ def main():
         for k, v in vc.most_common():
             L.append(f"| {k} | {v:,} | {pct(v, len(failed_all))} | {pct(v, len(sites))} |")
         # 曾在原论文任一轮成功、现在 dead_domain = 自然死亡
-        died = [s for s in failed_all if verdicts.get(s) == "dead_domain"
-                and any(theirs[rd].get(s) != "fail" for rd in ROUNDS)]
+        alive_before = lambda s: any(theirs[rd].get(s) != "fail" for rd in ROUNDS)
+        died = [s for s in failed_all if verdicts.get(s) == "dead_domain" and alive_before(s)]
+        gone = [s for s in failed_all if verdicts.get(s) in GONE and alive_before(s)]
+        alive = [s for s in failed_all if verdicts.get(s) == "browser_only_failure"]
         L += ["", f"- **自然死亡**（原论文期间曾存活 → 2026 权威 NXDOMAIN）：**{len(died):,}** 站"
-              f"（{pct(len(died), len(sites))} of 100k）"]
+              f"（{pct(len(died), len(sites))} of 100k）",
+              f"- **站点消失**（曾存活 → dead_domain 或 no_address）：**{len(gone):,}** 站"
+              f"（{pct(len(gone), len(sites))} of 100k）",
+              f"- **活着但浏览器测不到**（browser_only_failure）：**{len(alive):,}** 站 = "
+              f"{pct(len(alive), len(failed_all))} of 失败 → 名义损耗 {pct(len(failed_all), len(sites))} "
+              f"中真正不可达的上限约 {pct(len(failed_all)-len(alive), len(sites))}"]
     else:
         L.append("（failure_verdicts.csv 尚未生成——运行 verify_failures.py 后重跑本脚本）")
     rc = Counter(ours_reason.get(s, "") for s in failed_all)

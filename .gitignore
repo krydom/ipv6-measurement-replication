@@ -58,3 +58,4 @@ tmp/
 !data/raw/*_jp-conoha_sites_pilot_200/**
 !data/processed/*_jp-conoha_sites_pilot_200/**
 !data/processed/*_tranco100k-*/**
+!data/raw/*_tranco100k-*/failure_verdicts*.csv

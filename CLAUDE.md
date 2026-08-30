@@ -154,13 +154,14 @@ pilot_report + plan_supplement + setup_vantage.sh）｜ **pilot（日本 vantage
 输出 724MB 在 VPS，已 rsync 到本机 `data/raw/2026-08-28_jp-conoha_tranco100k-20241016/`）：
 损耗 20.8%，成功 79,234；首页 AAAA **44.8%** / full **14.8%** / partial 30.0%
 （落地主机语义，见 findings C6）；AAAA-but-unreachable 240 站；平衡面板 75,371 站四点
-full 11.5→12.0→12.4→14.8%。判定阶梯 `verify_failures.py` 在 VPS 跑（tmux `verify`），
-完成后 `failure_verdicts.csv` 入库 → 重跑 `longitudinal.py` 补死亡归类 → 合作者第二 vantage 复核 ｜
+full 11.5→12.0→12.4→14.8%。判定阶梯 ✅（`failure_verdicts.csv` 已入库：no_address 11,716 / server_down 3,551 /
+browser_only 2,860 / dead_domain 1,978；失败中 67.9% 在原论文三轮也从未成功）；
+纵向报告定稿 `results/longitudinal/report.md`；剩合作者第二 vantage 复核（任务书就绪）｜
 **新队列已备好（2026-08-29）**：Tranco **W36Q9**（2026-08-27 生成，默认配置与原论文
 Z3Z3G 同款）top-100k → `data/processed/tranco100k_20260827.csv`（已预置 VPS）；
 与固定队列重叠仅 **67.7%**（22 个月换血 1/3）→ 固定队列答纵向、新队列答当下，
 两轮互补，churn 率本身入论文 ｜
 纵向分析 v1 ✅（`longitudinal.py`：四点轨迹、平衡面板转移矩阵、原论文内部噪声基线、
 流失偏差；见 `results/longitudinal/report.md` 与 findings A5/A8）｜
-下一步：判定阶梯收尾 → 新队列轮 or 10 国全量（日本轮；
+下一步：新队列轮 or 10 国全量（日本轮；
 5内链口径待定，×2.5 基准已备）→ 各国本地轮 ｜ 9/10 前后如无作者回音则跟进。
