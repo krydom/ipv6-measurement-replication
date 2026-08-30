@@ -163,5 +163,8 @@ Z3Z3G 同款）top-100k → `data/processed/tranco100k_20260827.csv`（已预置
 两轮互补，churn 率本身入论文 ｜
 纵向分析 v1 ✅（`longitudinal.py`：四点轨迹、平衡面板转移矩阵、原论文内部噪声基线、
 流失偏差；见 `results/longitudinal/report.md` 与 findings A5/A8）｜
-下一步：新队列轮 or 10 国全量（日本轮；
+**新队列轮 🚀 2026-08-31 启动**（W36Q9 top-100k，同协议：首页+5内链、12 并发，
+tmux `tranco2`，输出 `data/raw/2026-08-31_jp-conoha_tranco100k-20260827/`，预计 ~2 天；
+跑完 redo → verify → classify → 与固定队列成对分析：当下生态 vs 队列老化）｜
+下一步：新队列轮收尾 → 10 国全量（日本轮；
 5内链口径待定，×2.5 基准已备）→ 各国本地轮 ｜ 9/10 前后如无作者回音则跟进。
