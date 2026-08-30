@@ -9,6 +9,10 @@
       [--targets <sites.csv>]      # 提供时联结 flags/crux_country_bucket/list_source
 
 分类定义（与 CLAUDE.md §2 对齐）：
+  「首页」= 重定向后的落地主机（final_url 的 host，= 原论文 root_fqdn 语义；
+  apex 无 AAAA 但 www. 有的站占 ~9%，按 apex 判会把首页 AAAA 率压低 7pp）。
+  「资源域名」= 页面加载的全部主机，**不含**重定向跳（3xx document 的主机），与原论文
+  site_dependencies 一致（其含 apex 跳的站仅 4.5%）。apex 的 A/AAAA 仍保留在 initial_* 列。
   class_dns   —— 原论文口径（只看 AAAA 是否存在）：
     loading_failure  首页未加载成功（无任何资源记录）
     ipv4_only        首页无 AAAA（= 原论文 unavailable）
@@ -24,12 +28,14 @@ import csv
 import sys
 from collections import defaultdict
 from pathlib import Path
+from urllib.parse import urlsplit
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 OUT_COLUMNS = [
     "site", "country", "in_country_pos", "vantage",
     "class_dns", "class_reach", "aaaa_but_unreachable", "load_incomplete",
+    "home_host", "home_AAAA", "home_ipv6_reachable",
     "initial_AAAA", "initial_ipv6_reachable", "main_status", "final_url",
     "n_hosts", "n_hosts_aaaa", "n_hosts_v6ok", "n_hosts_aaaa_unreachable",
     "n_first_party", "failure_reason",
@@ -49,6 +55,7 @@ def classify_site(res_rows, failure_row):
     if not res_rows:
         return {"class_dns": "loading_failure", "class_reach": "loading_failure",
                 "aaaa_but_unreachable": "", "load_incomplete": "",
+                "home_host": "", "home_AAAA": "", "home_ipv6_reachable": "",
                 "initial_AAAA": "", "initial_ipv6_reachable": "",
                 "main_status": "", "final_url": "",
                 "n_hosts": 0, "n_hosts_aaaa": 0, "n_hosts_v6ok": 0,
@@ -56,9 +63,9 @@ def classify_site(res_rows, failure_row):
                 "failure_reason": (failure_row or {}).get("failure_reason", "")}
 
     r0 = res_rows[0]
-    init_aaaa = bool(r0["initial_AAAA"])
-    init_reach = r0["initial_ipv6_reachable"]          # yes/no/no_v6_vantage/''
-    degraded = init_reach == "no_v6_vantage" or any(
+    apex_aaaa = bool(r0["initial_AAAA"])
+    apex_reach = r0["initial_ipv6_reachable"]
+    degraded = apex_reach == "no_v6_vantage" or any(
         r["resource_ipv6_reachable"] == "no_v6_vantage" for r in res_rows)
 
     hosts = {}
@@ -66,6 +73,24 @@ def classify_site(res_rows, failure_row):
         h = r["resource_domain"]
         if h not in hosts:
             hosts[h] = r
+
+    # 首页 = 落地主机（final_url 的 host）；找不到其资源行时回退到 apex
+    home_host = urlsplit(r0.get("final_url", "")).hostname or r0["site"]
+    home_row = hosts.get(home_host)
+    if home_row is not None:
+        init_aaaa = bool(home_row["resource_AAAA"])
+        init_reach = home_row["resource_ipv6_reachable"]
+    else:
+        home_host, init_aaaa, init_reach = r0["site"], apex_aaaa, apex_reach
+
+    # 依赖集合排除重定向跳：非落地主机且其代表行是 3xx 的 document
+    for h in list(hosts):
+        rr = hosts[h]
+        if (h != home_host and rr["resource_type"] == "document"
+                and str(rr["http_status"]).startswith("3")):
+            del hosts[h]
+    if home_row is not None:
+        hosts.setdefault(home_host, home_row)
     n_hosts = len(hosts)
     n_aaaa = sum(1 for r in hosts.values() if r["resource_AAAA"])
     n_v6ok = sum(1 for r in hosts.values() if r["resource_ipv6_reachable"] == "yes")
@@ -95,8 +120,11 @@ def classify_site(res_rows, failure_row):
                 "yes" if (init_aaaa and init_reach == "no") else
                 ("" if not init_aaaa or degraded else "no"),
             "load_incomplete": "yes" if failure_row else "",
-            "initial_AAAA": "yes" if init_aaaa else "no",
-            "initial_ipv6_reachable": init_reach,
+            "home_host": home_host,
+            "home_AAAA": "yes" if init_aaaa else "no",
+            "home_ipv6_reachable": init_reach,
+            "initial_AAAA": "yes" if apex_aaaa else "no",
+            "initial_ipv6_reachable": apex_reach,
             "main_status": r0.get("main_status", ""),
             "final_url": r0.get("final_url", ""),
             "n_hosts": n_hosts, "n_hosts_aaaa": n_aaaa, "n_hosts_v6ok": n_v6ok,
@@ -112,7 +140,10 @@ def main():
     ap.add_argument("--targets", default="", help="目标 CSV，用于联结 flags 等元数据")
     ap.add_argument("--home-only", action="store_true",
                     help="只用首页出现的资源（把 +links 数据降到仅首页口径）")
+    ap.add_argument("--suffix", default="",
+                    help="输出文件名后缀（如 _home），避免不同口径互相覆盖")
     args = ap.parse_args()
+    sfx = args.suffix or ("_home" if args.home_only else "")
 
     run_dir = Path(args.run_dir)
     run_name = run_dir.name
@@ -156,7 +187,7 @@ def main():
 
     proc_dir = REPO_ROOT / "data/processed" / run_name
     proc_dir.mkdir(parents=True, exist_ok=True)
-    with open(proc_dir / "site_classification.csv", "w", newline="",
+    with open(proc_dir / f"site_classification{sfx}.csv", "w", newline="",
               encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=OUT_COLUMNS)
         w.writeheader()
@@ -171,7 +202,7 @@ def main():
                 "reach_full", "reach_partial", "reach_ipv4_only",
                 "aaaa_but_unreachable", "load_incomplete",
                 "initial_aaaa_rate", "loss_rate"]
-    with open(res_dir / "summary_by_country.csv", "w", newline="",
+    with open(res_dir / f"summary_by_country{sfx}.csv", "w", newline="",
               encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=sum_cols)
         w.writeheader()
@@ -197,12 +228,12 @@ def main():
                    "load_incomplete": sum(1 for r in sub
                                           if r["load_incomplete"] == "yes"),
                    "initial_aaaa_rate": round(sum(1 for r in sub
-                                                  if r["initial_AAAA"] == "yes")
+                                                  if r["home_AAAA"] == "yes")
                                               / meas, 3) if meas else "",
                    "loss_rate": round(lf / n, 3) if n else ""}
             w.writerow(row)
-    print(f"sites={len(out_rows)} -> {proc_dir/'site_classification.csv'}")
-    print(f"summary -> {res_dir/'summary_by_country.csv'}")
+    print(f"sites={len(out_rows)} -> {proc_dir/f'site_classification{sfx}.csv'}")
+    print(f"summary -> {res_dir/f'summary_by_country{sfx}.csv'}")
 
 
 if __name__ == "__main__":

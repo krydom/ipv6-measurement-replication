@@ -170,6 +170,8 @@ async def main():
     resolver.nameservers = [args.resolver]
     resolver.lifetime = TIMEOUT
     loop = asyncio.get_running_loop()
+    from concurrent.futures import ThreadPoolExecutor
+    loop.set_default_executor(ThreadPoolExecutor(max_workers=args.concurrency))
     sem = asyncio.Semaphore(args.concurrency)
     out, done = [], 0
 
