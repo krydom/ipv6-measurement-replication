@@ -133,17 +133,26 @@ def main():
              f"{pct(c['full'], len(panel))} | {pct(c['partial']+c['full'], len(panel))} |")
     L.append("")
 
-    for a, b, title in ((ROUNDS[2], OUR_RD, "2025-07 → 2026-08（13 个月）"),
-                        (ROUNDS[0], OUR_RD, "2024-11 → 2026-08（21 个月）")):
-        src = theirs[a]
-        L += [f"### 转移矩阵 {title}（平衡面板，行=起点，列=终点，行内占比）", "",
-              "| 起点 \\ 终点 | v4only | partial | full | n |", "|---|---|---|---|---|"]
+    def transition(src, dst, title, note=""):
+        out = [f"### 转移矩阵 {title}（平衡面板，行=起点，列=终点，行内占比）{note}", "",
+               "| 起点 \\ 终点 | v4only | partial | full | n |", "|---|---|---|---|---|"]
         for lab in ["v4only", "partial", "full"]:
             rows = [s for s in panel if src[s] == lab]
-            cc = Counter(ours[s] for s in rows)
-            L.append(f"| {lab} | {pct(cc['v4only'], len(rows))} | {pct(cc['partial'], len(rows))} | "
-                     f"{pct(cc['full'], len(rows))} | {len(rows):,} |")
-        L.append("")
+            cc = Counter(dst[s] for s in rows)
+            out.append(f"| {lab} | {pct(cc['v4only'], len(rows))} | {pct(cc['partial'], len(rows))} | "
+                       f"{pct(cc['full'], len(rows))} | {len(rows):,} |")
+        return out + [""]
+
+    # 噪声基线：原论文相邻两轮（同一爬虫、同一 vantage）的转移——衡量分类本身的抖动
+    L += ["**噪声基线（原论文自身相邻两轮）**：full 是刀锋分类（任一资源域名无 AAAA 即降级，"
+          "且 5 内链每轮随机），先看他们自己两轮之间抖多少，再解读我们的转移。", ""]
+    L += transition(theirs[ROUNDS[0]], theirs[ROUNDS[1]], "2024-11 → 2025-04（5 个月，原论文内部）")
+    L += transition(theirs[ROUNDS[1]], theirs[ROUNDS[2]], "2025-04 → 2025-07（3 个月，原论文内部）")
+    L += transition(theirs[ROUNDS[2]], ours, "2025-07 → 2026-08（13 个月，他们 → 我们）")
+    L += transition(theirs[ROUNDS[0]], ours, "2024-11 → 2026-08（21 个月，他们 → 我们）")
+    # 稳定性：三轮原论文数据里状态从未变化的站比例
+    stable = sum(1 for s in panel if theirs[ROUNDS[0]][s] == theirs[ROUNDS[1]][s] == theirs[ROUNDS[2]][s])
+    L += [f"- 原论文三轮内状态完全不变的面板站：{stable:,} / {len(panel):,} = {pct(stable, len(panel))}", ""]
 
     # ---- 3. 流失偏差：2026 失败率是否与早期 IPv6 状态相关 ----
     base = theirs[ROUNDS[0]]

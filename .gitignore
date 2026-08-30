@@ -57,3 +57,4 @@ Thumbs.db
 tmp/
 !data/raw/*_jp-conoha_sites_pilot_200/**
 !data/processed/*_jp-conoha_sites_pilot_200/**
+!data/processed/*_tranco100k-*/**
