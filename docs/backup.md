@@ -1,0 +1,34 @@
+# 测量数据备份与分享（Google Drive）
+
+> 分工：GitHub = 代码/文档/小数据（<50MB，见 CLAUDE.md §7）；
+> **Google Drive = 大体积原始输出的异地第三副本 + 合作者分享通道**。
+> ⛔ 原论文数据（DUA `archivingAllowed=false`）两个通道都**永远禁止**。
+
+## 布局
+
+Drive 文件夹：`/ipv6-measurement/raw-archives/`，一轮一档：
+`<run目录名>.tar.gz` + 同名 `.sha256`（下载后 `sha256sum -c` 校验）。
+
+## 每轮跑完归档（在持有该轮数据的机器上）
+
+```bash
+bash scripts/backup_run.sh data/raw/<run目录名>
+```
+
+脚本会：tar.gz 打包 → sha256 → `rclone copy` 上传 → 远端校验 → 清理临时包。
+内置拒绝上传 `*nonbinary*`（原论文数据）。
+
+## rclone 配置（一次性）
+
+remote 名固定为 `gdrive`（scope=drive）。首次配置：`rclone authorize "drive"`
+在有浏览器的机器上完成 OAuth，然后
+`rclone config create gdrive drive token '<授权输出的 JSON>'`。
+把 `~/.config/rclone/rclone.conf` 复制到其他需要上传的机器（如 VPS）即可复用；
+该文件含访问令牌，**不入 Git**、不放进任何共享目录。
+
+## 恢复
+
+```bash
+rclone copy gdrive:ipv6-measurement/raw-archives/<name>.tar.gz .
+sha256sum -c <name>.tar.gz.sha256 && tar xzf <name>.tar.gz -C data/raw/
+```

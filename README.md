@@ -35,7 +35,7 @@ Heidemann）的 full/partial/unavailable 分类方法，并做三个扩展：
 ├── figures/           论文/报告用图
 ├── docs/              数据集交接报告、方法学、findings.md 发现清单（论文素材）
 ├── notebooks/         探索性分析
-└── scripts/           setup_vantage.sh：新测量点一键置备
+└── scripts/           setup_vantage.sh 新测量点置备；backup_run.sh 大文件 Drive 归档
 ```
 
 ## 测量流程（每个 vantage）
