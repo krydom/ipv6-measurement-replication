@@ -75,6 +75,14 @@ wc -l data/external/ipv6-target-lists-20260827/dataset/sites_pilot_200.csv      
 没有这份数据不影响跑测量 pipeline 与 pilot，只影响"原论文数据校验"这一步
 （`CLAUDE.md` §5.4）。
 
+## 3.5 测量原始数据（大文件，Google Drive 归档）
+
+每轮测量的原始输出（resources.csv 等，数百 MB/轮）不入 Git，归档在 Drive：
+**https://drive.google.com/open?id=1q3eL_G-muZevUeT5VyMEWXH7L9qALmVt**
+下载 `<run>.tar.gz` 与 `.sha256` 后：`sha256sum -c` 校验 → `tar xzf` 解到 `data/raw/`。
+详见 `docs/backup.md`。日常分析通常不需要它们——分类结果与汇总表已在仓库
+`data/processed/` 与 `results/` 里。
+
 ## 4. 运行环境
 
 - Python 3.10+；`code/common/dataset_rules.py` 无第三方依赖。

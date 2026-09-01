@@ -9,6 +9,9 @@
 Drive 文件夹：`/ipv6-measurement/raw-archives/`，一轮一档：
 `<run目录名>.tar.gz` + 同名 `.sha256`（下载后 `sha256sum -c` 校验）。
 
+**下载入口（合作者从这里拿）**：https://drive.google.com/open?id=1q3eL_G-muZevUeT5VyMEWXH7L9qALmVt
+打不开说明分享范围没覆盖你的账号——联系 krydom 在 Drive 上把文件夹共享给你的 Google 账号。
+
 ## 每轮跑完归档（在持有该轮数据的机器上）
 
 ```bash
