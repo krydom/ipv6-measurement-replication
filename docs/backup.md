@@ -26,6 +26,10 @@ remote 名固定为 `gdrive`（scope=drive）。首次配置：`rclone authorize
 把 `~/.config/rclone/rclone.conf` 复制到其他需要上传的机器（如 VPS）即可复用；
 该文件含访问令牌，**不入 Git**、不放进任何共享目录。
 
+⚠️ 当前用的是 rclone 共享 client_id，官方公告将于 **2026 年内退役**——届时按
+https://rclone.org/drive/#making-your-own-client-id 自建 client_id 并重新授权
+（配置好后 `rclone config update gdrive client_id ... client_secret ...`）。
+
 ## 恢复
 
 ```bash
