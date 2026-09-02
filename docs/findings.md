@@ -40,6 +40,12 @@
 - **证据**：Z3Z3G vs W36Q9 精确集合对比（`make_tranco_targets.py` 两种模式产物）。
 - **推论**：固定队列（答"同批站变了吗"）与新队列（答"当下生态如何"）必须分开测。
   我们两轮都做——原论文只有固定队列一个视角。
+- **测量侧证据（两轮同协议对照，2026-09-02）**：新队列 full **15.9%** / AAAA **46.7%**，
+  均高于固定队列（14.8%/44.8%）；**新晋站比跌出站更 IPv6 化**（full 22.3% vs 18.6%，
+  AAAA 51.9% vs 45.9%）→ 榜单换血本身在推高全网头部的 IPv6 水平。
+  注意构成效应仍在：两个流动组的 full 率都高于留存组（13.1%），
+  与 A5 的"小站/单主机页富集于 full"一致。
+- **数据**：`results/cohort_compare/report.md`（`cohort_compare.py`）。
 
 ### A5. ✅ 固定队列四点纵向：IPv6 采用在加速，但名单在老化
 
@@ -137,6 +143,7 @@ Tranco 按 DNS 流行度排名，`amazonaws.com`（第 2）、`gstatic.com` 等 
 | C4 | Z3Z3G ∩ W36Q9 = **67.7%** | A4 |
 | C6 | **"首页"必须按落地主机（root_fqdn）判**：按 apex 判首页 AAAA 率 36.7%，按落地主机 44.0%（差 7pp；9% 的站 apex 无 AAAA 但 www. 有；49% 的站落地主机 ≠ apex）。他们 root_fqdn 与我们 final_url 主机 90.7% 一致，其依赖集含 apex 跳的站仅 4.5% → classify.py 已对齐 | Tranco 轮 apex/landing 交叉表（2026-08-30） |
 | C7 | 转移每月速率基线：full→partial ~2.3–3.8%/月，partial→full ~1.3–1.4%/月，v4only 流出 ~0.8%/月（原论文内部与跨爬虫一致） | A8 |
+| C8 | **跨轮可重复性（3 天间隔，67,709 重叠站）：总一致率 98.8%**，full 保持 96.2%、partial 98.1%、v4only 99.5%、fail 98.9% → A8 的月度转移（full 保持 84.6%/3 个月）主要是真实漂移而非测量噪声 | `results/cohort_compare/report.md` §2 |
 | C5 | 入口协议注记：apex 无 A 记录的域名（japanpost.jp 等）按原论文口径原样访问计 loading-failure；pilot 中 6/200 | pilot failures.csv |
 
 ## 维护约定
