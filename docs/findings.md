@@ -86,8 +86,13 @@
   无 A/AAAA）、server_down 3,551（17%）、**browser_only_failure 2,860（14%，活着）**、
   dead_domain 1,978（10%，权威 NXDOMAIN）、dns_error 643、dns_flaky 18。
   → 名义损耗 20.8% 中真正不可达上限 ≈ 17.9%；仅 2.0% 的域名是 registry 级死亡。
-- **数据**：`data/raw/2026-08-28_jp-conoha_tranco100k-20241016/failure_verdicts.csv`
-  （`verify_failures.py`，已入库）；第二 vantage 复核待合作者执行（`docs/second-vantage-check.md`）。
+- **证据（新队列 W36Q9，19,991 个失败站，2026-09-02）**：no_address **12,881**、
+  server_down 3,464、browser_only **3,044**、**dead_domain 仅 238**（0.24%）、dns_error 326。
+  → 死亡（NXDOMAIN）确为老化产物（固定队列 1,978 vs 新队列 238）；但 **no_address 与名单
+  新旧无关（11,716 vs 12,881）——全新 Tranco 榜单也有 ~13% 域名无地址记录**，
+  "DNS 流行度 ≠ 有网站"是 Tranco 的固有属性（B2 的最终量化）。
+- **数据**：两轮 `data/raw/*/failure_verdicts.csv`（已入库）；
+  第二 vantage 复核待合作者执行（`docs/second-vantage-check.md`）。
 
 ### A8. ✅ "full" 是刀锋分类：原论文自身相邻两轮就有 12–15% 的 full 掉级
 

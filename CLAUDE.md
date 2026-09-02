@@ -166,7 +166,7 @@ Z3Z3G 同款）top-100k → `data/processed/tranco100k_20260827.csv`（已预置
 **新队列轮 ✅ 2026-09-02**（W36Q9，主轮+redo 完成，数据已 rsync 本机
 `data/raw/2026-08-31_jp-conoha_tranco100k-20260827/`）：损耗 20.0%，full **15.9%** /
 AAAA **46.7%**；成对分析 `results/cohort_compare/report.md`——3 天重叠站一致率 **98.8%**
-（findings C8），新晋站比跌出站更 IPv6 化（A4）；判定阶梯 verify2 在跑，
-完成后 verdicts 入库 + Drive 归档 ｜
+（findings C8），新晋站比跌出站更 IPv6 化（A4）；判定阶梯 ✅（dead 仅 238 vs 固定队列 1,978 → 死亡=老化产物；no_address 12,881 ≈ 新旧榜相同
+→ Tranco 固有 ~13% 无地址域，findings A7/B2）；verdicts 已入库，原始数据已归档 Drive ｜
 下一步：10 国全量（日本轮；
 5内链口径待定，×2.5 基准已备）→ 各国本地轮 ｜ 9/10 前后如无作者回音则跟进。

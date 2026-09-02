@@ -1,0 +1,73 @@
+{
+  "vantage": {
+    "name": "jp-conoha",
+    "ipv6": true,
+    "public_ips": {
+      "ipv4": "163.44.119.182",
+      "ipv6": "2400:8500:2002:3320:163:44:119:182"
+    }
+  },
+  "target_set": {
+    "name": "tranco100k_20260827.csv",
+    "size": 100000
+  },
+  "tool": {
+    "name": "measure.py",
+    "git_commit": "abed138",
+    "links": 5,
+    "resolver": "8.8.8.8",
+    "page_timeout_ms": 30000,
+    "site_hard_timeout_s": 150
+  },
+  "attempts": [
+    {
+      "date_start_utc": "2026-08-30T20:16:35+00:00",
+      "argv": [
+        "--targets",
+        "/home/measure/tranco100k_20260827.csv",
+        "--vantage",
+        "jp-conoha",
+        "--links",
+        "5",
+        "--concurrency",
+        "12",
+        "--out-dir",
+        "data/raw/2026-08-31_jp-conoha_tranco100k-20260827"
+      ],
+      "todo": 100000,
+      "concurrency": 12,
+      "date_end_utc": "2026-09-01T22:02:41+00:00",
+      "sites_measured": 100000,
+      "sites_failed": 23055,
+      "prober_cache": {
+        "dns_cache": 278560,
+        "v6_cache": 278560
+      }
+    },
+    {
+      "date_start_utc": "2026-09-01T22:09:40+00:00",
+      "argv": [
+        "--targets",
+        "/home/measure/tranco100k_20260827.csv",
+        "--vantage",
+        "jp-conoha",
+        "--links",
+        "5",
+        "--concurrency",
+        "12",
+        "--out-dir",
+        "data/raw/2026-08-31_jp-conoha_tranco100k-20260827",
+        "--redo-failures"
+      ],
+      "todo": 20223,
+      "concurrency": 12,
+      "date_end_utc": "2026-09-02T02:26:28+00:00",
+      "sites_measured": 20223,
+      "sites_failed": 19991,
+      "prober_cache": {
+        "dns_cache": 1622,
+        "v6_cache": 1622
+      }
+    }
+  ]
+}
