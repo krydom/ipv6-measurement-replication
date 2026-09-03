@@ -104,7 +104,9 @@ Tranco top-100k 域名 + DNS 解析结果，三次快照（2024-11-15 / 2025-04-
 - resource_type 分类规则：**作者已回复（2026-09-03）——他们用 VirusTotal 域名分类**。
   方案：申请 VirusTotal **academic/research API key**（公共 API 4 次/分、500 次/天，
   对数十万第三方域不够用）→ 对全部唯一 resource_domain 做分类；申请不下来则回退
-  EasyList/EasyPrivacy + 自建映射，论文中说明口径不同。【待办：本人申请 VT key】
+  EasyList/EasyPrivacy + 自建映射，论文中说明口径不同。→ **学术 API 已获批（2026-09-03）**，
+  key 在本机 `.env`（不入 Git）；`code/analysis/categorize_deps.py` 按 FQDN 查询 + eTLD+1 回退 +
+  归一化，缓存 `data/processed/vt_cache.jsonl`。引用义务：论文须致谢/引用 VirusTotal。
 - ~~"重要资源"的范围~~ → 已决策（2026-09-03）**三层口径并报**：A 论文口径（全部资源，主口径，
   保证可比）；B 内容口径（剔除 ads/tracking，待 VT/EasyList 标签）；C 运营者口径（仅第一方，
   `class_dns_fp`）。findings A9：新队列 A 15.9% / C 41.1%，partial 的 82% 纯被第三方拖累。

@@ -26,7 +26,7 @@ Heidemann）的 full/partial/unavailable 分类方法，并做三个扩展：
 ├── code/
 │   ├── dataset/       目标数据集构建流水线（A 线交接，存档）
 │   ├── measurement/   测量端：measure.py 引擎、递补计划、Tranco 清单生成、说明页
-│   ├── analysis/      分析端：classify 双口径分类、pilot 门槛报告、原论文校验
+│   ├── analysis/      分析端：classify 三层口径、纵向/队列对照、VT 依赖分类、原论文校验
 │   └── common/        共用：dataset_rules.py（数据集行级规则，统一入口）
 ├── data/
 │   ├── raw/           测量原始输出 YYYY-MM-DD_<vantage>_<target-set>/ + meta.json（不入库）
