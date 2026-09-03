@@ -181,4 +181,5 @@ AAAA **46.7%**；成对分析 `results/cohort_compare/report.md`——3 天重�
 `data/raw/2026-09-02_jp-conoha_sites_10x10000_cnfixed/`，预计 ~4 天；跑完 redo → verify →
 plan_supplement 递补 → classify（`--targets` 联结 flags/档位）→ 分国家报告，与 Tranco 双队列三方对照）｜
 下一步：日本轮收尾 → 各国本地轮（中国=本人境内；其余 8 国出口待定）｜
-9/10 前后如无作者回音则跟进。
+作者已于 2026-09-03 回信（VirusTotal + 爬虫源码，见 `docs/correspondence.md`），我方已回复并追问 VT 细节 ｜
+**路线图：`docs/roadmap.md`**。

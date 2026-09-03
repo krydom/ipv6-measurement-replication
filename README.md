@@ -14,7 +14,8 @@ Heidemann）的 full/partial/unavailable 分类方法，并做三个扩展：
 3. **地区**：单一美国观测点 → **双 vantage**（日本基线 × 各站所属国本地网络）。
 
 新人（或 AI 助手）从 **[SETUP.md](SETUP.md)** 开始；设计决策与任务状态见
-**[CLAUDE.md](CLAUDE.md)**；数据集构建依据见 [docs/dataset/](docs/dataset/)。
+**[CLAUDE.md](CLAUDE.md)**；**接下来做什么见 [docs/roadmap.md](docs/roadmap.md)**；
+发现清单见 [docs/findings.md](docs/findings.md)；数据集构建依据见 [docs/dataset/](docs/dataset/)。
 
 ## 目录结构
 

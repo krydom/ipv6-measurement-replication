@@ -1,0 +1,46 @@
+# 路线图 / 接下来做什么（living document，2026-09-03 更新）
+
+> 每次大轮次完成或决策变化时更新并随 push 同步。当前状态见 README 状态清单与 CLAUDE.md §8。
+
+## 一、自动流水线（测量机上按序执行，无需人工）
+
+**当前**：10 国 × 10k 日本轮（主实验）运行中，tmux `main10`，ETA 2026-09-05 前后。
+
+跑完后每轮固定流程（`code/measurement/README.md`）：
+
+1. `--redo-failures` 重测 → `--scheme http --redo-failures` 捞回 http-only 站（对齐原论文 http:// 入口）
+2. `verify_failures.py` 判定阶梯 → `failure_verdicts.csv` 入库
+3. `plan_supplement.py` 递补池补位 → 补测
+4. `classify.py --targets ...` 三层口径（论文 / 内容 / 运营者）+ 分国家汇总
+   （§6.5 规则：档位分层排除 `+not_in_own_list` 186 行、中国按 `list_source` 敏感性、政府站分列）
+5. 与 Tranco 两队列三方对照 → 更新 `docs/findings.md`（A2/A3/A6 升级）→ README/CLAUDE 同步推送 → Drive 归档
+6. VPS 空出后：两个 Tranco 轮各补跑一次 `--scheme http --redo-failures`（各约 1 小时）
+
+## 二、需要本人（krydom）处理的外部依赖
+
+| 事项 | 状态 | 影响 |
+|---|---|---|
+| 申请 VirusTotal 研究/学术 API key | ⬜ 待申请 | B 口径（剔除 ads/tracking）与"谁拖了后腿"分类表；公共配额（500/天）不够 |
+| 回复作者（问 VT 档位与分类映射） | ✅ 已回复 2026-09-03 | 等回音决定 B 口径能否与论文对齐 |
+| 决定其余 8 国本地出口方案（云 VPS / VPN） | ⬜ 待定 | 各国本地轮 = 双 vantage 设计的另一半；俄罗斯付款/合规优先确认 |
+| 买域名 + 反向 DNS（FCrDNS） | ⬜ 可选 | 测量礼仪补全，不阻塞 |
+
+## 三、合作者（与上述并行）
+
+- 回日本后执行 `docs/second-vantage-check.md`：对两个 Tranco 轮的 `failure_verdicts.csv`
+  做住宅/校园网复核（只需 dnspython），结果 push 回仓库。
+
+## 四、后续大块（按序）
+
+1. **各国本地轮**：9 国 × 10k（中国 = 本人境内直接跑；`scripts/setup_vantage.sh` 一键置备，同一份代码，
+   vantage 命名 `<国家码>-<环境>`）。与日本轮间隔尽量 ≤1 周，减少站点自身变化的干扰。
+2. **依赖分类分析**（VT key 到手后）：`categorize_deps.py`（查询+缓存+映射）→ 三张表：
+   IPv4-only 依赖服务类型分布（复现原论文）、分国家对照（新）、reach × 类别（新）。
+3. **分析收口与作图**：国家间比较、日本 vs 本地 vantage 差异（geo 维度）、排名分层、
+   纵向四点、三层口径。
+4. **论文撰写**：素材以 `docs/findings.md` 为准（A 类发现 / B 类原论文边界 / C 类校准数字）。
+5. 公开仓库前：按 CLAUDE.md §7 清理入库数据（filter-repo 或另开公开仓库）。
+
+## 五、关键外部依赖一句话
+
+VT key 决定分析深度，8 国本地出口决定实验能否闭环——都不是代码能解决的，优先推进。
