@@ -130,6 +130,27 @@
   → **VT 单独覆盖率约 1/3**，原论文若仅用 VT 应有相当比例 uncategorized（引用前核对其原文）。
 - **数据**：`classify.py` 新增 `class_dns_fp`/`class_reach_fp` 列与汇总列 `fp_full`/`third_party_only_partial`。
 
+### A10. 🟡 partial 的严重程度：约 2/3 是"功能性"阻塞，安全闸门与 CDN 是主因
+
+- **主张**：原论文的 partial 是扁平的；按"阻塞主机的资源类型 × 服务分类"可分出
+  **functional**（script/xhr/fetch/stylesheet/document 类阻塞者且非 ads/analytics → IPv6-only
+  客户端下功能会坏）、**decorative**（阻塞者全是广告/统计或仅图片/像素/字体）、
+  **unknown**（功能类阻塞者只剩 uncategorized）。
+- **证据（两队列一致）**：新队列 partial 24,606 = functional **63.9%** / decorative 19.4% /
+  unknown 16.7%；固定队列 64.6 / 19.0 / 16.4。functional partial 占成功站的 **19.6%**。
+- **功能性阻塞者的类别**（新队列 15,719 站，站可多类）：security **36.1%**、other 29.3%、
+  cdn_hosting 28.3%、first_party 子域 24.7%、social 14.3%。
+- **最大单点：Cloudflare 挑战脚本主机 `hagen.challenges.cloudflare.com` 只有 A 记录**
+  （8.8.8.8/1.1.1.1 均 NoAnswer；入口 `challenges.cloudflare.com` 与 www/cdnjs 均为双栈）→
+  5,669 站的 partial 里有它，且是 `fetch` 类 → Cloudflare 自家 bot 闸门在 IPv6 上缺一块，
+  站长无法自行修复。其后：analytics.tiktok.com 1,375、`*.cloudfront.net` 780、
+  pixel-config.reddit.com 721、Shopify/Zendesk 基建数百站。
+- **注意事项**：VT/EasyList 标签并不完美——analytics.tiktok.com、pixel-config.reddit.com 被标 social
+  但实为追踪像素，prebid 主机被标 cdn；论文里 functional 比例应给出"社交/其他类按追踪处理"的
+  敏感性下界（把 social 归入 decorative 后 functional 约降 5–8pp）。
+- **数据**：`classify.py --dep-categories`（`partial_kind`、`n_blockers_functional` 列，
+  汇总列 `partial_functional/decorative/unknown`）。
+
 ## B. 原论文的边界（公允表述 = 我们的扩展空间）
 
 ### B1. ✅ 只查 AAAA，不测连通

@@ -24,6 +24,12 @@
   class_dns_fp / class_reach_fp —— **运营者口径**：只看第一方资源（同 eTLD+1）；
     与 class_dns 的差 = 纯被第三方（广告/追踪/CDN）拖累的站。三层口径见 findings A9。
   load_incomplete —— 首页有部分资源但加载过程报错（计入已测量，单列标记）
+  partial_kind —— partial 的严重程度 = 资源类型 × 依赖分类（--dep-categories 提供
+    host→class 表时启用联合判定；否则只按资源类型，会把广告脚本也算功能性）：
+    functional   至少一个无 AAAA 主机提供 document/script/stylesheet/xhr/fetch/websocket/manifest
+                 且其分类不是 ads_tracking/analytics（IPv6-only 客户端下页面功能会坏）
+    decorative   阻塞主机全是 ads/analytics，或只提供 image/ping/beacon/font/media 等
+    unknown      功能类型的阻塞者全部 uncategorized（分类补全后可归位）
 """
 import argparse
 import csv
@@ -37,6 +43,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 OUT_COLUMNS = [
     "site", "country", "in_country_pos", "vantage",
     "class_dns", "class_reach", "class_dns_fp", "class_reach_fp",
+    "partial_kind", "n_blockers", "n_blockers_functional",
     "aaaa_but_unreachable", "load_incomplete",
     "home_host", "home_AAAA", "home_ipv6_reachable",
     "initial_AAAA", "initial_ipv6_reachable", "main_status", "final_url",
@@ -53,11 +60,16 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
+DEP_CATEGORIES = {}          # host -> class（由 --dep-categories 装载）
+NONFUNCTIONAL_CLASSES = {"ads_tracking", "analytics"}
+
+
 def classify_site(res_rows, failure_row):
     """res_rows: 该站的资源行；failure_row: 失败行（可为 None）。返回输出行 dict。"""
     if not res_rows:
         return {"class_dns": "loading_failure", "class_reach": "loading_failure",
                 "class_dns_fp": "loading_failure", "class_reach_fp": "loading_failure",
+                "partial_kind": "", "n_blockers": 0, "n_blockers_functional": 0,
                 "aaaa_but_unreachable": "", "load_incomplete": "",
                 "home_host": "", "home_AAAA": "", "home_ipv6_reachable": "",
                 "initial_AAAA": "", "initial_ipv6_reachable": "",
@@ -119,6 +131,30 @@ def classify_site(res_rows, failure_row):
     else:
         class_reach = "partial"
 
+    # partial 严重程度：阻塞主机（无 AAAA）按其资源类型分功能性/装饰性
+    FUNCTIONAL_TYPES = {"document", "script", "stylesheet", "xhr", "fetch",
+                        "websocket", "manifest", "eventsource"}
+    blockers = [r for r in hosts.values() if not r["resource_AAAA"]]
+    fn_blockers = [r for r in blockers if r["resource_type"] in FUNCTIONAL_TYPES]
+    if DEP_CATEGORIES:
+        def cat(r):
+            return DEP_CATEGORIES.get(r["resource_domain"], "uncategorized") \
+                if r["first_party"] == "no" else "first_party"
+        fn_known = [r for r in fn_blockers
+                    if cat(r) not in NONFUNCTIONAL_CLASSES and cat(r) != "uncategorized"]
+        fn_unknown = [r for r in fn_blockers if cat(r) == "uncategorized"]
+    else:
+        fn_known, fn_unknown = fn_blockers, []
+    n_block_fn = len(fn_known)
+    if class_dns != "partial":
+        partial_kind = ""
+    elif fn_known:
+        partial_kind = "functional"
+    elif fn_unknown:
+        partial_kind = "unknown"
+    else:
+        partial_kind = "decorative"
+
     # 运营者口径（仅第一方资源）
     fp = [r for r in hosts.values() if r["first_party"] == "yes"]
     fp_aaaa_all = all(r["resource_AAAA"] for r in fp)
@@ -131,6 +167,8 @@ def classify_site(res_rows, failure_row):
 
     return {"class_dns": class_dns, "class_reach": class_reach,
             "class_dns_fp": class_dns_fp, "class_reach_fp": class_reach_fp,
+            "partial_kind": partial_kind, "n_blockers": len(blockers),
+            "n_blockers_functional": n_block_fn,
             "aaaa_but_unreachable":
                 "yes" if (init_aaaa and init_reach == "no") else
                 ("" if not init_aaaa or degraded else "no"),
@@ -157,7 +195,13 @@ def main():
                     help="只用首页出现的资源（把 +links 数据降到仅首页口径）")
     ap.add_argument("--suffix", default="",
                     help="输出文件名后缀（如 _home），避免不同口径互相覆盖")
+    ap.add_argument("--dep-categories", default="",
+                    help="categorize_deps.py 输出的 dep_categories.csv（host,vt_class）；"
+                         "提供后 partial_kind 用资源类型×分类联合判定")
     args = ap.parse_args()
+    if args.dep_categories:
+        for r in read_csv(Path(args.dep_categories)):
+            DEP_CATEGORIES[r["host"]] = r["vt_class"]
     sfx = args.suffix or ("_home" if args.home_only else "")
 
     run_dir = Path(args.run_dir)
@@ -216,6 +260,7 @@ def main():
                 "dns_full", "dns_partial", "dns_ipv4_only",
                 "reach_full", "reach_partial", "reach_ipv4_only",
                 "fp_full", "fp_partial", "third_party_only_partial",
+                "partial_functional", "partial_decorative", "partial_unknown",
                 "aaaa_but_unreachable", "load_incomplete",
                 "initial_aaaa_rate", "loss_rate"]
     with open(res_dir / f"summary_by_country{sfx}.csv", "w", newline="",
@@ -244,6 +289,9 @@ def main():
                    "third_party_only_partial": sum(1 for r in sub
                                                    if r["class_dns"] == "partial"
                                                    and r["class_dns_fp"] == "full"),
+                   "partial_functional": sum(1 for r in sub if r["partial_kind"] == "functional"),
+                   "partial_decorative": sum(1 for r in sub if r["partial_kind"] == "decorative"),
+                   "partial_unknown": sum(1 for r in sub if r["partial_kind"] == "unknown"),
                    "aaaa_but_unreachable": sum(1 for r in sub
                                                if r["aaaa_but_unreachable"] == "yes"),
                    "load_incomplete": sum(1 for r in sub

@@ -31,7 +31,7 @@ tmux new -s run
 .venv/bin/python code/measurement/measure.py \
     --targets data/processed/<run名>/supplement_targets.csv --vantage <同上> --out-dir <同一目录>
 
-# 4. 结果拉回主机分析（code/analysis/classify.py → pilot_report.py）
+# 4. 结果拉回主机分析（classify.py [--dep-categories data/processed/dep_categories.csv] → pilot_report.py）
 rsync -az measure@<vps>:~/ipv6-measurement-replication/data/raw/<目录> data/raw/
 ```
 

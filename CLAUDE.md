@@ -110,6 +110,8 @@ Tranco top-100k 域名 + DNS 解析结果，三次快照（2024-11-15 / 2025-04-
 - ~~"重要资源"的范围~~ → 已决策（2026-09-03）**三层口径并报**：A 论文口径（全部资源，主口径，
   保证可比）；B 内容口径（剔除 ads/tracking，待 VT/EasyList 标签）；C 运营者口径（仅第一方，
   `class_dns_fp`）。findings A9：新队列 A 15.9% / C 41.1%，partial 的 82% 纯被第三方拖累。
+  另加 partial 严重程度维度（`partial_kind`：functional/decorative/unknown，资源类型×分类联合判定，
+  findings A10：~64% functional，最大单点 Cloudflare 挑战主机无 AAAA）。
 - 本地 vantage 的具体实现：中国=本人在境内直接测（已定）；日本=本机/研究室服务器（已定）；
   其余 8 国（Korea/USA/Germany/India/France/Italy/UK/Russia）用云 VPS 还是 VPN 待定
   （俄罗斯的付款与合规最麻烦，优先确认；各 vantage 必须有原生 IPv6，选定后逐一 `curl -6` 自检
