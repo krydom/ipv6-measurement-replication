@@ -149,6 +149,8 @@ Tranco 按 DNS 流行度排名，`amazonaws.com`（第 2）、`gstatic.com` 等 
 | C6 | **"首页"必须按落地主机（root_fqdn）判**：按 apex 判首页 AAAA 率 36.7%，按落地主机 44.0%（差 7pp；9% 的站 apex 无 AAAA 但 www. 有；49% 的站落地主机 ≠ apex）。他们 root_fqdn 与我们 final_url 主机 90.7% 一致，其依赖集含 apex 跳的站仅 4.5% → classify.py 已对齐 | Tranco 轮 apex/landing 交叉表（2026-08-30） |
 | C7 | 转移每月速率基线：full→partial ~2.3–3.8%/月，partial→full ~1.3–1.4%/月，v4only 流出 ~0.8%/月（原论文内部与跨爬虫一致） | A8 |
 | C8 | **跨轮可重复性（3 天间隔，67,709 重叠站）：总一致率 98.8%**，full 保持 96.2%、partial 98.1%、v4only 99.5%、fail 98.9% → A8 的月度转移（full 保持 84.6%/3 个月）主要是真实漂移而非测量噪声 | `results/cohort_compare/report.md` §2 |
+| C9 | **原论文爬虫协议台账（作者 2026-09-03 回信 + tmautils-core 源码）**：入口 URL = **`http://{site}`** 跟随重定向（我们 = `https://`）；OpenWPM `BrowseCommand(num_links=5, sleep=3)`，整个序列 timeout 30s，`bot_mitigation=True`，10 浏览器；内链 = 同 **hostname** 随机点击（我们 = 同 eTLD+1 确定性抽样）；非网络错误的失败站每 chunk 重试至多 3 次；DNS 取自浏览器 `dns_instrument`（我们 = 固定 8.8.8.8）。名单 = `tranco` 包 top-100k 默认榜。**http-only 影响量化**：我们判为失败的站里 443 不通但 http:// 有响应的有 1,264（固定队列）/ 1,399（新队列），另 tls_error 525/664 → 约 **1.3–1.4% 的站因入口协议差异被我们计为失败**，其余差异经 C7/C8 验证不改变结论 | `verify_failures` 交叉表；作者邮件 |
+| C10 | 原论文的依赖分类（IPv4-only 依赖归属：广告/CDN/…）用 **VirusTotal 域名分类**（作者邮件） | — |
 | C5 | 入口协议注记：apex 无 A 记录的域名（japanpost.jp 等）按原论文口径原样访问计 loading-failure；pilot 中 6/200 | pilot failures.csv |
 
 ## 维护约定

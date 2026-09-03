@@ -182,7 +182,7 @@ def pick_links(hrefs, site_e1, final_url, n, seed):
     return random.Random(seed).sample(cands, n)
 
 
-async def measure_site(browser, prober, row, vantage, n_links=0):
+async def measure_site(browser, prober, row, vantage, n_links=0, scheme="https"):
     """加载首页（可选：再访问 n_links 个站内链接），返回 (resource_rows, failure_row或None)。"""
     site = row["domain"]
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -194,7 +194,7 @@ async def measure_site(browser, prober, row, vantage, n_links=0):
     page.on("response", lambda resp: requests.append(
         (resp.url, resp.request.resource_type, resp.status, tag["cur"])))
     try:
-        resp = await page.goto(f"https://{site}/", timeout=PAGE_TIMEOUT_MS,
+        resp = await page.goto(f"{scheme}://{site}/", timeout=PAGE_TIMEOUT_MS,
                                wait_until="load")
         final_url = page.url
         main_status = resp.status if resp else ""
@@ -336,6 +336,9 @@ async def main():
                     help="每 N 站整体重启一次浏览器（防内存泄漏）")
     ap.add_argument("--links", type=int, default=0,
                     help="首页之外再访问 N 个站内链接（原论文协议 N=5；0=仅首页）")
+    ap.add_argument("--scheme", choices=["https", "http"], default="https",
+                    help="入口 URL 协议。原论文（OpenWPM）用 http:// 入口并跟随重定向；"
+                         "本项目默认 https://，对失败站用 --scheme http --redo-failures 补测以对齐")
     args = ap.parse_args()
 
     targets_path = Path(args.targets)
@@ -372,7 +375,7 @@ async def main():
     meta["vantage"]["public_ips"] = detect_public_ips()
     meta["target_set"] = {"name": targets_path.name, "size": len(targets)}
     meta["tool"] = {"name": "measure.py", "git_commit": git_commit(),
-                    "links": args.links, "resolver": args.resolver,
+                    "links": args.links, "scheme": args.scheme, "resolver": args.resolver,
                     "page_timeout_ms": PAGE_TIMEOUT_MS,
                     "site_hard_timeout_s": SITE_HARD_TIMEOUT}
     attempt = {"date_start_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -401,7 +404,7 @@ async def main():
         async with sem:
             try:
                 rows_out, failure = await asyncio.wait_for(
-                    measure_site(browser, prober, row, args.vantage, args.links),
+                    measure_site(browser, prober, row, args.vantage, args.links, args.scheme),
                     timeout=SITE_HARD_TIMEOUT + 35 * args.links)
             except Exception as exc:  # 兜底：单站异常/超时不拖垮整轮
                 reason = ("site_hard_timeout"

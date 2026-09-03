@@ -18,6 +18,10 @@ tmux new -s run
 .venv/bin/python code/measurement/measure.py --targets <同上> --vantage <同上> \
     --out-dir <同一目录> --redo-failures
 
+# 2.2 http 入口补测（对齐原论文 http:// 入口；只重测仍失败的站，捞回 http-only 站点）
+.venv/bin/python code/measurement/measure.py --targets <同上> --vantage <同上> \
+    --out-dir <同一目录> --redo-failures --scheme http
+
 # 2.5 失败站死亡判定阶梯（权威 DNS / 裸 TCP+TLS / 轻量 HTTP，区分真死亡与反爬误伤）
 .venv/bin/python code/measurement/verify_failures.py --run-dir <目录>
 

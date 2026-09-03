@@ -101,8 +101,10 @@ Tranco top-100k 域名 + DNS 解析结果，三次快照（2024-11-15 / 2025-04-
 
 ## 6. 未决事项（写代码前和 A/教授确认）
 
-- resource_type 分类规则（广告/Analytics/CDN/API/…）：等作者回复 service categorization
-  lists；不给则用 EasyList/EasyPrivacy + 自建映射。
+- resource_type 分类规则：**作者已回复（2026-09-03）——他们用 VirusTotal 域名分类**。
+  方案：申请 VirusTotal **academic/research API key**（公共 API 4 次/分、500 次/天，
+  对数十万第三方域不够用）→ 对全部唯一 resource_domain 做分类；申请不下来则回退
+  EasyList/EasyPrivacy + 自建映射，论文中说明口径不同。【待办：本人申请 VT key】
 - "重要资源"的范围（原论文口径 = 全部 embedded resources，建议沿用）。
 - 本地 vantage 的具体实现：中国=本人在境内直接测（已定）；日本=本机/研究室服务器（已定）；
   其余 8 国（Korea/USA/Germany/India/France/Italy/UK/Russia）用云 VPS 还是 VPN 待定
@@ -111,6 +113,10 @@ Tranco top-100k 域名 + DNS 解析结果，三次快照（2024-11-15 / 2025-04-
 - ~~adult_suspect 355 行的伦理口径~~ → 已决策保留（见 §2）。
 - 第二 vantage 失败站复核：**由合作者回日本后从住宅/校园网执行**（任务书
   `docs/second-vantage-check.md`，verify_failures.py 模式 2，只需 dnspython）。
+- **入口协议**：原论文用 `http://{site}` 入口（tmautils-core `tranco.py`），我们用 `https://`；
+  约 1.3–1.4% 的站因此在我们这边计为失败（findings C9）。决定：主轮保持 https 不变（保证
+  已跑三轮一致），**每轮 redo 后追加一次 `--scheme http --redo-failures` 补测**把 http-only 站
+  捞回（measure.py 已支持）；Tranco 两轮的补测排在 10 国日本轮之后（VPS 不能并行两套浏览器）。
 - apex 无 A 记录的域名（pilot 中 japanpost.jp / kuronekoyamato.co.jp 等报 dns_not_found）：
   是否允许 `www.{domain}` 回退？原论文按域名原样访问 → 暂按原样（算 loading-failure→递补），
   论文中说明；如改口径需和 A/教授确认并重测受影响站。
