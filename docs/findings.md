@@ -118,8 +118,16 @@
   拖累最多的 IPv4-only 第三方域：ad.doubleclick.net（6,002 站）、
   hagen.challenges.cloudflare.com（5,669）、cm.g.doubleclick.net、www.clarity.ms、
   match.adsrvr.org 等——广告竞价与追踪像素为主；覆盖 80% 依赖关系只需前 778 个域名。
-- **第三层（内容口径：剔除 ads/tracking，保留 CDN 等功能性第三方）**：待 VirusTotal/EasyList
-  分类后计算，预期落在 15.9% 与 41.1% 之间。
+- **第三层（内容口径 B：剔除 ads/tracking）🟡 初值（VT 第 1 天，拖累主机覆盖 ~2/3）**：
+  新队列 A-full 15.9% → **B-full ≥ 19.4%**（+2,766 站），另 6,100 站（24.8% of partial）的阻塞者
+  仅剩 ads + uncategorized 混合、待分类补全后可能再升 → B 上界约 27%；固定队列同口径
+  14.8% → ≥18.2%。**关键洞察**：按拖累站数加权 ads_tracking 占 78.9%，但"只被广告拖累"的
+  partial 站仅 11–25%——大多数 partial 站的阻塞者是多源的（广告 + CDN/安全/其他各一两个），
+  所以 B 口径远低于 C 口径（41.1%）。
+- **"谁拖了后腿"初表（两队列合并，按拖累站数加权）**：ads_tracking 78.9%、uncategorized 11.2%、
+  other 3.4%、cdn_hosting 3.0%、security 1.6%（Cloudflare 挑战页）、social 1.0%、analytics 0.3%。
+  来源：VT-FQDN 仅 509 主机、VT-eTLD+1 4,072、EasyList 3,834、curated 944、无 5,103
+  → **VT 单独覆盖率约 1/3**，原论文若仅用 VT 应有相当比例 uncategorized（引用前核对其原文）。
 - **数据**：`classify.py` 新增 `class_dns_fp`/`class_reach_fp` 列与汇总列 `fp_full`/`third_party_only_partial`。
 
 ## B. 原论文的边界（公允表述 = 我们的扩展空间）
