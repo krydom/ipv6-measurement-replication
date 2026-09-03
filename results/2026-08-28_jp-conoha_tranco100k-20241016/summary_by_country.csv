@@ -1,3 +1,3 @@
-country,n_sites,loading_failure,measured,dns_full,dns_partial,dns_ipv4_only,reach_full,reach_partial,reach_ipv4_only,aaaa_but_unreachable,load_incomplete,initial_aaaa_rate,loss_rate
-Tranco,100000,20766,79234,11727,23786,43721,11599,23674,43961,240,20,0.448,0.208
-TOTAL,100000,20766,79234,11727,23786,43721,11599,23674,43961,240,20,0.448,0.208
+country,n_sites,loading_failure,measured,dns_full,dns_partial,dns_ipv4_only,reach_full,reach_partial,reach_ipv4_only,fp_full,fp_partial,third_party_only_partial,aaaa_but_unreachable,load_incomplete,initial_aaaa_rate,loss_rate
+Tranco,100000,20766,79234,11727,23786,43721,11599,23674,43961,31043,4470,19316,240,20,0.448,0.208
+TOTAL,100000,20766,79234,11727,23786,43721,11599,23674,43961,31043,4470,19316,240,20,0.448,0.208

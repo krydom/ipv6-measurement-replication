@@ -106,6 +106,22 @@
   转移矩阵可以按"真实变化 + 固有抖动"解读。
 - **数据**：`results/longitudinal/report.md` §2 四张转移矩阵。
 
+### A9. ✅ 三层口径：4/5 的 partial 是第三方拖的，运营者口径 full 是论文口径的 2.6 倍
+
+- **主张**：full/partial 的答案取决于"算谁的资源"。论文口径（全部资源）回答用户体验；
+  运营者口径（仅第一方）回答站点自身基础设施；两者之差 = 第三方生态（广告/追踪/CDN）
+  的 IPv6 拖累。应三层并报，而非只报论文口径。
+- **证据（新队列 W36Q9，80,039 成功站；`classify.py` 口径，排除重定向跳）**：论文口径 full **15.9%**；
+  运营者口径 full **41.1%**（32,912 站）；partial 站中 **81.9%（20,155 站）第一方资源已全
+  IPv6、纯被第三方拖累**。固定队列同口径：A-full 14.8% → C-full 39.2%，
+  第三方独拖 81.2% of partial——两个队列一致。
+  拖累最多的 IPv4-only 第三方域：ad.doubleclick.net（6,002 站）、
+  hagen.challenges.cloudflare.com（5,669）、cm.g.doubleclick.net、www.clarity.ms、
+  match.adsrvr.org 等——广告竞价与追踪像素为主；覆盖 80% 依赖关系只需前 778 个域名。
+- **第三层（内容口径：剔除 ads/tracking，保留 CDN 等功能性第三方）**：待 VirusTotal/EasyList
+  分类后计算，预期落在 15.9% 与 41.1% 之间。
+- **数据**：`classify.py` 新增 `class_dns_fp`/`class_reach_fp` 列与汇总列 `fp_full`/`third_party_only_partial`。
+
 ## B. 原论文的边界（公允表述 = 我们的扩展空间）
 
 ### B1. ✅ 只查 AAAA，不测连通

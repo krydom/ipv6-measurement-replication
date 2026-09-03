@@ -21,6 +21,8 @@
   class_reach —— 本研究口径（AAAA 存在且 IPv6 TLS 实测可达才算数）：
     同上四类；vantage 无 IPv6 时输出 no_v6_vantage
   aaaa_but_unreachable —— 首页有 AAAA 但 IPv6 TLS 连不通（新维度，站点级）
+  class_dns_fp / class_reach_fp —— **运营者口径**：只看第一方资源（同 eTLD+1）；
+    与 class_dns 的差 = 纯被第三方（广告/追踪/CDN）拖累的站。三层口径见 findings A9。
   load_incomplete —— 首页有部分资源但加载过程报错（计入已测量，单列标记）
 """
 import argparse
@@ -34,7 +36,8 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 
 OUT_COLUMNS = [
     "site", "country", "in_country_pos", "vantage",
-    "class_dns", "class_reach", "aaaa_but_unreachable", "load_incomplete",
+    "class_dns", "class_reach", "class_dns_fp", "class_reach_fp",
+    "aaaa_but_unreachable", "load_incomplete",
     "home_host", "home_AAAA", "home_ipv6_reachable",
     "initial_AAAA", "initial_ipv6_reachable", "main_status", "final_url",
     "n_hosts", "n_hosts_aaaa", "n_hosts_v6ok", "n_hosts_aaaa_unreachable",
@@ -54,6 +57,7 @@ def classify_site(res_rows, failure_row):
     """res_rows: 该站的资源行；failure_row: 失败行（可为 None）。返回输出行 dict。"""
     if not res_rows:
         return {"class_dns": "loading_failure", "class_reach": "loading_failure",
+                "class_dns_fp": "loading_failure", "class_reach_fp": "loading_failure",
                 "aaaa_but_unreachable": "", "load_incomplete": "",
                 "home_host": "", "home_AAAA": "", "home_ipv6_reachable": "",
                 "initial_AAAA": "", "initial_ipv6_reachable": "",
@@ -115,7 +119,18 @@ def classify_site(res_rows, failure_row):
     else:
         class_reach = "partial"
 
+    # 运营者口径（仅第一方资源）
+    fp = [r for r in hosts.values() if r["first_party"] == "yes"]
+    fp_aaaa_all = all(r["resource_AAAA"] for r in fp)
+    fp_v6ok_all = all(r["resource_ipv6_reachable"] == "yes" for r in fp)
+    class_dns_fp = ("ipv4_only" if not init_aaaa else
+                    "full" if fp_aaaa_all else "partial")
+    class_reach_fp = ("no_v6_vantage" if degraded else
+                      "ipv4_only" if not (init_aaaa and init_reach == "yes") else
+                      "full" if fp_v6ok_all else "partial")
+
     return {"class_dns": class_dns, "class_reach": class_reach,
+            "class_dns_fp": class_dns_fp, "class_reach_fp": class_reach_fp,
             "aaaa_but_unreachable":
                 "yes" if (init_aaaa and init_reach == "no") else
                 ("" if not init_aaaa or degraded else "no"),
@@ -200,6 +215,7 @@ def main():
     sum_cols = ["country", "n_sites", "loading_failure", "measured",
                 "dns_full", "dns_partial", "dns_ipv4_only",
                 "reach_full", "reach_partial", "reach_ipv4_only",
+                "fp_full", "fp_partial", "third_party_only_partial",
                 "aaaa_but_unreachable", "load_incomplete",
                 "initial_aaaa_rate", "loss_rate"]
     with open(res_dir / f"summary_by_country{sfx}.csv", "w", newline="",
@@ -223,6 +239,11 @@ def main():
                                         if r["class_reach"] == "partial"),
                    "reach_ipv4_only": sum(1 for r in sub
                                           if r["class_reach"] == "ipv4_only"),
+                   "fp_full": sum(1 for r in sub if r["class_dns_fp"] == "full"),
+                   "fp_partial": sum(1 for r in sub if r["class_dns_fp"] == "partial"),
+                   "third_party_only_partial": sum(1 for r in sub
+                                                   if r["class_dns"] == "partial"
+                                                   and r["class_dns_fp"] == "full"),
                    "aaaa_but_unreachable": sum(1 for r in sub
                                                if r["aaaa_but_unreachable"] == "yes"),
                    "load_incomplete": sum(1 for r in sub

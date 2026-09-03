@@ -105,7 +105,9 @@ Tranco top-100k 域名 + DNS 解析结果，三次快照（2024-11-15 / 2025-04-
   方案：申请 VirusTotal **academic/research API key**（公共 API 4 次/分、500 次/天，
   对数十万第三方域不够用）→ 对全部唯一 resource_domain 做分类；申请不下来则回退
   EasyList/EasyPrivacy + 自建映射，论文中说明口径不同。【待办：本人申请 VT key】
-- "重要资源"的范围（原论文口径 = 全部 embedded resources，建议沿用）。
+- ~~"重要资源"的范围~~ → 已决策（2026-09-03）**三层口径并报**：A 论文口径（全部资源，主口径，
+  保证可比）；B 内容口径（剔除 ads/tracking，待 VT/EasyList 标签）；C 运营者口径（仅第一方，
+  `class_dns_fp`）。findings A9：新队列 A 15.9% / C 41.1%，partial 的 82% 纯被第三方拖累。
 - 本地 vantage 的具体实现：中国=本人在境内直接测（已定）；日本=本机/研究室服务器（已定）；
   其余 8 国（Korea/USA/Germany/India/France/Italy/UK/Russia）用云 VPS 还是 VPN 待定
   （俄罗斯的付款与合规最麻烦，优先确认；各 vantage 必须有原生 IPv6，选定后逐一 `curl -6` 自检
