@@ -91,8 +91,13 @@
   → 死亡（NXDOMAIN）确为老化产物（固定队列 1,978 vs 新队列 238）；但 **no_address 与名单
   新旧无关（11,716 vs 12,881）——全新 Tranco 榜单也有 ~13% 域名无地址记录**，
   "DNS 流行度 ≠ 有网站"是 Tranco 的固有属性（B2 的最终量化）。
-- **数据**：两轮 `data/raw/*/failure_verdicts.csv`（已入库）；
-  第二 vantage 复核待合作者执行（`docs/second-vantage-check.md`）。
+- **第二 vantage 复核 ✅（合作者，住宅网络 jp-home，2026-09-04，固定队列 6,172 站）**：
+  与 jp-conoha 判定一致率 **97.0%**；dead_domain 确认 1,944/1,978（98.3%），server_down 确认
+  3,446/3,551（97.0%）；**仅 102 站（1.7%）从住宅网络得到响应**（server_down→browser_only 90、
+  dns_error→browser_only 12）= 数据中心 IP 被歧视的实际规模，可忽略但需在论文注明。
+  dead_domain→dns_flaky 32 站 = resolver 差异。
+- **数据**：两轮 `data/raw/*/failure_verdicts.csv` + `failure_verdicts_jp-home.csv`（固定队列，已入库）；
+  新队列的第二 vantage 复核待合作者执行。
 
 ### A8. ✅ "full" 是刀锋分类：原论文自身相邻两轮就有 12–15% 的 full 掉级
 

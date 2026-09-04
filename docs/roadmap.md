@@ -4,7 +4,7 @@
 
 ## 一、自动流水线（测量机上按序执行，无需人工）
 
-**当前**：10 国 × 10k 日本轮（主实验）运行中，tmux `main10`，ETA 2026-09-05 前后。
+**当前**：10 国 × 10k 日本轮主轮 ✅ 2026-09-05（成功 86,159，纯失败 13.8%）；redo 轮运行中（tmux `redo10`），之后按下列流程收尾。
 
 跑完后每轮固定流程（`code/measurement/README.md`）：
 
@@ -27,8 +27,8 @@
 
 ## 三、合作者（与上述并行）
 
-- 回日本后执行 `docs/second-vantage-check.md`：对两个 Tranco 轮的 `failure_verdicts.csv`
-  做住宅/校园网复核（只需 dnspython），结果 push 回仓库。
+- `docs/second-vantage-check.md`：固定队列 ✅（2026-09-04，一致率 97.0%）；
+  **新队列与 10 国轮**的 `failure_verdicts.csv` 就绪后再各跑一次（同一命令循环）。
 
 ## 四、后续大块（按序）
 

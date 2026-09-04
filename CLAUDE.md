@@ -180,10 +180,11 @@ Z3Z3G 同款）top-100k → `data/processed/tranco100k_20260827.csv`（已预置
 AAAA **46.7%**；成对分析 `results/cohort_compare/report.md`——3 天重叠站一致率 **98.8%**
 （findings C8），新晋站比跌出站更 IPv6 化（A4）；判定阶梯 ✅（dead 仅 238 vs 固定队列 1,978 → 死亡=老化产物；no_address 12,881 ≈ 新旧榜相同
 → Tranco 固有 ~13% 无地址域，findings A7/B2）；verdicts 已入库，原始数据已归档 Drive ｜
-**10 国日本轮 🚀 2026-09-02 启动**（主实验：`sites_10x10000_cnfixed.csv`，首页+5内链
-（口径已定：与 Tranco 两轮同款）、12 并发，tmux `main10`，输出
-`data/raw/2026-09-02_jp-conoha_sites_10x10000_cnfixed/`，预计 ~4 天；跑完 redo → verify →
-plan_supplement 递补 → classify（`--targets` 联结 flags/档位）→ 分国家报告，与 Tranco 双队列三方对照）｜
+**10 国日本轮主轮 ✅ 2026-09-05**（`sites_10x10000_cnfixed.csv`，首页+5内链、12 并发，
+输出 `data/raw/2026-09-02_jp-conoha_sites_10x10000_cnfixed/`）：成功 86,159，纯失败 **13.8%**
+（中国 3,922 最多，预期）；redo 轮运行中（tmux `redo10`）→ `--scheme http` 补测 → verify →
+plan_supplement 递补 → classify（`--targets --dep-categories`）→ 分国家报告 → 三方对照 ｜
+合作者第二 vantage 复核 ✅ 固定队列（2026-09-04，一致率 97.0%，findings A7）｜
 下一步：日本轮收尾 → 各国本地轮（中国=本人境内；其余 8 国出口待定）｜
 作者已于 2026-09-03 回信（VirusTotal + 爬虫源码，见 `docs/correspondence.md`），我方已回复并追问 VT 细节 ｜
 **路线图：`docs/roadmap.md`**。

@@ -15,12 +15,15 @@
 ```bash
 cd ipv6-measurement-replication && git pull
 
-# 复核 Tranco 轮判定为「死亡/服务器无响应/DNS 异常」的站点
-python3 code/measurement/verify_failures.py \
-    --candidates data/raw/2026-08-28_jp-conoha_tranco100k-20241016/failure_verdicts.csv \
-    --filter dead_domain,server_down,dns_error \
-    --label jp-home \
-    --out data/raw/2026-08-28_jp-conoha_tranco100k-20241016/failure_verdicts_jp-home.csv
+# 对每个已出判定的 run 目录各跑一次（固定队列 ✅ 已完成 2026-09-04；新队列、10 国轮待做）
+for RUN in 2026-08-31_jp-conoha_tranco100k-20260827 2026-09-02_jp-conoha_sites_10x10000_cnfixed; do
+  [ -f data/raw/$RUN/failure_verdicts.csv ] || { echo "$RUN 判定文件尚未生成，跳过"; continue; }
+  python3 code/measurement/verify_failures.py \
+      --candidates data/raw/$RUN/failure_verdicts.csv \
+      --filter dead_domain,server_down,dns_error \
+      --label jp-home \
+      --out data/raw/$RUN/failure_verdicts_jp-home.csv
+done
 ```
 
 只做轻量探测（权威 DNS / TCP+TLS / HTTP GET），**不跑浏览器、不发大流量**。
@@ -29,7 +32,7 @@ python3 code/measurement/verify_failures.py \
 ## 提交结果
 
 ```bash
-git add data/raw/2026-08-28_jp-conoha_tranco100k-20241016/failure_verdicts_jp-home.csv
+git add data/raw/*/failure_verdicts_jp-home.csv
 git commit -m "Second-vantage failure verification (jp-home)"
 git pull --rebase && git push
 ```
