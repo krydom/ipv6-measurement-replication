@@ -30,6 +30,9 @@ tmux new -s run
     --backup data/external/ipv6-target-lists-20260827/dataset/sites_backup_10000_cnfixed.csv
 .venv/bin/python code/measurement/measure.py \
     --targets data/processed/<run名>/supplement_targets.csv --vantage <同上> --out-dir <同一目录>
+# ⚠️ 递补之后的任何 --redo-failures 都要把主清单和递补清单一起传（--targets 可重复），
+#    否则递补站的失败会被归档后不再重测、也不再出现在 failures.csv：
+#    --targets <主清单> --targets data/processed/<run名>/supplement_targets.csv --redo-failures ...
 
 # 4. 结果拉回主机分析（classify.py [--dep-categories data/processed/dep_categories.csv] → pilot_report.py）
 rsync -az measure@<vps>:~/ipv6-measurement-replication/data/raw/<目录> data/raw/

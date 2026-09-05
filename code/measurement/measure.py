@@ -341,7 +341,8 @@ def chunks(lst, n):
 async def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--targets", required=True, help="目标 CSV（需含 domain 列）")
+    ap.add_argument("--targets", required=True, action="append",
+                    help="目标 CSV（需含 domain 列）；可重复给出（递补后 redo 时主清单+递补清单一起传）")
     ap.add_argument("--vantage", required=True, help="观测点标识，如 jp-conoha / cn-home")
     ap.add_argument("--concurrency", type=int, default=10)
     ap.add_argument("--limit", type=int, default=0, help="只测前 N 站（调试用）")
@@ -361,9 +362,14 @@ async def main():
                          "本项目默认 https://，对失败站用 --scheme http --redo-failures 补测以对齐")
     args = ap.parse_args()
 
-    targets_path = Path(args.targets)
-    with open(targets_path, newline="", encoding="utf-8") as f:
-        targets = list(csv.DictReader(f))
+    targets_path = Path(args.targets[0])
+    targets, seen_dom = [], set()
+    for tp in args.targets:
+        with open(tp, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["domain"] not in seen_dom:
+                    seen_dom.add(r["domain"])
+                    targets.append(r)
     if args.limit:
         targets = targets[: args.limit]
 
@@ -393,7 +399,8 @@ async def main():
     meta.setdefault("vantage", {})["name"] = args.vantage
     meta["vantage"]["ipv6"] = has_v6
     meta["vantage"]["public_ips"] = detect_public_ips()
-    meta["target_set"] = {"name": targets_path.name, "size": len(targets)}
+    meta["target_set"] = {"name": targets_path.name, "size": len(targets),
+                          "files": [Path(t).name for t in args.targets]}
     meta["tool"] = {"name": "measure.py", "git_commit": git_commit(),
                     "links": args.links, "scheme": args.scheme, "www_fallback": args.www_fallback,
                     "resolver": args.resolver,
