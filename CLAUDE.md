@@ -182,8 +182,10 @@ AAAA **46.7%**；成对分析 `results/cohort_compare/report.md`——3 天重�
 → Tranco 固有 ~13% 无地址域，findings A7/B2）；verdicts 已入库，原始数据已归档 Drive ｜
 **10 国日本轮主轮 ✅ 2026-09-05**（`sites_10x10000_cnfixed.csv`，首页+5内链、12 并发，
 输出 `data/raw/2026-09-02_jp-conoha_sites_10x10000_cnfixed/`）：成功 86,159，纯失败 **13.8%**
-（中国 3,922 最多，预期）；redo 轮运行中（tmux `redo10`）→ `--scheme http` 补测 → verify →
-plan_supplement 递补 → classify（`--targets --dep-categories`）→ 分国家报告 → 三方对照 ｜
+（中国 3,922 最多，预期）；redo ✅（捞回 456）→ http 补测 ✅（捞回 **1,953**，14.6%）→ 判定阶梯 ✅
+（no_address 6,582 = apex 无地址为主，JP 2,196/CN 2,005；dead 仅 199）→ 初版分国家表 ✅
+（findings A3：JP full 3.4% / RU 2.5% / IN 18.7% 最高；CN AAAA 不可达 199）｜
+**待决策**：www. 回退（日本 22% 样本受影响）；递补池不足（CN/JP/KR/IN 超 1,000，缺 3,737）｜
 合作者第二 vantage 复核 ✅ 固定队列（2026-09-04，一致率 97.0%，findings A7）｜
 下一步：日本轮收尾 → 各国本地轮（中国=本人境内；其余 8 国出口待定）｜
 作者已于 2026-09-03 回信（VirusTotal + 爬虫源码，见 `docs/correspondence.md`），我方已回复并追问 VT 细节 ｜

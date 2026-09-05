@@ -1,0 +1,101 @@
+{
+  "vantage": {
+    "name": "jp-conoha",
+    "ipv6": true,
+    "public_ips": {
+      "ipv4": "163.44.119.182",
+      "ipv6": "2400:8500:2002:3320:163:44:119:182"
+    }
+  },
+  "target_set": {
+    "name": "sites_10x10000_cnfixed.csv",
+    "size": 100000
+  },
+  "tool": {
+    "name": "measure.py",
+    "git_commit": "19aaad5",
+    "links": 5,
+    "scheme": "http",
+    "resolver": "8.8.8.8",
+    "page_timeout_ms": 30000,
+    "site_hard_timeout_s": 150
+  },
+  "attempts": [
+    {
+      "date_start_utc": "2026-09-02T06:24:52+00:00",
+      "argv": [
+        "--targets",
+        "data/external/ipv6-target-lists-20260827/dataset/sites_10x10000_cnfixed.csv",
+        "--vantage",
+        "jp-conoha",
+        "--links",
+        "5",
+        "--concurrency",
+        "12",
+        "--out-dir",
+        "data/raw/2026-09-02_jp-conoha_sites_10x10000_cnfixed"
+      ],
+      "todo": 100000,
+      "concurrency": 12,
+      "date_end_utc": "2026-09-04T19:25:57+00:00",
+      "sites_measured": 100000,
+      "sites_failed": 17427,
+      "prober_cache": {
+        "dns_cache": 267105,
+        "v6_cache": 267105
+      }
+    },
+    {
+      "date_start_utc": "2026-09-04T19:41:09+00:00",
+      "argv": [
+        "--targets",
+        "data/external/ipv6-target-lists-20260827/dataset/sites_10x10000_cnfixed.csv",
+        "--vantage",
+        "jp-conoha",
+        "--links",
+        "5",
+        "--concurrency",
+        "12",
+        "--out-dir",
+        "data/raw/2026-09-02_jp-conoha_sites_10x10000_cnfixed",
+        "--redo-failures"
+      ],
+      "todo": 13841,
+      "concurrency": 12,
+      "date_end_utc": "2026-09-04T23:44:47+00:00",
+      "sites_measured": 13841,
+      "sites_failed": 13385,
+      "prober_cache": {
+        "dns_cache": 2988,
+        "v6_cache": 2988
+      }
+    },
+    {
+      "date_start_utc": "2026-09-04T23:47:29+00:00",
+      "argv": [
+        "--targets",
+        "data/external/ipv6-target-lists-20260827/dataset/sites_10x10000_cnfixed.csv",
+        "--vantage",
+        "jp-conoha",
+        "--links",
+        "5",
+        "--concurrency",
+        "12",
+        "--out-dir",
+        "data/raw/2026-09-02_jp-conoha_sites_10x10000_cnfixed",
+        "--redo-failures",
+        "--scheme",
+        "http"
+      ],
+      "todo": 13353,
+      "concurrency": 12,
+      "date_end_utc": "2026-09-05T04:14:39+00:00",
+      "sites_measured": 13353,
+      "sites_failed": 11400,
+      "prober_cache": {
+        "dns_cache": 9996,
+        "v6_cache": 9996
+      }
+    }
+  ]
+}

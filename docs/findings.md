@@ -26,12 +26,25 @@
   反而干净）。
 - **数据**：`results/2026-08-27_jp-conoha_sites_pilot_200/pilot_report.md`。
 
-### A3. 🟡 各国头部网站的首页 AAAA 率远低于全球 Tranco 口径
+### A3. 🟡 各国头部网站的 IPv6 化差距巨大：日俄韩远低于欧美，印度 full 率最高
 
-- **主张**：国家头部站（本国用户真正访问的站）的 IPv6 化程度显著低于
-  Tranco 全球 100k 口径（42.4%）；日韩头部尤甚（yahoo.co.jp 至今无 AAAA）。
-- **证据（pilot）**：10 国 top-20 首页 AAAA 率 ~20%（36/179）。
-- **数据**：`results/.../summary_by_country.csv`；全量后按国分层出正式表。
+- **主张**：国家头部站（本国用户真正访问的站）的 IPv6 化程度不仅低于 Tranco 全球口径，
+  而且国别差异是数量级的。
+- **证据（10 国 × 10k 日本轮初版，2026-09-05；递补/www 回退前，分母 = 成功站）**：
+  首页 AAAA：UK 45.0 / DE 40.2 / IN 40.1 / FR 38.7 / US 38.0 / IT 34.0 / CN 30.2 / KR 18.7 /
+  **JP 15.0 / RU 6.6**。full：**IN 18.7**（最高）/ CN 13.6 / DE 11.2 / FR 11.1 / US 10.3 /
+  IT 9.3 / KR 9.1 / UK 9.1 / **JP 3.4 / RU 2.5**。全体 AAAA 31.1% / full 9.8%（Tranco 新队列
+  46.7 / 15.9）。运营者口径 C-full：UK 41.0 … JP 12.4 / RU 6.1，国别排序不变。
+- **AAAA-but-unreachable 的 geo 信号**：中国 **199** 站（其他国家 6–69）→ 从日本看中国站
+  IPv6 路径问题，待中国本地轮交叉验证（A1）。
+- **损耗与判定阶梯**：全体纯失败 10.8%；JP 25.6% / CN 29.7% 最高。判定：no_address **6,582**
+  （JP 2,196、CN 2,005 = **apex 无地址记录**，日本站普遍只配 www.）、server_down 3,371
+  （CN 737、IN 536，疑 geo/超时，待本地轮）、browser_only 479、dead_domain 仅 199（CrUX 新鲜）。
+  → §6 "www. 回退"决策的规模：日本样本的 22%。
+- **http-only 的 CrUX 侧数字**：http 入口补测捞回 **1,953 站（失败站的 14.6%）**，
+  远高于 Tranco 的 1.3%——各国中小站点 https 普及率低于全球头部站（补 C9）。
+- **数据**：`results/2026-09-02_jp-conoha_sites_10x10000_cnfixed/summary_by_country.csv`、
+  `data/raw/.../failure_verdicts.csv`。递补与 www 回退后更新为正式版。
 
 ### A4. ✅ Tranco 名单 22 个月换血 1/3（churn）
 

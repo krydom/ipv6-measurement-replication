@@ -60,3 +60,5 @@ tmp/
 !data/processed/*_tranco100k-*/**
 !data/raw/*_tranco100k-*/failure_verdicts*.csv
 !data/external/easylist-*/**
+!data/processed/*_sites_10x10000_cnfixed/**
+!data/raw/*/failure_verdicts*.csv
