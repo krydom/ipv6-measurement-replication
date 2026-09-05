@@ -18,35 +18,38 @@
   但 IPv6 TLS 从日本不可达；reach 口径 full 比 dns 口径少 128 站（11,599 vs 11,727）。
 - **数据**：`results/2026-08-28_jp-conoha_tranco100k-20241016/summary_by_country.csv`。
 
-### A2. 🟡 vantage 决定可见性：印度政府站案例
+### A2. ✅ vantage 与网站类别交互：政府站从日本测的可见性因国而异
 
-- **主张**：单一观测点的"损耗率/可达性"结论不可外推；网站类别与 vantage 交互显著。
-- **证据（pilot）**：印度 top-20 中 18 个是政府门户，从日本测干净成功率仅 **56%**
-  （8 个超时），而非政府站 100%；对照组：中国 90%、俄罗斯 95%（预期中的"难测国"
-  反而干净）。
-- **数据**：`results/2026-08-27_jp-conoha_sites_pilot_200/pilot_report.md`。
+- **主张**：单一观测点的"损耗率/可达性"结论不可外推；政府站尤其依赖 vantage。
+- **证据（10 国日本轮正式版，flags=government）**：**印度政府站损耗 33.6%**（非政府 7.5%）、
+  中国政府站 19.8%（非政府 11.3%）——从日本访问的 geo/超时问题集中在政府门户。
+  反向惊喜：**中国政府站首页 AAAA 67.5% / full 41.9%**（非政府 27.1% / 12.3%），
+  美国政府站 56.1% / 22.8%——**政府 IPv6 强制令（中国 2021 行动计划、美国 OMB M-21-07）
+  在数据里清晰可见**；对照韩国政府站 AAAA 仅 0.5%、印度 10.4%、法国 11.1%。
+- **pilot 证据**：印度 top-20 中 18 个政府门户，从日本干净成功率仅 56%。
+- **数据**：`results/2026-09-02_jp-conoha_sites_10x10000_cnfixed/country_report.md` §3。
 
-### A3. 🟡 各国头部网站的 IPv6 化差距巨大：日俄韩远低于欧美，印度 full 率最高
+### A3. ✅ 各国头部网站的 IPv6 化差距是数量级的：日俄韩远低于欧美，印度 full 率最高
 
-- **主张**：国家头部站（本国用户真正访问的站）的 IPv6 化程度不仅低于 Tranco 全球口径，
-  而且国别差异是数量级的。
-- **证据（10 国 × 10k 日本轮初版，2026-09-05；递补/www 回退前，分母 = 成功站）**：
-  首页 AAAA：UK 45.0 / DE 40.2 / IN 40.1 / FR 38.7 / US 38.0 / IT 34.0 / CN 30.2 / KR 18.7 /
-  **JP 15.0 / RU 6.6**。full：**IN 18.7**（最高）/ CN 13.6 / DE 11.2 / FR 11.1 / US 10.3 /
-  IT 9.3 / KR 9.1 / UK 9.1 / **JP 3.4 / RU 2.5**。全体 AAAA 31.1% / full 9.8%（Tranco 新队列
-  46.7 / 15.9）。运营者口径 C-full：UK 41.0 … JP 12.4 / RU 6.1，国别排序不变。
-- **AAAA-but-unreachable 的 geo 信号**：中国 **199** 站（其他国家 6–69）→ 从日本看中国站
-  IPv6 路径问题，待中国本地轮交叉验证（A1）。
-- **损耗与判定阶梯**：全体纯失败 10.8%；JP 25.6% / CN 29.7% 最高。判定：no_address **6,582**
-  （JP 2,196、CN 2,005 = **apex 无地址记录**，日本站普遍只配 www.）、server_down 3,371
-  （CN 737、IN 536，疑 geo/超时，待本地轮）、browser_only 479、dead_domain 仅 199（CrUX 新鲜）。
-  → §6 "www. 回退"决策的规模：日本样本的 22%。**www. 回退补测（2026-09-05）：10,824 个失败站中
-  3,770 站（34.8%）以 `www.` 入口成功**，纯失败 10.8% → 6.5%；apex 无地址 ≠ 网站不存在，
-  以 eTLD+1 为入口的测量（含原论文的 Tranco 口径）系统性低估可达性——Tranco 侧待敏感性验证。
-- **http-only 的 CrUX 侧数字**：http 入口补测捞回 **1,953 站（失败站的 14.6%）**，
-  远高于 Tranco 的 1.3%——各国中小站点 https 普及率低于全球头部站（补 C9）。
-- **数据**：`results/2026-09-02_jp-conoha_sites_10x10000_cnfixed/summary_by_country.csv`、
-  `data/raw/.../failure_verdicts.csv`。递补与 www 回退后更新为正式版。
+- **主张**：国家头部站（本国用户真正访问的站）的 IPv6 化不仅低于 Tranco 全球口径，国别差异达数量级。
+- **证据（10 国日本轮正式版，2026-09-06；递补 + http 补测 + www 回退后，成功站 99,4xx；分母 = 成功站）**：
+  首页 AAAA：**UK 44.8 / IN 40.5 / DE 40.2 / FR 38.3 / US 38.2 / IT 33.5 / CN 31.5 / KR 19.3 / JP 15.0 / RU 6.8**。
+  full：**IN 19.1**（最高）/ CN 15.5 / DE 11.3 / FR 11.0 / US 10.5 / KR 9.5 / IT 9.3 / UK 9.1 / **JP 3.4 / RU 2.6**。
+  全体 AAAA 30.8% / full 10.1%（Tranco 新队列 46.7 / 15.9）。运营者口径 C-full：UK 40.8 … JP 12.2 / RU 6.3，排序不变。
+- **排名分层（§4）**：韩国头部效应最强（top-1000 AAAA 33.0% → 尾部 17.6%）；印度/日本各档接近；
+  俄罗斯全档 <8%；德国 top-1000 50.7% 最高。
+- **中国双源敏感性（§5）**：CrUX 来源 3,000 站 AAAA 39.2% / full 16.8%，Chinaz 来源 8,000 站 28.4% / 14.9%
+  ——Chinaz 尾部拉低 AAAA 但 full 接近；结论方向不变。±186 敏感性：数字到小数点后一位不变。
+- **AAAA-but-unreachable 的 geo 信号**：中国 **339** 站（其他国家 10–73）→ 从日本看中国站 IPv6 路径问题，
+  待中国本地轮交叉验证（A1）。
+- **入口口径（www.）**：成功站中需 `www.` 入口的比例 **JP 17.7% / CN 19.9%**，欧美 ≤2.8%——
+  "apex 不配地址"是东亚站点的结构性习惯；以 eTLD+1 为入口的测量（含原论文 Tranco 口径）会系统性
+  低估东亚可达性（C9/C11）。
+- **损耗与判定阶梯（§2，占全部站）**：递补后纯失败 全体 6.3%（CN 12.3 / IN 9.3 / JP 9.1 最高；DE 1.7 最低）；
+  no_address JP 5.6%（www 回退后仍剩）、server_down CN 7.3% / IN 5.1%（疑 geo/超时，待本地轮）；
+  dead_domain 全部 ≤0.5%（CrUX 榜单新鲜）。http 入口补测捞回 1,953 站（失败站的 14.6%），www 回退捞回 3,770 站（34.8%）。
+- **数据**：`results/2026-09-02_jp-conoha_sites_10x10000_cnfixed/country_report.md`（`country_report.py`）、
+  `summary_by_country.csv`、`data/raw/.../failure_verdicts.csv`。
 
 ### A4. ✅ Tranco 名单 22 个月换血 1/3（churn）
 
@@ -216,6 +219,7 @@ Tranco 按 DNS 流行度排名，`amazonaws.com`（第 2）、`gstatic.com` 等 
 | C8 | **跨轮可重复性（3 天间隔，67,709 重叠站）：总一致率 98.8%**，full 保持 96.2%、partial 98.1%、v4only 99.5%、fail 98.9% → A8 的月度转移（full 保持 84.6%/3 个月）主要是真实漂移而非测量噪声 | `results/cohort_compare/report.md` §2 |
 | C9 | **原论文爬虫协议台账（作者 2026-09-03 回信 + tmautils-core 源码）**：入口 URL = **`http://{site}`** 跟随重定向（我们 = `https://`）；OpenWPM `BrowseCommand(num_links=5, sleep=3)`，整个序列 timeout 30s，`bot_mitigation=True`，10 浏览器；内链 = 同 **hostname** 随机点击（我们 = 同 eTLD+1 确定性抽样）；非网络错误的失败站每 chunk 重试至多 3 次；DNS 取自浏览器 `dns_instrument`（我们 = 固定 8.8.8.8）。名单 = `tranco` 包 top-100k 默认榜。**http-only 影响量化**：我们判为失败的站里 443 不通但 http:// 有响应的有 1,264（固定队列）/ 1,399（新队列），另 tls_error 525/664 → 约 **1.3–1.4% 的站因入口协议差异被我们计为失败**，其余差异经 C7/C8 验证不改变结论 | `verify_failures` 交叉表；作者邮件 |
 | C10 | 原论文的依赖分类（IPv4-only 依赖归属：广告/CDN/…）用 **VirusTotal 域名分类**（作者邮件）。学术 API 已获批（2026-09-03，20,000/天）。**VT 分类挂在 FQDN 上**：`ad.doubleclick.net` 有标签而 `doubleclick.net`/`google-analytics.com`/`cloudflare.com` 为空 → 必须按 FQDN 查、空则回退 eTLD+1；厂商标签不统一（ads / advertisements / technology）→ `categorize_deps.py` 的 CLASS_RULES 按优先级归一化（泛化标签不投票）。**VT 对广告竞价/追踪像素主机覆盖不足**（top-30 拖累域 20 个无标签：match.adsrvr.org、pixel.rubiconproject.com、px4.ads.linkedin.com…）→ 兜底链 VT 具体类 > CURATED 基建表 > EasyList/EasyPrivacy（2026-09-03 快照）> VT other；`source` 列可分离出 VT-only 口径对齐原论文 | `code/analysis/categorize_deps.py`；`data/external/easylist-20260903/SOURCE.md` |
+| C11 | **www. 入口回退（CrUX 数据集）**：apex ERR_NAME_NOT_RESOLVED → 试 `www.`；10 国轮 10,824 失败站中 3,770（34.8%）由此恢复；成功站中 www 入口占比 JP 17.7% / CN 19.9% / KR 2.7% / 欧美 ≤2.8%。Tranco 复现轮不回退（同原论文口径），其 no_address 11.7k/12.9k 中的可恢复份额待敏感性验证 | `country_report.md` §1 |
 | C5 | 入口协议注记：apex 无 A 记录的域名（japanpost.jp 等）按原论文口径原样访问计 loading-failure；pilot 中 6/200 | pilot failures.csv |
 
 ## 维护约定

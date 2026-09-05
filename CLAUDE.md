@@ -188,10 +188,11 @@ AAAA **46.7%**；成对分析 `results/cohort_compare/report.md`——3 天重�
 （中国 3,922 最多，预期）；redo ✅（捞回 456）→ http 补测 ✅（捞回 **1,953**，14.6%）→ 判定阶梯 ✅
 （no_address 6,582 = apex 无地址为主，JP 2,196/CN 2,005；dead 仅 199）→ 初版分国家表 ✅
 （findings A3：JP full 3.4% / RU 2.5% / IN 18.7% 最高；CN AAAA 不可达 199）｜
-www. 回退补测 ✅（捞回 **3,770 站 = 失败站的 34.8%**；纯失败降至 6,498 = 6.5%）→ 递补 6,092 站运行中
-（tmux `supp10`，`--www-fallback`；递补池仅中国缺 406，如实报告）→ 之后 http+www 联合 redo → 判定阶梯复跑 →
-正式分国家表 ｜
+www. 回退 ✅（捞回 3,770）→ 递补 6,092 ✅（中国缺 406）→ http+www 联合 redo ✅ → 判定阶梯 ✅ →
+**正式分国家报告 ✅ 2026-09-06** `results/2026-09-02_jp-conoha_sites_10x10000_cnfixed/country_report.md`
+（findings A2/A3 定稿：AAAA UK 44.8 … JP 15.0 / RU 6.8；full IN 19.1 最高；CN AAAA 不可达 339；
+政府站：CN 67.5% AAAA / IN 损耗 33.6%；www 入口 JP 17.7% / CN 19.9%）；原始数据归档 Drive ｜
 合作者第二 vantage 复核 ✅ 固定队列（2026-09-04，一致率 97.0%，findings A7）｜
-下一步：日本轮收尾 → 各国本地轮（中国=本人境内；其余 8 国出口待定）｜
+下一步：各国本地轮（中国=本人境内；其余 8 国出口待定）；Tranco 两轮 www 敏感性（待定）；VT 分类续跑 ｜
 作者已于 2026-09-03 回信（VirusTotal + 爬虫源码，见 `docs/correspondence.md`），我方已回复并追问 VT 细节 ｜
 **路线图：`docs/roadmap.md`**。
