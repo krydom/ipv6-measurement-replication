@@ -69,7 +69,7 @@ Tranco top-100k 域名 + DNS 解析结果，三次快照（2024-11-15 / 2025-04-
   Ubuntu 24.04 / 6C / 12GB，原生 IPv6 `2400:8500:2002:3320:163:44:119:182`，
   **AS58791 GMO Internet**（geo 库标 Osaka，以面板所选机房为准）→ 这些进 meta.json。
   仓库在 `~/ipv6-measurement-replication`，venv `.venv` 已装 playwright+dnspython+Chromium。
-  同步用 deploy key `git pull`。长任务一律 tmux。
+  同步用 deploy key `git pull`。长任务一律 tmux。完整配置与新 vantage 清单：`docs/vantage-runbook.md`。
 - 本机 WSL：宿主无 IPv6，只用于开发与 IPv4 调试（§5.1 的 fallback 路线）。
 - 测量礼仪：80 端口说明页已上线（`code/measurement/vantage_notice.html`，opt-out 邮箱
   krydom@g.ecc.u-tokyo.ac.jp）✅；反向 DNS 暂用 ConoHa 默认（方案 B），买域名后补 FCrDNS。
