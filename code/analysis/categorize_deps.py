@@ -207,7 +207,17 @@ async def main():
     args = ap.parse_args()
     key = load_env_key()
 
-    hosts = collect_hosts(args.run_dir)
+    # 附加 run 目录：data/processed/vt_run_dirs.txt（每行一个目录；让长期运行的每日循环
+    # 无需重启即可纳入新测量轮）
+    run_dirs = list(args.run_dir)
+    extra = REPO_ROOT / "data/processed/vt_run_dirs.txt"
+    if extra.exists():
+        for line in extra.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and line not in run_dirs:
+                run_dirs.append(line)
+    print("run dirs:", [Path(d).name for d in run_dirs], flush=True)
+    hosts = collect_hosts(run_dirs)
     if args.only_drag:
         hosts = [(h, d) for h, d in hosts if d > 0]
     cache = load_cache()

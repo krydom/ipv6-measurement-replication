@@ -1,0 +1,2 @@
+# categorize_deps.py 会自动纳入这些 run 目录（每行一个，相对仓库根）
+data/raw/2026-09-02_jp-conoha_sites_10x10000_cnfixed

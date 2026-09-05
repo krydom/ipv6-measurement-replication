@@ -62,3 +62,4 @@ tmp/
 !data/external/easylist-*/**
 !data/processed/*_sites_10x10000_cnfixed/**
 !data/raw/*/failure_verdicts*.csv
+!data/processed/vt_run_dirs.txt
