@@ -125,9 +125,10 @@ Tranco top-100k 域名 + DNS 解析结果，三次快照（2024-11-15 / 2025-04-
   捞回（measure.py 已支持）；Tranco 两轮的补测排在 10 国日本轮之后（VPS 不能并行两套浏览器）。
 - apex 无 A 记录的域名：10 国轮判定 no_address 6,582（JP 2,196 = 日本样本 22%，CN 2,005）。
   `measure.py --www-fallback` 已实现（apex ERR_NAME_NOT_RESOLVED → 换新 page 试 www.{domain}，
-  `entry_host` 列记录）。**决策待定**：建议 CrUX 数据集启用（CrUX 榜单的 origin 本就多为 www.，
-  回退更忠实于榜单），Tranco 复现轮保持原样不回退；启用后对 10 国轮跑一次
-  `--redo-failures --www-fallback` 再递补。
+  `entry_host` 列记录）。**决策（2026-09-05）：CrUX 数据集启用 www. 回退**（CrUX 榜单的 origin
+  本就多为 www.，回退更忠实于榜单）；Tranco 复现轮保持原样不回退（与原论文同口径）。
+  10 国轮已跑 `--redo-failures --www-fallback`（tmux `www10`），之后递补、出正式分国家表；
+  论文中报告 `entry_host` 为 www. 的站数作为口径注记。
 
 ## 6.5 数据核对结论与代码约束（2026-08-27 全量核对）
 
@@ -187,7 +188,7 @@ AAAA **46.7%**；成对分析 `results/cohort_compare/report.md`——3 天重�
 （中国 3,922 最多，预期）；redo ✅（捞回 456）→ http 补测 ✅（捞回 **1,953**，14.6%）→ 判定阶梯 ✅
 （no_address 6,582 = apex 无地址为主，JP 2,196/CN 2,005；dead 仅 199）→ 初版分国家表 ✅
 （findings A3：JP full 3.4% / RU 2.5% / IN 18.7% 最高；CN AAAA 不可达 199）｜
-**待决策**：www. 回退（日本 22% 样本受影响）；递补池不足（CN/JP/KR/IN 超 1,000，缺 3,737）｜
+www. 回退已启用并在跑（2026-09-05）→ 之后递补（池每国 1,000，CN/JP/KR/IN 可能仍有缺口，如实报告）｜
 合作者第二 vantage 复核 ✅ 固定队列（2026-09-04，一致率 97.0%，findings A7）｜
 下一步：日本轮收尾 → 各国本地轮（中国=本人境内；其余 8 国出口待定）｜
 作者已于 2026-09-03 回信（VirusTotal + 爬虫源码，见 `docs/correspondence.md`），我方已回复并追问 VT 细节 ｜
