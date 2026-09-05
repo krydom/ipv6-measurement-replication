@@ -112,10 +112,9 @@ Tranco top-100k 域名 + DNS 解析结果，三次快照（2024-11-15 / 2025-04-
   `class_dns_fp`）。findings A9：新队列 A 15.9% / C 41.1%，partial 的 82% 纯被第三方拖累。
   另加 partial 严重程度维度（`partial_kind`：functional/decorative/unknown，资源类型×分类联合判定，
   findings A10：~64% functional，最大单点 Cloudflare 挑战主机无 AAAA）。
-- 本地 vantage 的具体实现：中国=本人在境内直接测（已定）；日本=本机/研究室服务器（已定）；
-  其余 8 国（Korea/USA/Germany/India/France/Italy/UK/Russia）用云 VPS 还是 VPN 待定
-  （俄罗斯的付款与合规最麻烦，优先确认；各 vantage 必须有原生 IPv6，选定后逐一 `curl -6` 自检
-  并记录 ASN 入 meta.json）。
+- 本地 vantage（决策 2026-09-06）：中国 = 本人境内直接测（约 2026-09-20）；其余 8 国 = **云 VPS**
+  （候选商与顺序见 `docs/local-vantages.md`；俄罗斯付款/合规最难，备选轻量探测）；各 vantage 必须有
+  原生 IPv6，`setup_vantage.sh` 置备，ASN 入 meta.json。
 - ~~adult_suspect 355 行的伦理口径~~ → 已决策保留（见 §2）。
 - 第二 vantage 失败站复核：**由合作者回日本后从住宅/校园网执行**（任务书
   `docs/second-vantage-check.md`，verify_failures.py 模式 2，只需 dnspython）。
@@ -193,6 +192,6 @@ www. 回退 ✅（捞回 3,770）→ 递补 6,092 ✅（中国缺 406）→ http
 （findings A2/A3 定稿：AAAA UK 44.8 … JP 15.0 / RU 6.8；full IN 19.1 最高；CN AAAA 不可达 339；
 政府站：CN 67.5% AAAA / IN 损耗 33.6%；www 入口 JP 17.7% / CN 19.9%）；原始数据归档 Drive ｜
 合作者第二 vantage 复核 ✅ 固定队列（2026-09-04，一致率 97.0%，findings A7）｜
-下一步：各国本地轮（中国=本人境内；其余 8 国出口待定）；Tranco 两轮 www 敏感性（待定）；VT 分类续跑 ｜
+下一步：Tranco 两轮 http 补测 → **www 敏感性分析（已决定做，隔离目录）**；各国本地轮（VPS，`docs/local-vantages.md`；中国 ~9/20）；VT 分类续跑 ｜
 作者已于 2026-09-03 回信（VirusTotal + 爬虫源码，见 `docs/correspondence.md`），我方已回复并追问 VT 细节 ｜
 **路线图：`docs/roadmap.md`**。

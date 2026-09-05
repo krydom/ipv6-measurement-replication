@@ -14,7 +14,8 @@
 4. `classify.py --targets ...` 三层口径（论文 / 内容 / 运营者）+ 分国家汇总
    （§6.5 规则：档位分层排除 `+not_in_own_list` 186 行、中国按 `list_source` 敏感性、政府站分列）
 5. 与 Tranco 两队列三方对照 → 更新 `docs/findings.md`（A2/A3/A6 升级）→ README/CLAUDE 同步推送 → Drive 归档
-6. VPS 空出后：两个 Tranco 轮各补跑一次 `--scheme http --redo-failures`（各约 1 小时）
+6. VPS 空出后：两个 Tranco 轮各补跑一次 `--scheme http --redo-failures`（固定队列续跑中）
+7. **Tranco www 敏感性分析（已决定做）**：两轮的纯失败站 → 单独目录 `…_wwwfallback/` 跑 `--www-fallback`（https）+ `--redo-failures --www-fallback --scheme http`；主目录不动，结果作为附录量化原论文入口口径的低估（C11）
 
 ## 二、需要本人（krydom）处理的外部依赖
 
@@ -22,7 +23,7 @@
 |---|---|---|
 | 申请 VirusTotal 研究/学术 API key | ✅ 获批 2026-09-03（20k/天） | B 口径（剔除 ads/tracking）与"谁拖了后腿"分类表；公共配额（500/天）不够 |
 | 回复作者（问 VT 档位与分类映射） | ✅ 已回复 2026-09-03 | 等回音决定 B 口径能否与论文对齐 |
-| 决定其余 8 国本地出口方案（云 VPS / VPN） | ⬜ 待定 | 各国本地轮 = 双 vantage 设计的另一半；俄罗斯付款/合规优先确认 |
+| 其余 8 国本地出口方案 | ✅ 决定用云 VPS（2026-09-06，候选见 `docs/local-vantages.md`） | 下单前逐台核实原生 IPv6；俄罗斯合规/付款先确认 |
 | 买域名 + 反向 DNS（FCrDNS） | ⬜ 可选 | 测量礼仪补全，不阻塞 |
 
 ## 三、合作者（与上述并行）
@@ -32,7 +33,7 @@
 
 ## 四、后续大块（按序）
 
-1. **各国本地轮**：9 国 × 10k（中国 = 本人境内直接跑；`scripts/setup_vantage.sh` 一键置备，同一份代码，
+1. **各国本地轮**（VPS，`docs/local-vantages.md`；中国约 2026-09-20 本人境内）：9 国 × 10k（`scripts/setup_vantage.sh` 一键置备，同一份代码，
    vantage 命名 `<国家码>-<环境>`）。与日本轮间隔尽量 ≤1 周，减少站点自身变化的干扰。
 2. **依赖分类分析**（进行中：VT 每日 19.5k 自动续跑，约 8 天覆盖两队列 160k 主机；第 1 天已出 B 口径初值与拖累表）：`categorize_deps.py` → 三张表：
    IPv4-only 依赖服务类型分布（复现原论文）、分国家对照（新）、reach × 类别（新）。
