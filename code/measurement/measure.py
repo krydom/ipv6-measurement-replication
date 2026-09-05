@@ -42,7 +42,7 @@ RESOURCE_COLUMNS = [
     "initial_A", "initial_AAAA", "initial_ipv6_reachable",
     "resource_domain", "resource_type", "resource_A", "resource_AAAA",
     "resource_ipv6_reachable", "first_party", "http_status", "resource_url",
-    "source_page",
+    "source_page", "entry_host",
 ]
 FAILURE_COLUMNS = ["site", "country", "in_country_pos", "vantage", "timestamp",
                    "failure_reason", "failure_detail"]
@@ -182,7 +182,8 @@ def pick_links(hrefs, site_e1, final_url, n, seed):
     return random.Random(seed).sample(cands, n)
 
 
-async def measure_site(browser, prober, row, vantage, n_links=0, scheme="https"):
+async def measure_site(browser, prober, row, vantage, n_links=0, scheme="https",
+                       www_fallback=False):
     """加载首页（可选：再访问 n_links 个站内链接），返回 (resource_rows, failure_row或None)。"""
     site = row["domain"]
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -193,9 +194,26 @@ async def measure_site(browser, prober, row, vantage, n_links=0, scheme="https")
     page = await context.new_page()
     page.on("response", lambda resp: requests.append(
         (resp.url, resp.request.resource_type, resp.status, tag["cur"])))
+    entry_host = site
     try:
-        resp = await page.goto(f"{scheme}://{site}/", timeout=PAGE_TIMEOUT_MS,
-                               wait_until="load")
+        try:
+            resp = await page.goto(f"{scheme}://{site}/", timeout=PAGE_TIMEOUT_MS,
+                                   wait_until="load")
+        except Exception as exc0:
+            # www. 回退：apex 无地址记录（ERR_NAME_NOT_RESOLVED）且未以 www. 开头时，
+            # 改用 www.{site}（CrUX 榜单的 origin 本就多为 www.）。记录 entry_host 以便区分。
+            if (www_fallback and "ERR_NAME_NOT_RESOLVED" in str(exc0)
+                    and not site.startswith("www.")):
+                entry_host = "www." + site
+                # 首次失败后的 page 停在 chrome-error 状态，再导航会被打断 → 换一张新 page
+                await page.close()
+                page = await context.new_page()
+                page.on("response", lambda resp: requests.append(
+                    (resp.url, resp.request.resource_type, resp.status, tag["cur"])))
+                resp = await page.goto(f"{scheme}://{entry_host}/",
+                                       timeout=PAGE_TIMEOUT_MS, wait_until="load")
+            else:
+                raise
         final_url = page.url
         main_status = resp.status if resp else ""
         try:  # networkidle 尽力等待；超时不视为站点失败
@@ -259,7 +277,7 @@ async def measure_site(browser, prober, row, vantage, n_links=0, scheme="https")
             "resource_ipv6_reachable": v6,
             "first_party": "yes" if etld1(host) == site_e1 else "no",
             "http_status": status, "resource_url": url[:500],
-            "source_page": src})
+            "source_page": src, "entry_host": entry_host})
     return rows_out, failure
 
 
@@ -336,6 +354,8 @@ async def main():
                     help="每 N 站整体重启一次浏览器（防内存泄漏）")
     ap.add_argument("--links", type=int, default=0,
                     help="首页之外再访问 N 个站内链接（原论文协议 N=5；0=仅首页）")
+    ap.add_argument("--www-fallback", action="store_true",
+                    help="apex 无地址记录时改试 www.{domain}（CrUX 数据集用；Tranco 复现轮不用）")
     ap.add_argument("--scheme", choices=["https", "http"], default="https",
                     help="入口 URL 协议。原论文（OpenWPM）用 http:// 入口并跟随重定向；"
                          "本项目默认 https://，对失败站用 --scheme http --redo-failures 补测以对齐")
@@ -375,7 +395,8 @@ async def main():
     meta["vantage"]["public_ips"] = detect_public_ips()
     meta["target_set"] = {"name": targets_path.name, "size": len(targets)}
     meta["tool"] = {"name": "measure.py", "git_commit": git_commit(),
-                    "links": args.links, "scheme": args.scheme, "resolver": args.resolver,
+                    "links": args.links, "scheme": args.scheme, "www_fallback": args.www_fallback,
+                    "resolver": args.resolver,
                     "page_timeout_ms": PAGE_TIMEOUT_MS,
                     "site_hard_timeout_s": SITE_HARD_TIMEOUT}
     attempt = {"date_start_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -404,7 +425,8 @@ async def main():
         async with sem:
             try:
                 rows_out, failure = await asyncio.wait_for(
-                    measure_site(browser, prober, row, args.vantage, args.links, args.scheme),
+                    measure_site(browser, prober, row, args.vantage, args.links, args.scheme,
+                                 args.www_fallback),
                     timeout=SITE_HARD_TIMEOUT + 35 * args.links)
             except Exception as exc:  # 兜底：单站异常/超时不拖垮整轮
                 reason = ("site_hard_timeout"

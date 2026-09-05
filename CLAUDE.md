@@ -123,9 +123,11 @@ Tranco top-100k 域名 + DNS 解析结果，三次快照（2024-11-15 / 2025-04-
   约 1.3–1.4% 的站因此在我们这边计为失败（findings C9）。决定：主轮保持 https 不变（保证
   已跑三轮一致），**每轮 redo 后追加一次 `--scheme http --redo-failures` 补测**把 http-only 站
   捞回（measure.py 已支持）；Tranco 两轮的补测排在 10 国日本轮之后（VPS 不能并行两套浏览器）。
-- apex 无 A 记录的域名（pilot 中 japanpost.jp / kuronekoyamato.co.jp 等报 dns_not_found）：
-  是否允许 `www.{domain}` 回退？原论文按域名原样访问 → 暂按原样（算 loading-failure→递补），
-  论文中说明；如改口径需和 A/教授确认并重测受影响站。
+- apex 无 A 记录的域名：10 国轮判定 no_address 6,582（JP 2,196 = 日本样本 22%，CN 2,005）。
+  `measure.py --www-fallback` 已实现（apex ERR_NAME_NOT_RESOLVED → 换新 page 试 www.{domain}，
+  `entry_host` 列记录）。**决策待定**：建议 CrUX 数据集启用（CrUX 榜单的 origin 本就多为 www.，
+  回退更忠实于榜单），Tranco 复现轮保持原样不回退；启用后对 10 国轮跑一次
+  `--redo-failures --www-fallback` 再递补。
 
 ## 6.5 数据核对结论与代码约束（2026-08-27 全量核对）
 
