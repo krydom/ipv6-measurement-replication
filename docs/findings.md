@@ -82,10 +82,10 @@
   "IPv6 站先死"，而是**构成效应**：full 组 2026 依赖规模中位数仅 3 个主机（v4only 11、partial 13），
   34% 的 full 站 ≤2 个主机——full 里富集了单主机工具页/跳转桩/基建域，它们最易被下线。
   平衡面板结论不受影响（消失站本就不在面板内），但"full 占比"的解读要带这个构成注记。
-- **真实老化 vs 固有污染**：2026 失败 20,766 站中 **14,104（67.9%）在原论文三轮里也从未成功**
-  （Tranco 的非网站/基建域，见 B2）；曾存活后消失的只有 2,419 站（2.4%），加上曾存活的
-  server_down 等，真实老化约 6.7%/21 个月。名义损耗 16.8 → 20.8% 的爬升大半是老化，
-  但基数里 14% 是从第一天起就不可爬的域名。
+- **真实老化 vs 固有污染（http 补测后）**：曾存活后消失（dead_domain/no_address）2,342 站（2.3%），
+  其中权威 NXDOMAIN 的自然死亡 1,510 站（1.5%）；失败站中 2/3 在原论文三轮里也从未成功
+  （Tranco 的非网站/基建域，见 B2）。入口对齐后名义损耗 18.0% ≈ 原论文 2025-07 的 18.2%，
+  老化主要体现为 no_address 增量而非损耗率爬升。
 - **数据**：`results/longitudinal/report.md`、`trajectories.csv`（`longitudinal.py`）；
   `data/raw/.../failure_verdicts.csv`。
 
@@ -103,10 +103,11 @@
   （轻量探测有响应，浏览器测不到）、no_address 7（apex 未配地址）、server_down 5。
 - **推论**：原论文 16.8% 损耗与我们 Tranco 轮 ~25% 失败中，均混有相当比例的
   "活着但浏览器测不到"；纵向死亡分析只认权威 NXDOMAIN（+跨天+第二 vantage 复核）。
-- **证据（Tranco 100k，20,766 个 redo 后仍失败站）**：no_address **11,716**（56%，域名仍注册但
-  无 A/AAAA）、server_down 3,551（17%）、**browser_only_failure 2,860（14%，活着）**、
-  dead_domain 1,978（10%，权威 NXDOMAIN）、dns_error 643、dns_flaky 18。
-  → 名义损耗 20.8% 中真正不可达上限 ≈ 17.9%；仅 2.0% 的域名是 registry 级死亡。
+- **证据（Tranco 固定队列；http 入口补测后仍失败的 17,994 站，2026-09-06）**：no_address **11,560**（64%，
+  域名仍注册但无 A/AAAA）、server_down 3,398（19%）、dead_domain 1,933（11%，权威 NXDOMAIN）、
+  dns_error 619、**browser_only_failure 仅 456（2.5%）**——补测前为 2,860：http 入口补测把
+  "活着但浏览器测不到"的站绝大多数捞了回来（多为 http-only），剩余 456 才是真正的反爬/JS 依赖。
+  → 名义损耗 18.0% 中真正不可达上限 ≈ 17.5%；仅 1.9% 的域名是 registry 级死亡。
 - **证据（新队列 W36Q9，19,991 个失败站，2026-09-02）**：no_address **12,881**、
   server_down 3,464、browser_only **3,044**、**dead_domain 仅 238**（0.24%）、dns_error 326。
   → 死亡（NXDOMAIN）确为老化产物（固定队列 1,978 vs 新队列 238）；但 **no_address 与名单

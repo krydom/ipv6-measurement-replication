@@ -64,24 +64,24 @@ gone = dead_domain + no_address（任何人都访问不到）；browser_only = �
 
 | 2024-11 状态 | n | 2026 失败率 | gone | server_down | browser_only | dns_error |
 |---|---|---|---|---|---|---|
-| v4only | 48,442 | 5.0% | 2.3% | 1.8% | 0.5% | 0.4% |
+| v4only | 48,442 | 5.0% | 2.3% | 1.7% | 0.5% | 0.4% |
 | partial | 24,779 | 3.0% | 2.0% | 0.5% | 0.3% | 0.3% |
-| full | 9,967 | 7.8% | 6.1% | 0.7% | 0.4% | 0.6% |
+| full | 9,967 | 7.8% | 6.2% | 0.7% | 0.3% | 0.6% |
 
 ## 4. 2026 失败站解剖（17,994 站）
 
 | 判定 | 数量 | 占失败 | 占全体 |
 |---|---|---|---|
-| no_address | 11,575 | 64.3% | 11.6% |
-| server_down | 3,422 | 19.0% | 3.4% |
-| dead_domain | 1,916 | 10.6% | 1.9% |
-| dns_error | 610 | 3.4% | 0.6% |
-| browser_only_failure | 463 | 2.6% | 0.5% |
-| dns_flaky | 8 | 0.0% | 0.0% |
+| no_address | 11,560 | 64.2% | 11.6% |
+| server_down | 3,398 | 18.9% | 3.4% |
+| dead_domain | 1,933 | 10.7% | 1.9% |
+| dns_error | 619 | 3.4% | 0.6% |
+| browser_only_failure | 456 | 2.5% | 0.5% |
+| dns_flaky | 28 | 0.2% | 0.0% |
 
-- **自然死亡**（原论文期间曾存活 → 2026 权威 NXDOMAIN）：**1,497** 站（1.5% of 100k）
-- **站点消失**（曾存活 → dead_domain 或 no_address）：**2,341** 站（2.3% of 100k）
-- **活着但浏览器测不到**（browser_only_failure）：**463** 站 = 2.6% of 失败 → 名义损耗 18.0% 中真正不可达的上限约 17.5%
+- **自然死亡**（原论文期间曾存活 → 2026 权威 NXDOMAIN）：**1,510** 站（1.5% of 100k）
+- **站点消失**（曾存活 → dead_domain 或 no_address）：**2,342** 站（2.3% of 100k）
+- **活着但浏览器测不到**（browser_only_failure）：**456** 站 = 2.5% of 失败 → 名义损耗 18.0% 中真正不可达的上限约 17.5%
 
 浏览器失败原因：dns_not_found 14,130, page_timeout 3,324, connection_refused 227, network_unreachable 150, connection_reset 83, empty_response 60
 
