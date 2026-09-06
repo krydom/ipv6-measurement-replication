@@ -108,8 +108,9 @@
   dns_error 619、**browser_only_failure 仅 456（2.5%）**——补测前为 2,860：http 入口补测把
   "活着但浏览器测不到"的站绝大多数捞了回来（多为 http-only），剩余 456 才是真正的反爬/JS 依赖。
   → 名义损耗 18.0% 中真正不可达上限 ≈ 17.5%；仅 1.9% 的域名是 registry 级死亡。
-- **证据（新队列 W36Q9，19,991 个失败站，2026-09-02）**：no_address **12,881**、
-  server_down 3,464、browser_only **3,044**、**dead_domain 仅 238**（0.24%）、dns_error 326。
+- **证据（新队列 W36Q9；http 入口补测后仍失败的 17,113 站，2026-09-06）**：no_address **12,715**、
+  server_down 3,313、**browser_only 492**（补测前 3,044，同样被 http 入口捞回）、**dead_domain 仅 235**
+  （0.24%）、dns_error 316。
   → 死亡（NXDOMAIN）确为老化产物（固定队列 1,978 vs 新队列 238）；但 **no_address 与名单
   新旧无关（11,716 vs 12,881）——全新 Tranco 榜单也有 ~13% 域名无地址记录**，
   "DNS 流行度 ≠ 有网站"是 Tranco 的固有属性（B2 的最终量化）。
