@@ -8,14 +8,15 @@
     }
   },
   "target_set": {
-    "name": "sites_10x10000_cnfixed.csv",
-    "size": 100000
+    "name": "supp10_targets.csv",
+    "size": 6092
   },
   "tool": {
     "name": "measure.py",
-    "git_commit": "19aaad5",
+    "git_commit": "bb59f0a",
     "links": 5,
     "scheme": "http",
+    "www_fallback": true,
     "resolver": "8.8.8.8",
     "page_timeout_ms": 30000,
     "site_hard_timeout_s": 150
@@ -95,6 +96,112 @@
       "prober_cache": {
         "dns_cache": 9996,
         "v6_cache": 9996
+      }
+    },
+    {
+      "date_start_utc": "2026-09-05T06:12:20+00:00",
+      "argv": [
+        "--targets",
+        "data/external/ipv6-target-lists-20260827/dataset/sites_10x10000_cnfixed.csv",
+        "--vantage",
+        "jp-conoha",
+        "--links",
+        "5",
+        "--concurrency",
+        "12",
+        "--out-dir",
+        "data/raw/2026-09-02_jp-conoha_sites_10x10000_cnfixed",
+        "--redo-failures",
+        "--www-fallback"
+      ],
+      "todo": 10824,
+      "concurrency": 12,
+      "date_end_utc": "2026-09-05T12:00:01+00:00",
+      "sites_measured": 10824,
+      "sites_failed": 7054,
+      "prober_cache": {
+        "dns_cache": 16451,
+        "v6_cache": 16451
+      }
+    },
+    {
+      "date_start_utc": "2026-09-05T12:13:52+00:00",
+      "argv": [
+        "--targets",
+        "/home/measure/supp10_targets.csv",
+        "--vantage",
+        "jp-conoha",
+        "--links",
+        "5",
+        "--concurrency",
+        "12",
+        "--www-fallback",
+        "--out-dir",
+        "data/raw/2026-09-02_jp-conoha_sites_10x10000_cnfixed"
+      ],
+      "todo": 6092,
+      "concurrency": 12,
+      "date_end_utc": "2026-09-05T15:51:00+00:00",
+      "sites_measured": 6092,
+      "sites_failed": 966,
+      "prober_cache": {
+        "dns_cache": 20792,
+        "v6_cache": 20792
+      }
+    },
+    {
+      "date_start_utc": "2026-09-05T15:56:35+00:00",
+      "argv": [
+        "--targets",
+        "data/external/ipv6-target-lists-20260827/dataset/sites_10x10000_cnfixed.csv",
+        "--vantage",
+        "jp-conoha",
+        "--links",
+        "5",
+        "--concurrency",
+        "12",
+        "--out-dir",
+        "data/raw/2026-09-02_jp-conoha_sites_10x10000_cnfixed",
+        "--redo-failures",
+        "--scheme",
+        "http",
+        "--www-fallback"
+      ],
+      "todo": 6498,
+      "concurrency": 12,
+      "date_end_utc": "2026-09-05T19:04:17+00:00",
+      "sites_measured": 6498,
+      "sites_failed": 6306,
+      "prober_cache": {
+        "dns_cache": 1071,
+        "v6_cache": 1071
+      }
+    },
+    {
+      "date_start_utc": "2026-09-05T19:08:39+00:00",
+      "argv": [
+        "--targets",
+        "/home/measure/supp10_targets.csv",
+        "--vantage",
+        "jp-conoha",
+        "--links",
+        "5",
+        "--concurrency",
+        "12",
+        "--scheme",
+        "http",
+        "--www-fallback",
+        "--out-dir",
+        "data/raw/2026-09-02_jp-conoha_sites_10x10000_cnfixed"
+      ],
+      "todo": 712,
+      "concurrency": 12,
+      "date_end_utc": "2026-09-05T19:35:36+00:00",
+      "sites_measured": 712,
+      "sites_failed": 487,
+      "prober_cache": {
+        "dns_cache": 1525,
+        "v6_cache": 1525
       }
     }
   ]

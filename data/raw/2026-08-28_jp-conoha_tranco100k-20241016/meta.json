@@ -13,8 +13,10 @@
   },
   "tool": {
     "name": "measure.py",
-    "git_commit": "9cfff44",
+    "git_commit": "bb59f0a",
     "links": 5,
+    "scheme": "http",
+    "www_fallback": false,
     "resolver": "8.8.8.8",
     "page_timeout_ms": 30000,
     "site_hard_timeout_s": 150
@@ -101,6 +103,53 @@
       "prober_cache": {
         "dns_cache": 2119,
         "v6_cache": 2119
+      }
+    },
+    {
+      "date_start_utc": "2026-09-05T05:14:01+00:00",
+      "argv": [
+        "--targets",
+        "/home/measure/tranco100k_20241016.csv",
+        "--vantage",
+        "jp-conoha",
+        "--links",
+        "5",
+        "--concurrency",
+        "12",
+        "--out-dir",
+        "data/raw/2026-08-28_jp-conoha_tranco100k-20241016",
+        "--redo-failures",
+        "--scheme",
+        "http"
+      ],
+      "todo": 20766,
+      "concurrency": 12
+    },
+    {
+      "date_start_utc": "2026-09-05T20:37:23+00:00",
+      "argv": [
+        "--targets",
+        "/home/measure/tranco100k_20241016.csv",
+        "--vantage",
+        "jp-conoha",
+        "--links",
+        "5",
+        "--concurrency",
+        "12",
+        "--out-dir",
+        "data/raw/2026-08-28_jp-conoha_tranco100k-20241016",
+        "--redo-failures",
+        "--scheme",
+        "http"
+      ],
+      "todo": 20254,
+      "concurrency": 12,
+      "date_end_utc": "2026-09-06T00:55:58+00:00",
+      "sites_measured": 20254,
+      "sites_failed": 18383,
+      "prober_cache": {
+        "dns_cache": 8546,
+        "v6_cache": 8546
       }
     }
   ]

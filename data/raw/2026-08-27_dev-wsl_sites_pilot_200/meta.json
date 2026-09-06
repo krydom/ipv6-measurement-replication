@@ -1,0 +1,31 @@
+{
+  "date_start_utc": "2026-08-27T16:08:03+00:00",
+  "vantage": {
+    "name": "dev-wsl",
+    "ipv6": false
+  },
+  "target_set": {
+    "name": "sites_pilot_200.csv",
+    "size": 3
+  },
+  "tool": {
+    "name": "measure.py",
+    "playwright": true,
+    "resolver": "8.8.8.8",
+    "concurrency": 3,
+    "page_timeout_ms": 30000,
+    "argv": [
+      "--targets",
+      "data/external/ipv6-target-lists-20260827/dataset/sites_pilot_200.csv",
+      "--vantage",
+      "dev-wsl",
+      "--limit",
+      "3",
+      "--concurrency",
+      "3"
+    ]
+  },
+  "date_end_utc": "2026-08-27T16:08:36+00:00",
+  "sites_measured": 3,
+  "sites_failed": 0
+}

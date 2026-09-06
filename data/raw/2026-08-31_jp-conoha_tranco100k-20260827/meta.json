@@ -13,8 +13,10 @@
   },
   "tool": {
     "name": "measure.py",
-    "git_commit": "abed138",
+    "git_commit": "bb59f0a",
     "links": 5,
+    "scheme": "http",
+    "www_fallback": false,
     "resolver": "8.8.8.8",
     "page_timeout_ms": 30000,
     "site_hard_timeout_s": 150
@@ -67,6 +69,33 @@
       "prober_cache": {
         "dns_cache": 1622,
         "v6_cache": 1622
+      }
+    },
+    {
+      "date_start_utc": "2026-09-06T01:09:56+00:00",
+      "argv": [
+        "--targets",
+        "/home/measure/tranco100k_20260827.csv",
+        "--vantage",
+        "jp-conoha",
+        "--links",
+        "5",
+        "--concurrency",
+        "12",
+        "--out-dir",
+        "data/raw/2026-08-31_jp-conoha_tranco100k-20260827",
+        "--redo-failures",
+        "--scheme",
+        "http"
+      ],
+      "todo": 19961,
+      "concurrency": 12,
+      "date_end_utc": "2026-09-06T05:40:18+00:00",
+      "sites_measured": 19961,
+      "sites_failed": 17667,
+      "prober_cache": {
+        "dns_cache": 9330,
+        "v6_cache": 9330
       }
     }
   ]
