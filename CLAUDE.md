@@ -192,6 +192,7 @@ www. 回退 ✅（捞回 3,770）→ 递补 6,092 ✅（中国缺 406）→ http
 （findings A2/A3 定稿：AAAA UK 44.8 … JP 15.0 / RU 6.8；full IN 19.1 最高；CN AAAA 不可达 339；
 政府站：CN 67.5% AAAA / IN 损耗 33.6%；www 入口 JP 17.7% / CN 19.9%）；原始数据归档 Drive ｜
 合作者第二 vantage 复核 ✅ 固定队列（2026-09-04，一致率 97.0%，findings A7）｜
-下一步：Tranco 两轮 http 补测 → **www 敏感性分析（已决定做，隔离目录）**；各国本地轮（VPS，`docs/local-vantages.md`；中国 ~9/20）；VT 分类续跑 ｜
+**Tranco 双队列定稿 ✅ 2026-09-07**（http 入口补测 + www 敏感性 C11 + 判定阶梯复跑；固定 loss 18.0% / AAAA 44.0 / full 14.6；新 17.1 / 45.6 / 15.7）｜
+下一步：各国本地轮（VPS，`docs/local-vantages.md`；中国 ~9/20）；VT 分类续跑；依赖分类三张表 ｜
 作者已于 2026-09-03 回信（VirusTotal + 爬虫源码，见 `docs/correspondence.md`），我方已回复并追问 VT 细节 ｜
 **路线图：`docs/roadmap.md`**。

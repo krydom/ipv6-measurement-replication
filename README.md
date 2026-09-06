@@ -54,7 +54,7 @@ bash scripts/setup_vantage.sh        # 置备（含 IPv6 自检与 80 端口研�
 Python 3.10+；测量端 `playwright + dnspython + tldextract`（setup 脚本自动装）；
 测量机必须有原生 IPv6。日本 vantage：ConoHa VPS（AS58791，详见 CLAUDE.md §4.5）。
 
-## 状态（2026-09-06）
+## 状态（2026-09-07）
 
 - [x] 选定复现目标论文 — IMC 2025 "Towards a Non-Binary View of IPv6 Adoption"
 - [x] 构建测量目标数据集 — 10 国 × 10,000 站（含核对与分析规则固化）
@@ -63,10 +63,10 @@ Python 3.10+；测量端 `playwright + dnspython + tldextract`（setup 脚本自
 - [x] 原论文数据离线校验 — 分类逻辑三轮 P=R=100%，论文口径逐位复现
 - [x] 新队列准备 — Tranco **W36Q9**（2026-08-27）top-100k；与固定队列（Z3Z3G, 2024-10）
       重叠仅 67.7%，固定队列答纵向变化、新队列答当下生态
-- [x] Tranco 固定队列复现轮（2026-08 时间点，首页+5内链）— 首页 AAAA 44.8% / full 14.8%，
+- [x] Tranco 固定队列复现轮（2026-08 时间点，首页+5内链，http 入口对齐）— 损耗 18.0%（原论文 18.2%），AAAA 44.0% / full 14.6%，
       平衡面板四点单调上升；判定阶梯 ✅（失败中 68% 为 Tranco 固有非网站域，仅 2% 真死亡）；
       第二 vantage 复核 ✅（合作者 jp-home，一致率 97.0%）
-- [x] Tranco 新队列轮（W36Q9）— full 15.9% / AAAA 46.7%；3 天可重复性 98.8%；
+- [x] Tranco 新队列轮（W36Q9）— http 对齐后 full 15.7% / AAAA 45.6%；3 天可重复性 98.8%；www 敏感性 ✅（两队列 eTLD+1 入口漏 ~2.4%）；
       新晋站比跌出站更 IPv6 化（换血推高整体水平）；判定阶梯 ✅（新榜 dead 仅 238，no_address 12.9k = Tranco 固有）
 - [x] 我们的 10 国全量 — **日本轮 ✅ 2026-09-06 正式版**（递补/http/www 回退/判定阶梯；AAAA UK 44.8% … JP 15.0% / RU 6.8%；full IN 19.1% 最高；中国 AAAA 不可达 339；政府强制令可见）
 - [ ] 各国本地轮（中国 = 本人境内；其余 8 国出口待定）

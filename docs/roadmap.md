@@ -4,7 +4,7 @@
 
 ## 一、自动流水线（测量机上按序执行，无需人工）
 
-**当前**：10 国 × 10k 日本轮 **✅ 全部完成（2026-09-06）**，正式报告 `results/.../country_report.md`；固定队列 http 补测已续跑；VT 分类每日续跑（10 国轮主机待加入队列）。
+**当前**：日本 vantage 的全部测量 **✅ 完成（2026-09-07）**——10 国轮正式报告、Tranco 双队列（http 对齐 + www 敏感性 + 判定阶梯）全部定稿并入库；VPS 空闲，等各国本地轮。VT 分类每日续跑（含 10 国轮主机，~227k，约 8 天）。
 
 跑完后每轮固定流程（`code/measurement/README.md`）：
 
@@ -14,8 +14,8 @@
 4. `classify.py --targets ...` 三层口径（论文 / 内容 / 运营者）+ 分国家汇总
    （§6.5 规则：档位分层排除 `+not_in_own_list` 186 行、中国按 `list_source` 敏感性、政府站分列）
 5. 与 Tranco 两队列三方对照 → 更新 `docs/findings.md`（A2/A3/A6 升级）→ README/CLAUDE 同步推送 → Drive 归档
-6. VPS 空出后：两个 Tranco 轮各补跑一次 `--scheme http --redo-failures`（固定队列续跑中）
-7. **Tranco www 敏感性分析（已决定做）**：两轮的纯失败站 → 单独目录 `…_wwwfallback/` 跑 `--www-fallback`（https）+ `--redo-failures --www-fallback --scheme http`；主目录不动，结果作为附录量化原论文入口口径的低估（C11）
+6. ~~两个 Tranco 轮 `--scheme http --redo-failures`~~ ✅ 2026-09-06（固定 +2,772 站、新 +2,848 站；损耗 18.0% / 17.1%）
+7. ~~Tranco www 敏感性分析~~ ✅ 2026-09-07（隔离目录；两队列各恢复 2.4% / 2.8% 的全榜站点，findings C11）
 
 ## 二、需要本人（krydom）处理的外部依赖
 
