@@ -1,0 +1,3 @@
+country,n_sites,loading_failure,measured,dns_full,dns_partial,dns_ipv4_only,reach_full,reach_partial,reach_ipv4_only,fp_full,fp_partial,third_party_only_partial,partial_functional,partial_decorative,partial_unknown,aaaa_but_unreachable,load_incomplete,initial_aaaa_rate,loss_rate
+Tranco2026,17113,14264,2849,587,384,1878,226,313,1149,869,102,282,238,76,70,10,183,0.341,0.834
+TOTAL,17113,14264,2849,587,384,1878,226,313,1149,869,102,282,238,76,70,10,183,0.341,0.834
