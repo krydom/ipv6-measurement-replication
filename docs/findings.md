@@ -14,8 +14,11 @@
   —— `webquotepic.eastmoney.com`（中国站资源，从日本 IPv6 TLS 握手失败）。
   差距很小本身也是发现（"纸面声明基本诚实"），但唯一反例恰好是中国站资源、
   待中国本地 vantage 交叉验证 → 可能是 geo 相关的第一个实证。
-- **证据（Tranco 100k，2026-08）**：站点级 **240 站**（占有 AAAA 站的 0.7%）首页有 AAAA
-  但 IPv6 TLS 从日本不可达；reach 口径 full 比 dns 口径少 128 站（11,599 vs 11,727）。
+- **证据（Tranco 100k，2026-08；http 补测后、http 入口站不计）**：固定队列站点级 **258 站**首页有 AAAA
+  但 IPv6 TLS 从日本不可达（占有 AAAA 站的 0.7%）；reach 口径 full 14.2% vs dns 口径 14.6%。
+- **证据（10 国轮）**：中国 **251** 站，其余国家 7–67（A3）。
+- **口径注记**：IPv6 可达探测 = TCP:443 + TLS(SNI)；仅 http 可达的站探测不适用（`class_reach = n/a_http`，
+  不计入 ABU）——未处理时 http 补测会把 ABU 从 240 抬到 359（伪影）。
 - **数据**：`results/2026-08-28_jp-conoha_tranco100k-20241016/summary_by_country.csv`。
 
 ### A2. ✅ vantage 与网站类别交互：政府站从日本测的可见性因国而异
@@ -40,8 +43,8 @@
   俄罗斯全档 <8%；德国 top-1000 50.7% 最高。
 - **中国双源敏感性（§5）**：CrUX 来源 3,000 站 AAAA 39.2% / full 16.8%，Chinaz 来源 8,000 站 28.4% / 14.9%
   ——Chinaz 尾部拉低 AAAA 但 full 接近；结论方向不变。±186 敏感性：数字到小数点后一位不变。
-- **AAAA-but-unreachable 的 geo 信号**：中国 **339** 站（其他国家 10–73）→ 从日本看中国站 IPv6 路径问题，
-  待中国本地轮交叉验证（A1）。
+- **AAAA-but-unreachable 的 geo 信号**：中国 **251** 站（其他国家 7–67）→ 从日本看中国站 IPv6 路径问题，
+  待中国本地轮交叉验证（A1）。（口径注记：http 入口站的 IPv6 探测（TLS:443）不适用，已标 n/a_http 且不计入。）
 - **入口口径（www.）**：成功站中需 `www.` 入口的比例 **JP 17.7% / CN 19.9%**，欧美 ≤2.8%——
   "apex 不配地址"是东亚站点的结构性习惯；以 eTLD+1 为入口的测量（含原论文 Tranco 口径）会系统性
   低估东亚可达性（C9/C11）。
@@ -217,7 +220,7 @@ Tranco 按 DNS 流行度排名，`amazonaws.com`（第 2）、`gstatic.com` 等 
 | C6 | **"首页"必须按落地主机（root_fqdn）判**：按 apex 判首页 AAAA 率 36.7%，按落地主机 44.0%（差 7pp；9% 的站 apex 无 AAAA 但 www. 有；49% 的站落地主机 ≠ apex）。他们 root_fqdn 与我们 final_url 主机 90.7% 一致，其依赖集含 apex 跳的站仅 4.5% → classify.py 已对齐 | Tranco 轮 apex/landing 交叉表（2026-08-30） |
 | C7 | 转移每月速率基线：full→partial ~2.3–3.8%/月，partial→full ~1.3–1.4%/月，v4only 流出 ~0.8%/月（原论文内部与跨爬虫一致） | A8 |
 | C8 | **跨轮可重复性（3 天间隔，67,709 重叠站）：总一致率 98.8%**，full 保持 96.2%、partial 98.1%、v4only 99.5%、fail 98.9% → A8 的月度转移（full 保持 84.6%/3 个月）主要是真实漂移而非测量噪声 | `results/cohort_compare/report.md` §2 |
-| C9 | **原论文爬虫协议台账（作者 2026-09-03 回信 + tmautils-core 源码）**：入口 URL = **`http://{site}`** 跟随重定向（我们 = `https://`）；OpenWPM `BrowseCommand(num_links=5, sleep=3)`，整个序列 timeout 30s，`bot_mitigation=True`，10 浏览器；内链 = 同 **hostname** 随机点击（我们 = 同 eTLD+1 确定性抽样）；非网络错误的失败站每 chunk 重试至多 3 次；DNS 取自浏览器 `dns_instrument`（我们 = 固定 8.8.8.8）。名单 = `tranco` 包 top-100k 默认榜。**http-only 影响量化**：我们判为失败的站里 443 不通但 http:// 有响应的有 1,264（固定队列）/ 1,399（新队列），另 tls_error 525/664 → 约 **1.3–1.4% 的站因入口协议差异被我们计为失败**，其余差异经 C7/C8 验证不改变结论 | `verify_failures` 交叉表；作者邮件 |
+| C9 | **原论文爬虫协议台账（作者 2026-09-03 回信 + tmautils-core 源码）**：入口 URL = **`http://{site}`** 跟随重定向（我们 = `https://`）；OpenWPM `BrowseCommand(num_links=5, sleep=3)`，整个序列 timeout 30s，`bot_mitigation=True`，10 浏览器；内链 = 同 **hostname** 随机点击（我们 = 同 eTLD+1 确定性抽样）；非网络错误的失败站每 chunk 重试至多 3 次；DNS 取自浏览器 `dns_instrument`（我们 = 固定 8.8.8.8）。名单 = `tranco` 包 top-100k 默认榜。**http-only 影响量化**：我们判为失败的站里 443 不通但 http:// 有响应的有 1,264（固定队列）/ 1,399（新队列），另 tls_error 525/664 → 约 1.3–1.4% 的站按判定数据估计因入口协议差异被计为失败；**实际 http 补测捞回固定队列 2,772 站（失败站的 13.4%）**，损耗 20.8% → **18.0%**（原论文 2025-07 为 18.2%，入口对齐后损耗率亦对齐），AAAA 44.0 / full 14.6 / partial 29.4；其余差异经 C7/C8 验证不改变结论 | `verify_failures` 交叉表；作者邮件 |
 | C10 | 原论文的依赖分类（IPv4-only 依赖归属：广告/CDN/…）用 **VirusTotal 域名分类**（作者邮件）。学术 API 已获批（2026-09-03，20,000/天）。**VT 分类挂在 FQDN 上**：`ad.doubleclick.net` 有标签而 `doubleclick.net`/`google-analytics.com`/`cloudflare.com` 为空 → 必须按 FQDN 查、空则回退 eTLD+1；厂商标签不统一（ads / advertisements / technology）→ `categorize_deps.py` 的 CLASS_RULES 按优先级归一化（泛化标签不投票）。**VT 对广告竞价/追踪像素主机覆盖不足**（top-30 拖累域 20 个无标签：match.adsrvr.org、pixel.rubiconproject.com、px4.ads.linkedin.com…）→ 兜底链 VT 具体类 > CURATED 基建表 > EasyList/EasyPrivacy（2026-09-03 快照）> VT other；`source` 列可分离出 VT-only 口径对齐原论文 | `code/analysis/categorize_deps.py`；`data/external/easylist-20260903/SOURCE.md` |
 | C11 | **www. 入口回退（CrUX 数据集）**：apex ERR_NAME_NOT_RESOLVED → 试 `www.`；10 国轮 10,824 失败站中 3,770（34.8%）由此恢复；成功站中 www 入口占比 JP 17.7% / CN 19.9% / KR 2.7% / 欧美 ≤2.8%。Tranco 复现轮不回退（同原论文口径），其 no_address 11.7k/12.9k 中的可恢复份额待敏感性验证 | `country_report.md` §1 |
 | C5 | 入口协议注记：apex 无 A 记录的域名（japanpost.jp 等）按原论文口径原样访问计 loading-failure；pilot 中 6/200 | pilot failures.csv |

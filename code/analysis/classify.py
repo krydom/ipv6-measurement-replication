@@ -19,7 +19,8 @@
     full             首页有 AAAA 且全部资源域名都有 AAAA
     partial          首页有 AAAA 但存在无 AAAA 的资源域名
   class_reach —— 本研究口径（AAAA 存在且 IPv6 TLS 实测可达才算数）：
-    同上四类；vantage 无 IPv6 时输出 no_v6_vantage
+    同上四类；vantage 无 IPv6 时输出 no_v6_vantage；http 入口站（http-only）输出 n/a_http
+    （探测是 TLS:443，对其不适用，也不计入 aaaa_but_unreachable）
   aaaa_but_unreachable —— 首页有 AAAA 但 IPv6 TLS 连不通（新维度，站点级）
   class_dns_fp / class_reach_fp —— **运营者口径**：只看第一方资源（同 eTLD+1）；
     与 class_dns 的差 = 纯被第三方（广告/追踪/CDN）拖累的站。三层口径见 findings A9。
@@ -122,7 +123,12 @@ def classify_site(res_rows, failure_row):
         class_dns = "partial"
 
     # reachability 口径：host 的 IPv6「可用」= 有 AAAA 且实测 yes
-    if degraded:
+    # http 入口站（首页最终 URL 为 http://）：IPv6 探测是 TLS:443，对 http-only 站必然失败，
+    # 不能判为"不可达"→ reach 口径标 n/a_http，且不计入 aaaa_but_unreachable
+    http_entry = r0.get("final_url", "").startswith("http://")
+    if http_entry:
+        class_reach = "n/a_http"
+    elif degraded:
         class_reach = "no_v6_vantage"
     elif not (init_aaaa and init_reach == "yes"):
         class_reach = "ipv4_only"
@@ -161,7 +167,8 @@ def classify_site(res_rows, failure_row):
     fp_v6ok_all = all(r["resource_ipv6_reachable"] == "yes" for r in fp)
     class_dns_fp = ("ipv4_only" if not init_aaaa else
                     "full" if fp_aaaa_all else "partial")
-    class_reach_fp = ("no_v6_vantage" if degraded else
+    class_reach_fp = ("n/a_http" if http_entry else
+                      "no_v6_vantage" if degraded else
                       "ipv4_only" if not (init_aaaa and init_reach == "yes") else
                       "full" if fp_v6ok_all else "partial")
 
@@ -170,6 +177,7 @@ def classify_site(res_rows, failure_row):
             "partial_kind": partial_kind, "n_blockers": len(blockers),
             "n_blockers_functional": n_block_fn,
             "aaaa_but_unreachable":
+                "" if http_entry else
                 "yes" if (init_aaaa and init_reach == "no") else
                 ("" if not init_aaaa or degraded else "no"),
             "load_incomplete": "yes" if failure_row else "",

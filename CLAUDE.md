@@ -166,7 +166,7 @@ pilot_report + plan_supplement + setup_vantage.sh）｜ **pilot（日本 vantage
 **×2.5**，0.7→0.28 站/s，缓存效应）｜
 **Tranco 100k 固定队列轮 ✅ 2026-08-30 跑完**（主轮 + redo；驱动自愈 2 次；
 输出 724MB 在 VPS，已 rsync 到本机 `data/raw/2026-08-28_jp-conoha_tranco100k-20241016/`）：
-损耗 20.8%，成功 79,234；首页 AAAA **44.8%** / full **14.8%** / partial 30.0%
+http 补测后损耗 **18.0%**（原 20.8%；原论文 2025-07 = 18.2%），成功 82,006；首页 AAAA **44.0%** / full **14.6%** / partial 29.4%
 （落地主机语义，见 findings C6）；AAAA-but-unreachable 240 站；平衡面板 75,371 站四点
 full 11.5→12.0→12.4→14.8%。判定阶梯 ✅（`failure_verdicts.csv` 已入库：no_address 11,716 / server_down 3,551 /
 browser_only 2,860 / dead_domain 1,978；失败中 67.9% 在原论文三轮也从未成功）；
