@@ -195,16 +195,26 @@ Tranco 按 DNS 流行度排名，`amazonaws.com`（第 2）、`gstatic.com` 等 
 其中 11,275 站为 dead_domain/no_address，即 Tranco 100k 里约 1/7 从一开始就不是可爬的网站。
 （我们的 10 国数据集在构建期做了 INFRA 过滤；复现轮为同口径不过滤。）
 
-### B3. ✅ 单一 vantage、单一（全球）名单
+### B3. ✅ 单一地区 vantage、单一（全球）名单
 
-无法回答国别问题（A2/A3），也无法区分 geo-block 与真不可达。
-双 vantage × 分国家 CrUX 名单是我们的设计增量。
+论文 §4.1/§4.4：两个 vantage 均在美国西部（一住宅网、一校园网），"observed no significant differences
+between our two vantage points"，并承认 "results may vary by location due to variations in CDN and
+advertising selection"。无法回答国别问题（A2/A3），也无法区分 geo-block 与真不可达。
+双 vantage（日本 × 各国本地）× 分国家 CrUX 名单是我们的设计增量。
 
-### B4. 🟡 固定名单的队列老化未被分离
+### B4. ✅ 固定名单的队列老化未被分离（原文已核对）
 
-他们三轮共 9 个月损耗已从 16.8% 爬到 18.2%；跨到两年（我们的第四点）后
-老化效应约与真实不可达同量级（A5）。纵向结论需要平衡面板口径（是否处理过
-以他们论文原文为准，引用前核对）。
+论文 §4.4 只提及"top list 的选择、年龄、规模会影响结果"这一通用局限，三轮比较（Fig. 5 "Change" 列）
+直接对全体 100k 报变化，未做平衡面板或死亡/老化拆分；损耗从 16.8% 爬到 18.2% 未被讨论。
+我们的平衡面板 + 判定阶梯（A5/A7）是直接补充。
+
+### B6. ✅ 论文自认的局限恰是 A9/A10 的切入点（原文 §4.4）
+
+"our treatment of all third-party resources as a single category may overlook differences in functional
+importance... a broken ad is less disruptive than a missing JavaScript library"——A10 的功能性/装饰性
+partial 正是对此的量化；论文另报告 565/24,384（2.3%）partial 仅因第一方 IPv4-only 资源，
+与我们"81.9% 的 partial 第一方已全 IPv6"互为补集视角（A9）；并估计 ~106 站（0.4%）因
+Happy Eyeballs 协议相关资源选择而可能误分类。
 
 ### B5. ✅ 协议成本使"首页+5内链"难以普及——但口径差可校准
 
@@ -216,14 +226,14 @@ Tranco 按 DNS 流行度排名，`amazonaws.com`（第 2）、`gstatic.com` 等 
 | # | 数字 | 出处 |
 |---|---|---|
 | C1 | 分类逻辑与作者实现逐站等价：三轮 **P=R=100%** | `results/original_paper_validation/report.md` |
-| C2 | 论文标题数字 = **2025-07-23 轮 + 成功爬取站为分母**（42.4/12.6/29.8 逐位复现）；依赖口径 = 首页+5内链；仅首页时 full 偏高 **+1.5~2pp**（P≈87%） | 同上 |
+| C2 | 论文标题数字 = **2025-07-23 轮 + 成功爬取站为分母**（42.4/12.6/29.8 逐位复现）；依赖口径 = 首页+5内链；仅首页时 full 偏高 **+1.5~2pp**（P≈87%）。**论文原文核对 ✅（§4.2, Fig. 5）**："we label websites loading-failure for pages with DNS or HTTP errors and TLS failures. Resources that face such failure are excluded from our analysis, as these failures are independent of IP version"；"We ignore the 18,178 websites that fail to connect and examine the remaining 81,822"；Fig. 5 表：Loading-Failure (NXDOMAIN) 13,376 + (Others) 4,802，Connection Success 81,822 = 100% 分母。论文自己也报告了仅首页口径：不点 5 内链 full 从 12.5% 升到 14.1%（与 C2 一致） | `data/external/paper/ThottungalValapu25a.pdf` |
 | C3 | +5内链实测成本 **×2.5**（0.7 → 0.28 站/s，10 并发） | 50 站基准（2026-08-29） |
 | C4 | Z3Z3G ∩ W36Q9 = **67.7%** | A4 |
 | C6 | **"首页"必须按落地主机（root_fqdn）判**：按 apex 判首页 AAAA 率 36.7%，按落地主机 44.0%（差 7pp；9% 的站 apex 无 AAAA 但 www. 有；49% 的站落地主机 ≠ apex）。他们 root_fqdn 与我们 final_url 主机 90.7% 一致，其依赖集含 apex 跳的站仅 4.5% → classify.py 已对齐 | Tranco 轮 apex/landing 交叉表（2026-08-30） |
 | C7 | 转移每月速率基线：full→partial ~2.3–3.8%/月，partial→full ~1.3–1.4%/月，v4only 流出 ~0.8%/月（原论文内部与跨爬虫一致） | A8 |
 | C8 | **跨轮可重复性（3 天间隔，67,709 重叠站）：总一致率 98.8%**，full 保持 96.2%、partial 98.1%、v4only 99.5%、fail 98.9% → A8 的月度转移（full 保持 84.6%/3 个月）主要是真实漂移而非测量噪声 | `results/cohort_compare/report.md` §2 |
 | C9 | **原论文爬虫协议台账（作者 2026-09-03 回信 + tmautils-core 源码）**：入口 URL = **`http://{site}`** 跟随重定向（我们 = `https://`）；OpenWPM `BrowseCommand(num_links=5, sleep=3)`，整个序列 timeout 30s，`bot_mitigation=True`，10 浏览器；内链 = 同 **hostname** 随机点击（我们 = 同 eTLD+1 确定性抽样）；非网络错误的失败站每 chunk 重试至多 3 次；DNS 取自浏览器 `dns_instrument`（我们 = 固定 8.8.8.8）。名单 = `tranco` 包 top-100k 默认榜。**http-only 影响量化**：我们判为失败的站里 443 不通但 http:// 有响应的有 1,264（固定队列）/ 1,399（新队列），另 tls_error 525/664 → 约 1.3–1.4% 的站按判定数据估计因入口协议差异被计为失败；**实际 http 补测捞回固定队列 2,772 站（失败站的 13.4%）**，损耗 20.8% → **18.0%**（原论文 2025-07 为 18.2%，入口对齐后损耗率亦对齐），AAAA 44.0 / full 14.6 / partial 29.4；其余差异经 C7/C8 验证不改变结论 | `verify_failures` 交叉表；作者邮件 |
-| C10 | 原论文的依赖分类（IPv4-only 依赖归属：广告/CDN/…）用 **VirusTotal 域名分类**（作者邮件）。学术 API 已获批（2026-09-03，20,000/天）。**VT 分类挂在 FQDN 上**：`ad.doubleclick.net` 有标签而 `doubleclick.net`/`google-analytics.com`/`cloudflare.com` 为空 → 必须按 FQDN 查、空则回退 eTLD+1；厂商标签不统一（ads / advertisements / technology）→ `categorize_deps.py` 的 CLASS_RULES 按优先级归一化（泛化标签不投票）。**VT 对广告竞价/追踪像素主机覆盖不足**（top-30 拖累域 20 个无标签：match.adsrvr.org、pixel.rubiconproject.com、px4.ads.linkedin.com…）→ 兜底链 VT 具体类 > CURATED 基建表 > EasyList/EasyPrivacy（2026-09-03 快照）> VT other；`source` 列可分离出 VT-only 口径对齐原论文 | `code/analysis/categorize_deps.py`；`data/external/easylist-20260903/SOURCE.md` |
+| C10 | 原论文的依赖分类用 **VirusTotal 域名分类**（作者邮件；论文 §4.3 Fig. 9）——**但只对 396 个 span ≥ 100 站的"重击"IPv4-only 域名分类**（ads ≈175、information technology ≈70、trackers/CDN/analytics 各 ≈25），不是全量；我们对全部第三方主机分类是扩展。学术 API 已获批（2026-09-03，20,000/天）。**VT 分类挂在 FQDN 上**：`ad.doubleclick.net` 有标签而 `doubleclick.net`/`google-analytics.com`/`cloudflare.com` 为空 → 必须按 FQDN 查、空则回退 eTLD+1；厂商标签不统一（ads / advertisements / technology）→ `categorize_deps.py` 的 CLASS_RULES 按优先级归一化（泛化标签不投票）。**VT 对广告竞价/追踪像素主机覆盖不足**（top-30 拖累域 20 个无标签：match.adsrvr.org、pixel.rubiconproject.com、px4.ads.linkedin.com…）→ 兜底链 VT 具体类 > CURATED 基建表 > EasyList/EasyPrivacy（2026-09-03 快照）> VT other；`source` 列可分离出 VT-only 口径对齐原论文 | `code/analysis/categorize_deps.py`；`data/external/easylist-20260903/SOURCE.md` |
 | C11 | **www. 入口回退（CrUX 数据集）**：apex ERR_NAME_NOT_RESOLVED → 试 `www.`；10 国轮 10,824 失败站中 3,770（34.8%）由此恢复；成功站中 www 入口占比 JP 17.7% / CN 19.9% / KR 2.7% / 欧美 ≤2.8%。Tranco 复现轮不回退（同原论文口径）。**敏感性（隔离目录，http 入口 + www 回退）**：固定队列原论文口径的 17,994 个失败站中 **2,421（13.5%，= 全榜 2.4%）用 `www.` 可打开**，这些站 AAAA 36.3% / full 22.3%（full 率高于全体：多为单主机小站）；新队列 17,113 失败站中 **2,849（16.6%，全榜 2.8%）**可打开，AAAA 34.1% / full 20.6% → 原论文 eTLD+1 入口口径把约 2.4% 可达网站计为 loading failure（两队列一致）。**用他们自己的数据交叉验证**：固定队列 www 恢复的 2,421 站中 2,190（90%）在原论文三轮里也全部失败，2024-11 的 failure_reason 为 `dnsNotFound` 2,144 站——即这些站在原论文中同样被计为 loading failure；作者代码（tmautils-core）入口固定为 `http://{eTLD+1}`，无 www 回退。**对论文标题数字的影响（重算，用我们 2026 分类作这些站的代理）**：2025-07 轮加回 2,273 个 www 可恢复站 → 损耗 18.2% → **15.9%**，AAAA 42.4 → 42.2%，full 12.6 → **12.8%**，partial 29.8 → 29.4%——损耗率被高估 2.3pp，采用率数字仅 ±0.4pp，结论不变 | `results/*_wwwfallback/summary_by_country.csv` |
 | C5 | 入口协议注记：apex 无 A 记录的域名（japanpost.jp 等）按原论文口径原样访问计 loading-failure；pilot 中 6/200 | pilot failures.csv |
 
