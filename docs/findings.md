@@ -119,8 +119,11 @@
   3,446/3,551（97.0%）；**仅 102 站（1.7%）从住宅网络得到响应**（server_down→browser_only 90、
   dns_error→browser_only 12）= 数据中心 IP 被歧视的实际规模，可忽略但需在论文注明。
   dead_domain→dns_flaky 32 站 = resolver 差异。
-- **数据**：两轮 `data/raw/*/failure_verdicts.csv` + `failure_verdicts_jp-home.csv`（固定队列，已入库）；
-  新队列的第二 vantage 复核待合作者执行。
+- **第二 vantage 复核（续，合作者 2026-09-07）**：新队列 3,864 站一致率 **97.9%**（dead 确认 234/235，
+  住宅网络有响应 62 = 1.6%）；**10 国轮 3,912 站一致率 94.7%，住宅网络有响应 183 = 4.7%**，
+  按国：Korea 83/586, China 52/864, Russia 15/317, Italy 13/317, India 7/640 → 从日本数据中心判为 server_down 的站里，中国/印度有一部分对住宅 IP 或不同路径可达，
+  是 geo/数据中心歧视信号，与 A2/A3 一致；本地轮将给出最终答案。
+- **数据**：三轮 `data/raw/*/failure_verdicts.csv` + `failure_verdicts_jp-home.csv`（均已入库）。
 
 ### A8. ✅ "full" 是刀锋分类：原论文自身相邻两轮就有 12–15% 的 full 掉级
 
