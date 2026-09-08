@@ -6,7 +6,7 @@
 - **`findings.md` — 发现与论点清单（living doc：主张+证据+成熟度，写论文/report 的素材库）**
 - **`roadmap.md` — 路线图：接下来做什么（自动流水线 / 本人待办 / 合作者任务 / 后续阶段）**
 - `correspondence.md` — 与原作者的通信记录与待回音项
-- `meetings/` — 导师会议要点（2026-09-08 起）
+- `meetings/` — 导师会议要点（2026-09-08 起；中英各一份）
 - `local-vantages.md` — 9 国本地轮计划：各国 VPS 候选、开设顺序、俄罗斯备选方案
 - `vantage-runbook.md` — 测量点运维手册（ConoHa 实配 + 新 vantage 开设清单 + 权限边界）
 - `backup.md` — 测量数据备份/分享约定（Google Drive 归档，DUA 红线）
