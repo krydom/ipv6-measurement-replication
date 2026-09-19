@@ -23,7 +23,7 @@
 | # | 实验 | 状态 | 回答什么 |
 |---|---|---|---|
 | 11 | **IPv6-only 客户端实测**（6,000 站，双栈 vs IPv4 阻断） | VPS 跑中，~10h | partial 到底坏不坏；apex 陷阱实测；A10 functional 判定的预测力 |
-| 12 | **DNS 链 + MX 三层就绪度**（301k 主机 + 99k 域） | 主机部分已完成（可解析 75.5%），MX 收尾 | 有 AAAA 但 IPv6-only 解析不到的站；Web/DNS/Mail 三层对照 |
+| 12 | **DNS 链 + MX 三层就绪度**（301k 主机 + 99k 域） | ✅ 完成：韩国 **59.5%** 的头部域名 IPv6-only 解析不到（Naver/Daum/Kakao/Gabia/Cafe24 的 NS 无 AAAA）、俄 42.6%、日 32%；有 AAAA 的站 6.1% 解析不到；MX 有 AAAA 45% > 网页 31%（邮件外包给 Google/MS） | findings A22；Streibelt PAM'23 |
 
 ## 待决定（需要投入）
 
@@ -66,7 +66,7 @@
 | # | Experiment | Status | Question answered |
 |---|---|---|---|
 | 11 | **IPv6-only client experiment** (6,000 sites, dual-stack vs IPv4-rejected) | running on the VPS, ~10 h | does "partial" actually break; apex trap measured; predictive power of A10's functional/decorative split |
-| 12 | **DNS chain + MX three-layer readiness** (301k hosts + 99k domains) | hosts done (75.5% resolvable), MX finishing | sites with AAAA that an IPv6-only resolver cannot resolve; Web / DNS / Mail comparison |
+| 12 | **DNS chain + MX three-layer readiness** (301k hosts + 99k domains) | ✅ done: **59.5%** of Korea's top domains cannot be resolved IPv6-only (Naver/Daum/Kakao/Gabia/Cafe24 NS lack AAAA), Russia 42.6%, Japan 32%; 6.1% of AAAA sites unresolvable; MX with AAAA 45% > web 31% (mail outsourced to Google/MS) | findings A22; Streibelt PAM'23 |
 
 ## To decide (need investment)
 

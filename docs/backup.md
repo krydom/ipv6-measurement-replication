@@ -39,3 +39,8 @@ https://rclone.org/drive/#making-your-own-client-id 自建 client_id 并重新�
 rclone copy gdrive:ipv6-measurement/raw-archives/<name>.tar.gz .
 sha256sum -c <name>.tar.gz.sha256 && tar xzf <name>.tar.gz -C data/raw/
 ```
+
+## 大体积衍生数据（>50MB，不入 Git）
+
+Drive 文件夹 `/ipv6-measurement/processed-large/`：`dns_chain_10x10000{,_mx,_blocking_ns}.csv`（DNS 链就绪度原始表，2026-09-19；
+`rclone copy --include "dns_chain_10x10000*.csv" data/processed/ gdrive:ipv6-measurement/processed-large/`）。

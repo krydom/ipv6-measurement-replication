@@ -338,16 +338,33 @@
 - **含义**：网站侧 IPv6 的"决策单位"已从站长转移到平台（与 A12 的 Cloudflare、A14 的四家公司同一叙事）。
 - **数据**：`results/structure/<run>/platforms_by_country.csv`、`platforms.csv`（`PLATFORM_SIGS`）。
 
-### A22. 🟡 三层就绪度：Web / DNS 链 / 邮件（DNS 链已测，MX 收尾中）
+### A22. ✅ 三层就绪度：Web / DNS 链 / 邮件——韩国 60% 的头部域名 IPv6-only 解析器解析不到；邮件比网页更 IPv6
 
 - **主张**：「代理式 IPv6」只覆盖 HTTP 层。同一域名的权威 DNS 与 MX 往往还是 IPv4-only——IPv6-only
   客户端即使有 AAAA 也可能解析不到（Streibelt et al., PAM 2023）。
-- **证据（`dns_chain.py`，10 国轮 301,079 主机，2026-09-19；zone 就绪 = ≥1 台 NS 有 AAAA；未查 glue → 上界）**：
-  主机级 可解析 75.5% / 不可解析 23.8% / 错误 0.7%。最大阻塞 zone：**mts.ru**（俄罗斯 MTS）、
-  阿里云 DNS（gds.alibabadns.com）、stbid.ru、**cafe24.com**、Imperva（impervadns.net / incapdns.net）、
-  Marketo（mktoresp.com）、字节 volcgslb.com、Adobe demdex.net。站点级三层表待 MX 跑完后由
-  `dns_readiness_report.py` 生成（`results/dns_readiness/`）。
-- **数据**：`data/processed/dns_chain_10x10000.csv`（+`_mx.csv`）。
+- **证据（`dns_chain.py` 2026-09-19，10 国轮 301,079 主机 + 99,314 注册域 MX；zone 就绪 = ≥1 台 NS 有 AAAA；
+  未查 glue → 上界；`results/dns_readiness/.../report.md`）**：
+
+  | 国家 | 首页 AAAA | AAAA 站中 DNS 链不可解析 | **apex 域名不可解析（全体站）** | full 站依赖含不可解析 | 有 MX | **MX 有 AAAA** |
+  |---|---|---|---|---|---|---|
+  | Korea | 19.3% | 1.8% | **59.5%** | 2.3% | 56.3% | 25.0% |
+  | Russia | 6.8% | 14.4% | 42.6% | 14.8% | 85.4% | 38.9% |
+  | Japan | 15.0% | 9.2% | 32.0% | 11.0% | 83.2% | 34.5% |
+  | China | 31.5% | 13.8% | 12.5% | 17.4% | 60.9% | 13.0% |
+  | USA | 38.2% | 8.0% | 15.1% | 8.5% | 91.4% | 61.7% |
+  | UK | 44.8% | 4.6% | 13.8% | 4.4% | 91.7% | 61.8% |
+  | ALL | 30.8% | 6.1% | 24.6% | 7.2% | 81.8% | 45.0% |
+
+  三个要点：① **一国的 DNS 基础设施本身可以是 IPv4-only**：韩国 Naver/Daum/Kakao/Gabia/Cafe24/NCloud 的权威 NS
+  全无 AAAA → 韩国 60% 的头部域名（含 go.kr）在 IPv6-only 解析器下根本解析不到；俄罗斯 nic.ru/MTS/Beget 43%；
+  日本 Sakura（dns.ne.jp）、Yahoo! JAPAN 32%。② 有 AAAA 的站里 6.1%（俄 14.4%、中 13.8%）"有 IPv6 地址但
+  IPv6-only 解析不到"——比 AAAA-but-unreachable（0.5%）大一个量级；full 站里 7.2% 的依赖有此问题
+  （最大依赖阻塞 zone：**ax-msedge.net（Microsoft）** 16.8k 对、criteo.com 14.8k、naver.com、adnxs.com、twitter.com）。
+  首页阻塞 zone 第一名是 Imperva WAF（impervadns/incapdns，458 站）。③ **邮件比网页更 IPv6**：MX 有 AAAA 45.0% >
+  首页 AAAA 30.8%（美英 62%）——因为邮件外包给了 Google/Microsoft；例外中国 13.0%、韩国 25.0%（本土邮件服务）。
+  → "代理式 IPv6" 的另一面：凡是外包给美系平台的层（Web 前置、邮件）IPv6 就高，本土自营的层（权威 DNS）就低。
+- **数据**：`data/processed/dns_chain_10x10000{,_mx,_blocking_ns}.csv`（98MB，本机 + Drive `processed-large/`）；
+  `results/dns_readiness/<run>/{site_dns_readiness,three_layer_by_country,blocking_zones}.csv`。
 
 ### A23. 🟡 IPv6-only 客户端实验（进行中，2026-09-19 启动）
 

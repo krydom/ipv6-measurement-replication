@@ -41,7 +41,7 @@
 3. ~~**结构分析**~~ ✅ 2026-09-19（导师要求「更深、能对上文献」的分析）：`structure_report.py` → `results/structure/`
    （代理式 IPv6 / 依赖数模型 / 反事实修复排序 / 组织类型 / 软失败 / 不可达前缀聚类，findings A12–A19）。
    同日追加：apex 陷阱 / 平台化 / CF 主动关闭率 / 组织级反事实（A20–A21、A12/A14 补记）。
-   **进行中**：IPv6-only 客户端实验（VPS tmux `v6exp`，A23）；DNS 链 + MX 三层就绪度（tmux `dnschain`，A22）。
+   **进行中**：IPv6-only 客户端实验（VPS tmux `v6exp`，A23）；DNS 链 + MX 三层就绪度 ✅ 2026-09-19 晚（A22，`results/dns_readiness/`）。
    **会议决策清单：`docs/meetings/2026-09-19-analysis-candidates.md`**（论文主线 A/B/C、是否通知 Cloudflare、#13–#15 取舍）。
 4. **分析收口与作图**：国家间比较、日本 vs 本地 vantage 差异（geo 维度）、排名分层、
    纵向四点、三层口径。

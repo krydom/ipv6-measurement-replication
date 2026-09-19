@@ -11,4 +11,6 @@
 - `structure/<run>/` — 结构分析：Cloudflare 前置 × IPv6、AAAA 站的 /32 前缀集中度、不可达前缀聚类、依赖数 × 分类、
   首页 vs 内链、组织类型（结构化二级域）、软失败、跨域重定向 / apex–www、第三方生态、反事实修复排序
   （`structure_report.py`，输入 resources.csv + site_classification{,_home}.csv + dep_categories.csv）
+- `dns_readiness/<run>/` — DNS 链 IPv6 就绪度三层表（Web/DNS/Mail）、阻塞 zone、NS 提供商（`dns_readiness_report.py`，输入 `dns_chain.py` 输出）
+- `ipv6only/<run>/` — IPv6-only 客户端实验报告（`ipv6only_report.py`）
 - `longitudinal/`、`cohort_compare/`、`original_paper_validation/` — 纵向、队列对照、原论文校验报告

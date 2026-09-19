@@ -75,7 +75,8 @@ Python 3.10+；测量端 `playwright + dnspython + tldextract`（setup 脚本自
       反事实修复排序（Cloudflare 挑战主机一个 = Tranco full 15.7→22.0%；四家公司 23.2%）、组织类型 × IPv6、不可达前缀聚类、软失败、
       apex 陷阱（full 站 11.3%）、平台化（Cafe24/Bitrix/Shopify 决定 IPv6）、CF 主动关闭率（`results/structure/`，findings A12–A21）
 - [ ] IPv6-only 客户端实验（6k 站，双栈 vs IPv4 阻断；`scripts/setup_ipv6only.sh`）— 跑中 2026-09-19（A23）
-- [ ] DNS 链 + MX 三层就绪度（`code/measurement/dns_chain.py` → `dns_readiness_report.py`）— 主机部分完成（A22）
+- [x] DNS 链 + MX 三层就绪度 ✅ 2026-09-19（`dns_chain.py` → `dns_readiness_report.py`，`results/dns_readiness/`）— 韩国 59.5% 头部域名 IPv6-only 解析不到；
+      有 AAAA 的站 6.1% 解析不到；MX 有 AAAA 45% > 网页 31%（A22）
 - 会议决策清单：`docs/meetings/2026-09-19-analysis-candidates.md`
 - [ ] 各国本地轮（中国 = 本人境内；其余 8 国出口待定）
 - [x] 纵向分析（`longitudinal.py`：四点轨迹、平衡面板转移矩阵、噪声基线、死亡归类、流失偏差）
