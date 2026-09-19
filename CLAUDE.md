@@ -202,7 +202,11 @@ www. 回退 ✅（捞回 3,770）→ 递补 6,092 ✅（中国缺 406）→ http
 `results/dependencies/report.md`）｜
 **结构分析 ✅ 2026-09-19**（`structure_report.py` → `results/structure/`，findings A12–A19：韩国 AAAA 站 87% 在 Cloudflare、
 本土托管 IPv6 3%；full 率随依赖数指数下降（>20 主机 0.3%）；反事实——修 Cloudflare 挑战主机一个，Tranco full 15.7→22.0%；
-组织类型：CN gov 67% / KR gov 0.5%；中国不可达集中在中国移动；成功站里中国 39% 非 2xx）｜
+组织类型：CN gov 67% / KR gov 0.5%；中国不可达集中在中国移动；成功站里中国 39% 非 2xx；
+追加 A20 apex 陷阱（full 站 11.3% apex 有 A 无 AAAA）、A21 平台化（Cafe24 托管韩国 10.8% 站、AAAA 1%；平台站 full 0.8%）、
+CF 主动关闭率（JP 20.2%）、组织级反事实（四家公司 → Tranco full 23.2%））｜
+**进行中（2026-09-19 启动）**：IPv6-only 客户端实验（6k 站，`setup_ipv6only.sh` + `measure.py --ipv6-only`，A23）；
+DNS 链 + MX 三层就绪度（`dns_chain.py`，301k 主机已完成、可解析 75.5%，A22）；会议决策清单 `docs/meetings/2026-09-19-analysis-candidates.md` ｜
 下一步：各国本地轮（VPS，`docs/local-vantages.md`；中国 ~9/20）；导师要求文献锚定的深挖（候选见 roadmap §四.3）｜
 作者已于 2026-09-03 回信（VirusTotal + 爬虫源码，见 `docs/correspondence.md`），我方已回复并追问 VT 细节 ｜
 **路线图：`docs/roadmap.md`**。

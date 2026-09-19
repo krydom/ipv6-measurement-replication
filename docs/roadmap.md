@@ -1,4 +1,4 @@
-# 路线图 / 接下来做什么（living document，2026-09-19 更新）
+# 路线图 / 接下来做什么（living document，2026-09-19 晚更新）
 
 > 每次大轮次完成或决策变化时更新并随 push 同步。当前状态见 README 状态清单与 CLAUDE.md §8。
 
@@ -40,8 +40,9 @@
    （`class_dns_content(_upper)`）与分国家主表。剩余：功能性阻塞者类别细分重算（A10 子项）。
 3. ~~**结构分析**~~ ✅ 2026-09-19（导师要求「更深、能对上文献」的分析）：`structure_report.py` → `results/structure/`
    （代理式 IPv6 / 依赖数模型 / 反事实修复排序 / 组织类型 / 软失败 / 不可达前缀聚类，findings A12–A19）。
-   候选深挖（待定）：IPv6-only vantage 真实可用性实验；DNS 链 IPv6 就绪度（Streibelt PAM'23）；
-   IP→ASN 正式化托管集中度；HTTPS/SVCB 记录；纵向转移的归因（第一方 vs 第三方变化）。
+   同日追加：apex 陷阱 / 平台化 / CF 主动关闭率 / 组织级反事实（A20–A21、A12/A14 补记）。
+   **进行中**：IPv6-only 客户端实验（VPS tmux `v6exp`，A23）；DNS 链 + MX 三层就绪度（tmux `dnschain`，A22）。
+   **会议决策清单：`docs/meetings/2026-09-19-analysis-candidates.md`**（论文主线 A/B/C、是否通知 Cloudflare、#13–#15 取舍）。
 4. **分析收口与作图**：国家间比较、日本 vs 本地 vantage 差异（geo 维度）、排名分层、
    纵向四点、三层口径。
 5. **论文撰写**：素材以 `docs/findings.md` 为准（A 类发现 / B 类原论文边界 / C 类校准数字）。

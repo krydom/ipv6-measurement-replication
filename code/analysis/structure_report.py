@@ -16,7 +16,9 @@
   7 软失败                           成功站的主文档状态码 / http-only 入口
   8 跨域重定向 / apex-www 不一致     DNS 与域名运营习惯
   9 第三方生态                       嵌入率 top 主机及其 AAAA、第三方 TLD 构成、集中度
- 10 反事实                           若某主机补上 AAAA，多少 partial 站升 full（贪心排序）
+ 10 反事实                           若某主机 / 某公司补上 AAAA，多少 partial 站升 full（贪心排序）
+ 11 apex 陷阱                        full/partial 站里 apex 有 A 无 AAAA（IPv6-only 用户敲裸域名到不了）
+ 12 平台化                           建站平台指纹（Shopify/Wix/Cafe24/Bitrix…）× IPv6：平台替站长做了决定
 用法：
   python code/analysis/structure_report.py --run-dir data/raw/<run> [--dep-categories ...] [--out ...]
 """
@@ -69,6 +71,68 @@ SLD_TYPES = {
               "nic.in": "gov", "res.in": "research", "net.in": "network", "ind.in": "personal", "firm.in": "company"},
 }
 CC_TLD = {"Japan": "jp", "Korea": "kr", "China": "cn", "UK": "uk", "India": "in"}
+
+# 建站平台 / SaaS 指纹（资源 URL 或主机；自托管 WordPress 只认第一方 URL 里的 wp-content）
+import re
+PLATFORM_SIGS = [(n, re.compile(pat)) for n, pat in [
+    ("Shopify", r"cdn\.shopify\.com|shopifysvc\.com|myshopify\.com|shopifycdn"),
+    ("Wix", r"wixstatic\.com|parastorage\.com|wixsite|wix\.com/"),
+    ("Squarespace", r"squarespace\.com|sqspcdn\.com|squarespace-cdn"),
+    ("Webflow", r"website-files\.com|webflow\.com"),
+    ("WordPress.com", r"wp\.com/|wordpress\.com"),
+    ("Weebly", r"weebly\.com|editmysite\.com"),
+    ("GoDaddy Builder", r"img1\.wsimg\.com|secureserver\.net"),
+    ("HubSpot CMS", r"hubspotusercontent|hs-sites\.com|hubspot\.net"),
+    ("Duda", r"duda\.co|multiscreensite\.com"),
+    ("Jimdo", r"jimdo\.com|jimcdn\.com"),
+    ("Tilda (RU)", r"tildacdn|tilda\.ws"),
+    ("Bitrix (RU)", r"bitrix"),
+    ("uCoz/uKit (RU)", r"ucoz|ukit"),
+    ("Cafe24 (KR)", r"cafe24\.com|cafe24img\.com"),
+    ("Imweb (KR)", r"imweb\.me|cdn\.imweb"),
+    ("Naver Modoo (KR)", r"modoo\.at"),
+    ("BASE (JP)", r"thebase\.in|base\.ec"),
+    ("Ameba (JP)", r"ameblo\.jp|ameba\.jp"),
+    ("Hatena (JP)", r"hatena\.ne\.jp|hatenablog"),
+    ("Blogger", r"blogger\.com|blogspot"),
+    ("Framer", r"framer\.com|framerusercontent"),
+    ("Strikingly", r"strikingly"),
+    ("WordPress (self-hosted)", r"/wp-content/|/wp-includes/"),
+]]
+
+# 反事实的组织归并：阻塞主机的 eTLD+1 → 公司（未列出的按 eTLD+1 自成一组）
+ORG_OF = {}
+for org, doms in {
+    "Google": "doubleclick.net googleadservices.com googlesyndication.com google.com google-analytics.com googletagmanager.com "
+              "gstatic.com googleapis.com youtube.com ggpht.com 2mdn.net google.co.jp googleusercontent.com googlevideo.com "
+              "gvt1.com googleadsserving.cn google.cn recaptcha.net",
+    "Cloudflare": "cloudflare.com cloudflareinsights.com cloudflare.net cdnjs.com",
+    "Microsoft": "clarity.ms bing.com microsoft.com msn.com linkedin.com azureedge.net azure.com adnxs.com live.com office.net "
+                 "microsoftonline.com azurefd.net windows.net licdn.com",
+    "Shopify": "shopify.com shopifysvc.com shopifycdn.com myshopify.com",
+    "Meta": "facebook.net facebook.com fbcdn.net instagram.com",
+    "Amazon": "amazonaws.com cloudfront.net amazon-adsystem.com amazon.com media-amazon.com",
+    "The Trade Desk": "adsrvr.org",
+    "Magnite": "rubiconproject.com",
+    "PubMatic": "pubmatic.com",
+    "OpenX": "openx.net",
+    "Index Exchange": "casalemedia.com",
+    "Adobe": "demdex.net adobedtm.com omtrdc.net adobe.com typekit.net",
+    "Baidu": "baidu.com bdstatic.com bdimg.com",
+    "Yandex": "yandex.ru yandex.net yastatic.net",
+    "VK": "mail.ru vk.com userapi.com",
+    "TikTok": "tiktok.com byteoversea.com ttwstatic.com",
+    "Automattic": "wp.com w.org gravatar.com",
+    "Klaviyo": "klaviyo.com",
+    "Criteo": "criteo.com criteo.net",
+    "Taboola": "taboola.com",
+    "ID5": "id5-sync.com",
+    "LiveRamp": "rlcdn.com",
+    "Tapad": "tapad.com",
+    "Yahoo": "yahoo.com yimg.com yimg.jp yahoo.co.jp yahooapis.jp",
+}.items():
+    for d in doms.split():
+        ORG_OF[d] = org
 
 
 def read_csv(p):
@@ -142,6 +206,7 @@ def main():
     tp_aaaa = {}
     tp_tld = defaultdict(Counter)
     blockers = {}                            # partial site -> set(hosts without AAAA)（依赖规则同 classify.py）
+    platform = {}                            # site -> 建站平台
     site_hosts = defaultdict(dict)
     with open(run / "resources.csv", newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -154,7 +219,15 @@ def main():
             if h == m["home_host"] and s not in seen_home:
                 seen_home.add(s)
                 home_ip[c].append((s, r["resource_A"].split(";")[0], r["resource_AAAA"].split(";")[0],
-                                   r["resource_ipv6_reachable"], m))
+                                   r["resource_ipv6_reachable"], m, bool(r["initial_A"]), bool(r["initial_AAAA"])))
+            if s not in platform:
+                u = r["resource_url"]
+                for pname, pat in PLATFORM_SIGS:
+                    if pat.search(u) or pat.search(h):
+                        if pname.startswith("WordPress (self") and r["first_party"] != "yes":
+                            continue
+                        platform[s] = pname
+                        break
             if r["first_party"] == "no":
                 tp_sites[c][h].add(s)
                 tp_aaaa[h] = bool(r["resource_AAAA"])
@@ -178,8 +251,9 @@ def main():
 
     # 1 Cloudflare
     md += ["## 1. Cloudflare 前置 × IPv6（按首页 A 记录是否落在 Cloudflare 网段）", "",
-           "| 国家 | 成功站 | CF 前置 | CF 站 AAAA | CF 站 full | 非 CF 站 AAAA | 非 CF 站 full | 全国 AAAA 站中非 CF 占比 |",
-           "|---|---|---|---|---|---|---|---|"]
+           "CF 默认开启 IPv6 → 「CF 站无 AAAA」= 站长主动关闭（CF 面板 IPv6 Compatibility 开关），是能测出的唯一「主动抵触」指标。", "",
+           "| 国家 | 成功站 | CF 前置 | CF 站 AAAA | **CF 站主动关闭 IPv6** | CF 站 full | 非 CF 站 AAAA | 非 CF 站 full | 全国 AAAA 站中非 CF 占比 |",
+           "|---|---|---|---|---|---|---|---|---|"]
     rows = []
     for c in countries:
         L = home_ip[c]
@@ -189,7 +263,7 @@ def main():
         vals = [len(L), len(cf), sum(1 for x in cf if x[2]), sum(1 for x in cf if x[4]["class_dns"] == "full"),
                 sum(1 for x in ncf if x[2]), sum(1 for x in ncf if x[4]["class_dns"] == "full"), aaaa_all]
         rows.append([c] + vals)
-        md.append(f"| {c} | {len(L):,} | {pct(len(cf), len(L))} | {pct(vals[2], len(cf))} | {pct(vals[3], len(cf))} | "
+        md.append(f"| {c} | {len(L):,} | {pct(len(cf), len(L))} | {pct(vals[2], len(cf))} | **{pct(len(cf) - vals[2], len(cf))}** | {pct(vals[3], len(cf))} | "
                   f"{pct(vals[4], len(ncf))} | {pct(vals[5], len(ncf))} | {pct(vals[4], aaaa_all)} |")
     write_csv(out / "cloudflare_by_country.csv",
               ["country", "measured", "cf_sites", "cf_aaaa", "cf_full", "noncf_aaaa", "noncf_full", "aaaa_all"], rows)
@@ -420,6 +494,110 @@ def main():
             md.append(f"| {c} | {pct(fu, n)} | {pct(fu + g.get(1, 0), n)} | {pct(fu + g.get(5, 0), n)} | {pct(fu + g.get(10, 0), n)} | "
                       + ", ".join(h for _, h, _, _ in st[:3]) + " |")
     write_csv(out / "counterfactual_greedy.csv", ["scope", "k", "host", "class", "drag_sites", "cumulative_flipped"], rows)
+    md.append("")
+
+    # 组织级：把阻塞主机按公司归并，一次修一家公司的全部主机
+    def org(h):
+        e = etld1(h)
+        return ORG_OF.get(e, e)
+
+    def greedy_org(sites, kmax=15):
+        bl = {s: {org(h) for h in blockers[s]} for s in sites if s in blockers}
+        flipped, steps = 0, []
+        for k in range(1, kmax + 1):
+            drag = Counter(o for b in bl.values() for o in b)
+            if not drag:
+                break
+            sole = Counter(next(iter(b)) for b in bl.values() if len(b) == 1)
+            o = max(drag, key=lambda x: (sole[x], drag[x]))
+            for b in bl.values():
+                if o in b:
+                    b.discard(o)
+                    if not b:
+                        flipped += 1
+            steps.append((k, o, drag[o], flipped))
+        return steps
+
+    st = greedy_org(partial_sites)
+    md += ["**组织级**（阻塞主机按公司归并；同一贪心）：", "",
+           "| k | 公司 | 拖累站数 | 累计升 full | full 率变为 |", "|---|---|---|---|---|"]
+    orows = []
+    for k, o, d, fl in st:
+        md.append(f"| {k} | {o} | {d:,} | {fl:,} | {pct(full_all + fl, n_all)} |")
+        orows.append(["ALL", k, o, d, fl])
+    if len(countries) > 1:
+        md += ["", "| 国家 | 现 full | 修 1 家后 | 修 3 家后 | 修 5 家后 | 前 3 家 |", "|---|---|---|---|---|---|"]
+        for c in countries:
+            sub = byc[c]
+            n = len(sub)
+            fu = sum(1 for r in sub if r["class_dns"] == "full")
+            stc = greedy_org([r["site"] for r in sub if r["class_dns"] == "partial"], kmax=5)
+            g = {k: fl for k, _, _, fl in stc}
+            for k, o, d, fl in stc:
+                orows.append([c, k, o, d, fl])
+            md.append(f"| {c} | {pct(fu, n)} | {pct(fu + g.get(1, 0), n)} | {pct(fu + g.get(3, 0), n)} | {pct(fu + g.get(5, 0), n)} | "
+                      + ", ".join(o for _, o, _, _ in stc[:3]) + " |")
+    write_csv(out / "counterfactual_org.csv", ["scope", "k", "org", "drag_sites", "cumulative_flipped"], orows)
+    md.append("")
+
+    # 11 apex 陷阱
+    md += ["## 11. apex 陷阱：论文口径 full/partial 的站里，用户敲的裸域名（apex）无 AAAA", "",
+           "落地主机（多为 www.）有 AAAA 而 apex 没有 → IPv6-only 用户在地址栏敲 example.com 到不了；"
+           "apex 有 A 无 AAAA 才是 IPv6 特有的陷阱，apex 完全无地址（www-only 站）对 IPv4 用户同样不可达，分列。", "",
+           "| 国家 | full 站 | apex 有 A 无 AAAA | apex 无地址 | partial 站 | apex 有 A 无 AAAA | apex 无地址 |",
+           "|---|---|---|---|---|---|---|"]
+    rows = []
+    for c in countries + ["ALL"]:
+        L = [x for cc in (countries if c == "ALL" else [c]) for x in home_ip[cc]]
+        cells = [c]
+        rec = [c]
+        for k in ("full", "partial"):
+            sub = [x for x in L if x[4]["class_dns"] == k]
+            trap = sum(1 for x in sub if x[5] and not x[6])
+            noaddr = sum(1 for x in sub if not x[5] and not x[6])
+            cells += [f"{len(sub):,}", pct(trap, len(sub)), pct(noaddr, len(sub))]
+            rec += [len(sub), trap, noaddr]
+        md.append("| " + " | ".join(cells) + " |")
+        rows.append(rec)
+    write_csv(out / "apex_trap.csv", ["country", "full", "full_apex_a_only", "full_apex_no_addr", "partial", "partial_apex_a_only",
+                                      "partial_apex_no_addr"], rows)
+    md.append("")
+
+    # 12 平台化
+    md += ["## 12. 平台化：建站平台 / SaaS 指纹 × IPv6（平台替站长做了决定）", "",
+           "| 国家 | 平台站占比 | 平台站 AAAA | 平台站 full | 非平台站 AAAA | 非平台站 full | top 平台（占该国比 / 其 AAAA 率） |",
+           "|---|---|---|---|---|---|---|"]
+    rows = []
+    for c in countries + ["ALL"]:
+        sub = meas if c == "ALL" else byc[c]
+        ps = [r for r in sub if platform.get(r["site"], "").startswith(("Shopify", "Wix", "Squarespace", "Webflow", "WordPress.com", "Weebly",
+                                                                        "GoDaddy", "HubSpot", "Duda", "Jimdo", "Tilda", "Bitrix", "uCoz",
+                                                                        "Cafe24", "Imweb", "Naver", "BASE", "Ameba", "Hatena", "Blogger",
+                                                                        "Framer", "Strikingly"))]
+        nps = [r for r in sub if r["site"] not in platform]
+        top = Counter(platform[r["site"]] for r in sub if r["site"] in platform).most_common(4)
+        tops = []
+        for pname, k in top:
+            ss = [r for r in sub if platform.get(r["site"]) == pname]
+            tops.append(f"{pname} {pct(k, len(sub))} / {pct(sum(1 for r in ss if r['home_AAAA'] == 'yes'), len(ss))}")
+        vals = [len(ps), sum(1 for r in ps if r["home_AAAA"] == "yes"), sum(1 for r in ps if r["class_dns"] == "full"),
+                len(nps), sum(1 for r in nps if r["home_AAAA"] == "yes"), sum(1 for r in nps if r["class_dns"] == "full")]
+        md.append(f"| {c} | {pct(vals[0], len(sub))} | {pct(vals[1], vals[0])} | {pct(vals[2], vals[0])} | {pct(vals[4], vals[3])} | "
+                  f"{pct(vals[5], vals[3])} | {'; '.join(tops)} |")
+        rows.append([c, len(sub)] + vals)
+    write_csv(out / "platforms_by_country.csv", ["country", "measured", "platform_sites", "platform_aaaa", "platform_full",
+                                                  "nonplatform_sites", "nonplatform_aaaa", "nonplatform_full"], rows)
+    md += ["", "| 平台 | 站数 | AAAA | full | partial |", "|---|---|---|---|---|"]
+    prow = []
+    for pname, k in Counter(platform.values()).most_common():
+        ss = [r for r in meas if platform.get(r["site"]) == pname]
+        if len(ss) < 50:
+            continue
+        a, fu, pa = (sum(1 for r in ss if r["home_AAAA"] == "yes"), sum(1 for r in ss if r["class_dns"] == "full"),
+                     sum(1 for r in ss if r["class_dns"] == "partial"))
+        md.append(f"| {pname} | {len(ss):,} | {pct(a, len(ss))} | {pct(fu, len(ss))} | {pct(pa, len(ss))} |")
+        prow.append([pname, len(ss), a, fu, pa])
+    write_csv(out / "platforms.csv", ["platform", "sites", "aaaa", "full", "partial"], prow)
     md.append("")
 
     (out / "report.md").write_text("\n".join(md) + "\n", encoding="utf-8")

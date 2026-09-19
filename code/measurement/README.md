@@ -34,7 +34,7 @@ tmux new -s run
 #    否则递补站的失败会被归档后不再重测、也不再出现在 failures.csv：
 #    --targets <主清单> --targets data/processed/<run名>/supplement_targets.csv --redo-failures ...
 
-# 4. 结果拉回主机分析（classify.py [--dep-categories data/processed/dep_categories.csv] → pilot_report.py / country_report.py → dependency_report.py 依赖三张表 → structure_report.py 结构分析）
+# 4. 结果拉回主机分析（classify.py [--dep-categories data/processed/dep_categories.csv] → pilot_report.py / country_report.py → dependency_report.py 依赖三张表 → structure_report.py 结构分析；dns_chain.py → dns_readiness_report.py；IPv6-only 轮 → ipv6only_report.py）
 rsync -az measure@<vps>:~/ipv6-measurement-replication/data/raw/<目录> data/raw/
 ```
 

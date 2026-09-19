@@ -1,0 +1,16 @@
+scope,k,org,drag_sites,cumulative_flipped
+ALL,1,Cloudflare,5707,5243
+ALL,2,Google,8528,5702
+ALL,3,Microsoft,6481,6031
+ALL,4,Amazon,4707,6278
+ALL,5,Automattic,1020,6503
+ALL,6,captcha-delivery.com,122,6609
+ALL,7,alicdn.com,168,6714
+ALL,8,twitter.com,1807,6806
+ALL,9,nr-data.net,764,6880
+ALL,10,hotjar.com,1247,6948
+ALL,11,TikTok,1617,7016
+ALL,12,xhcdn.com,96,7081
+ALL,13,trustpilot.com,478,7141
+ALL,14,github.com,142,7198
+ALL,15,vimeo.com,537,7252

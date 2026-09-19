@@ -228,6 +228,10 @@
   韩国 AAAA 站里 2606:4700::/32（Cloudflare）占 **87.2%**，top-5 前缀覆盖 96%；中国是唯一一个
   本土网络（教育网、三大运营商）贡献 IPv6 的国家（政策驱动）；欧洲本土托管商（Hetzner/OVH/Aruba）
   自己上了 IPv6。Tranco 全球榜：CF 前置 34.8%，AAAA 站 65.9% 在 Cloudflare。
+- **Cloudflare 上的「主动关闭」率（2026-09-19 补）**：CF 默认开 IPv6，所以 CF 前置站无 AAAA = 站长在面板里关掉了
+  IPv6 Compatibility——这是能测出的唯一「主动抵触」指标：日本 **20.2%**、美国 18.1%、韩国 12.1%、英国 11.6%、
+  德国 11.5%、法国 11.1%、意大利 10.0%、中国 9.4%、印度 7.4%、俄罗斯 5.9%。日本最高，与其用户侧 ~50% 的采用率对照
+  很刺眼（常见原因：后端日志/WAF/地理判断不支持 IPv6 客户端地址）。
 - **含义**：论文里应并报「原生 IPv6 率」（非 CF 站）——它才反映一国托管产业的状态；
   同时，一国网站的 IPv6 依赖单一美国公司是脆弱性。前缀归属经 RDAP 核对（脚本 `PREFIX_OWNERS`）。
 - **数据**：`code/analysis/structure_report.py` §1–2 → `results/structure/<run>/cloudflare_by_country.csv`、`prefix_top.csv`。
@@ -258,7 +262,11 @@
 - **含义**：Cloudflare 自家 bot 闸门的 IPv6 缺口是当前全球网站 IPv6-full 率的最大单一瓶颈，
   站长无法自行修复（A10 已指出主机本身只有 A 记录，入口 challenges.cloudflare.com 双栈）。
   可作为论文的"actionable finding"并通知 Cloudflare。
-- **数据**：`results/structure/<run>/counterfactual_greedy.csv`（全体 top-100 + 各国 top-10）。
+- **组织级（2026-09-19 补）**：把阻塞主机按公司归并后再贪心——Tranco：Cloudflare 一家 → 22.0%，+Google 22.5%，
+  +Microsoft 22.9%，+Amazon 23.2%，15 家 24.4%；10 国轮：Cloudflare 13.4% → 四家（+Google/Microsoft/Amazon）14.3%。
+  各国前三家几乎一律 Cloudflare / Google / Amazon|Microsoft，例外：中国 Baidu 第一、俄罗斯 yadro.ru / VK。
+  → **四家美国公司的决定 = 全球网站 IPv6-full 率能否从 16% 到 23%**。
+- **数据**：`results/structure/<run>/counterfactual_greedy.csv`（主机级）、`counterfactual_org.csv`（组织级）。
 
 ### A15. ✅ 公共部门是各国 IPv6 的领头者或落后者，取决于有无强制令（结构化二级域，零成本分类）
 
@@ -305,6 +313,49 @@
   俄罗斯 0.3%——apex 不能 CNAME 到 CDN 的老问题（HTTPS/SVCB 记录要解决的，Zirngibl IMC'23）。
   跨 eTLD+1 重定向：韩国 5.8%（335 站落到 .com，AAAA 61% vs 同域 17%）、美国 5.5%、Tranco 9.4%。
 - **数据**：`results/structure/<run>/redirects_apex.csv`。
+
+### A20. ✅ apex 陷阱：11% 的「IPv6-full」站，IPv6-only 用户敲裸域名到不了（美国 22%、英国 19%）
+
+- **主张**：原论文（及我们的主口径）按落地主机（多为 www.）判 AAAA；但用户在地址栏敲的是 `example.com`。
+  apex 有 A 无 AAAA 时，IPv6-only 客户端连第一跳（apex → www 的 301）都拿不到。这是「apex 不能 CNAME 到 CDN」
+  的老问题在 IPv6 上的后果（HTTPS/SVCB 记录要解决的，Zirngibl et al. IMC 2023）。
+- **证据（10 国轮 §11，区分「apex 有 A 无 AAAA」= IPv6 特有陷阱 与「apex 完全无地址」= www-only 站）**：
+  full 站 apex 有 A 无 AAAA **11.3%**（美国 21.9%、英国 18.8%、法国 14.1%、日本 11.6%、俄罗斯 2.7%）；
+  partial 站 **24.9%**（美国 37.1%、英国 30.9%）。apex 完全无地址（www-only）：日本 full 17.9% / 中国 30.4%，
+  其余 ≤2.8%——日中的 www-only 习惯是另一回事。
+- **实测验证进行中**：IPv6-only 客户端实验（A23）里这些站应表现为主文档 ADDRESS_UNREACHABLE。
+- **数据**：`results/structure/<run>/apex_trap.csv`。
+
+### A21. ✅ 平台化：IPv6 不是站长决定的，是十来家建站平台决定的；平台站 full 率 0.8%
+
+- **主张**：按资源 URL 指纹识别建站平台/SaaS（Shopify、Wix、Webflow、HubSpot、Cafe24、Bitrix、Tilda…），
+  平台站的 AAAA 由平台一刀切；而且平台自己的基建/统计主机没有 AAAA → 平台站几乎不可能 full。
+- **证据（10 国轮 §12；指纹覆盖 10.7% 的站，是下界）**：平台 AAAA 率——Webflow 72.6%、Shopify 50.3%、
+  HubSpot 45.9%、WordPress.com 34.2%、Wix 6.4%、Squarespace 5.7%、**Cafe24 1.0%**、Bitrix 4.3%、Tilda 2.4%。
+  Cafe24 一家托管韩国 **10.8%** 的头部站（AAAA 1.0%）；Bitrix + Tilda 占俄罗斯 11.4%（≤4%）——两国的低采用率
+  有一部分就是两三家公司的决定。平台站 full **0.8%** vs 非平台站 11.3%（Shopify partial 49.5%：
+  `monorail-edge.shopifysvc.com` 无 AAAA）——站长既开不了 AAAA，也修不了 partial。
+- **含义**：网站侧 IPv6 的"决策单位"已从站长转移到平台（与 A12 的 Cloudflare、A14 的四家公司同一叙事）。
+- **数据**：`results/structure/<run>/platforms_by_country.csv`、`platforms.csv`（`PLATFORM_SIGS`）。
+
+### A22. 🟡 三层就绪度：Web / DNS 链 / 邮件（DNS 链已测，MX 收尾中）
+
+- **主张**：「代理式 IPv6」只覆盖 HTTP 层。同一域名的权威 DNS 与 MX 往往还是 IPv4-only——IPv6-only
+  客户端即使有 AAAA 也可能解析不到（Streibelt et al., PAM 2023）。
+- **证据（`dns_chain.py`，10 国轮 301,079 主机，2026-09-19；zone 就绪 = ≥1 台 NS 有 AAAA；未查 glue → 上界）**：
+  主机级 可解析 75.5% / 不可解析 23.8% / 错误 0.7%。最大阻塞 zone：**mts.ru**（俄罗斯 MTS）、
+  阿里云 DNS（gds.alibabadns.com）、stbid.ru、**cafe24.com**、Imperva（impervadns.net / incapdns.net）、
+  Marketo（mktoresp.com）、字节 volcgslb.com、Adobe demdex.net。站点级三层表待 MX 跑完后由
+  `dns_readiness_report.py` 生成（`results/dns_readiness/`）。
+- **数据**：`data/processed/dns_chain_10x10000.csv`（+`_mx.csv`）。
+
+### A23. 🟡 IPv6-only 客户端实验（进行中，2026-09-19 启动）
+
+- **设计**：6,000 站样本（每国 500 个 AAAA 站 + 100 个 IPv4-only 对照），同一 VPS 背靠背两轮：双栈 →
+  进程级 IPv4 REJECT（`scripts/setup_ipv6only.sh`，`measure.py --ipv6-only`）。记录每个资源的实际加载
+  错误（`load_error`）与可见文本量（`page_text_len`）。
+- **回答**：partial 到底坏不坏（A10 functional/decorative 的预测力）；apex 陷阱（A20）实测；
+  IPv4-only 对照应 100% 失败（验证阻断）。报告：`ipv6only_report.py` → `results/ipv6only/`。
 
 ## B. 原论文的边界（公允表述 = 我们的扩展空间）
 
