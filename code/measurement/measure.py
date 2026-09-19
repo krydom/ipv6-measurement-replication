@@ -42,8 +42,11 @@ RESOURCE_COLUMNS = [
     "initial_A", "initial_AAAA", "initial_ipv6_reachable",
     "resource_domain", "resource_type", "resource_A", "resource_AAAA",
     "resource_ipv6_reachable", "first_party", "http_status", "resource_url",
-    "source_page", "entry_host",
+    "source_page", "entry_host", "load_error", "page_text_len",
 ]
+# load_error：该主机首个请求若未拿到响应（Playwright requestfailed），记 Chromium 错误码
+#   （net::ERR_ADDRESS_UNREACHABLE 等）；IPv6-only 实验里 = 「A-only 主机实际加载失败」的直接证据。
+# page_text_len：首页 load 后 document.body.innerText 长度（可见内容量的粗代理，跨 vantage 对比用）。
 FAILURE_COLUMNS = ["site", "country", "in_country_pos", "vantage", "timestamp",
                    "failure_reason", "failure_detail"]
 
@@ -187,13 +190,21 @@ async def measure_site(browser, prober, row, vantage, n_links=0, scheme="https",
     """加载首页（可选：再访问 n_links 个站内链接），返回 (resource_rows, failure_row或None)。"""
     site = row["domain"]
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    requests = []                                # (url, resource_type, status, source_page)
+    requests = []                                # (url, resource_type, status, source_page, load_error)
     tag = {"cur": "home"}
     final_url, main_status, failure_msg = "", "", None
+    page_text_len = ""
     context = await browser.new_context(ignore_https_errors=True)
+
+    def hook(pg):
+        pg.on("response", lambda resp: requests.append(
+            (resp.url, resp.request.resource_type, resp.status, tag["cur"], "")))
+        pg.on("requestfailed", lambda req: requests.append(
+            (req.url, req.resource_type, "", tag["cur"],
+             (req.failure or "")[:80] if isinstance(req.failure, str) else str(req.failure or "")[:80])))
+
     page = await context.new_page()
-    page.on("response", lambda resp: requests.append(
-        (resp.url, resp.request.resource_type, resp.status, tag["cur"])))
+    hook(page)
     entry_host = site
     try:
         try:
@@ -208,8 +219,7 @@ async def measure_site(browser, prober, row, vantage, n_links=0, scheme="https",
                 # 首次失败后的 page 停在 chrome-error 状态，再导航会被打断 → 换一张新 page
                 await page.close()
                 page = await context.new_page()
-                page.on("response", lambda resp: requests.append(
-                    (resp.url, resp.request.resource_type, resp.status, tag["cur"])))
+                hook(page)
                 resp = await page.goto(f"{scheme}://{entry_host}/",
                                        timeout=PAGE_TIMEOUT_MS, wait_until="load")
             else:
@@ -221,6 +231,11 @@ async def measure_site(browser, prober, row, vantage, n_links=0, scheme="https",
                                            timeout=NETWORKIDLE_TIMEOUT_MS)
         except Exception:
             pass
+        try:
+            page_text_len = await page.evaluate(
+                "() => (document.body && document.body.innerText || '').length")
+        except Exception:
+            page_text_len = ""
         if n_links > 0:                          # 原论文协议：首页 + n 个站内链接
             try:
                 hrefs = await page.eval_on_selector_all(
@@ -254,18 +269,21 @@ async def measure_site(browser, prober, row, vantage, n_links=0, scheme="https",
     init_v6 = await prober.v6_reachable(site)
 
     # hostname 去重：每个 hostname 记一行（保留首次出现的 URL/状态/类型；
-    # source_page = 首次出现的页面，home 在前 → "home" 即「首页就出现过」）
+    # source_page = 首次出现的页面，home 在前 → "home" 即「首页就出现过」）。
+    # 同一主机既有失败又有响应时以响应为准（失败常是被取消的重复请求）。
     seen, rows_out = {}, []
-    for url, rtype, status, src in requests:
+    for url, rtype, status, src, err in requests:
         if not url.startswith(("http://", "https://")):
             continue                             # data:/blob: 等无主机名
         try:
             host = url.split("/", 3)[2].split(":")[0].lower().strip(".")
         except IndexError:
             continue
-        if host and host not in seen:
-            seen[host] = (url, rtype, status, src)
-    for host, (url, rtype, status, src) in seen.items():
+        if not host:
+            continue
+        if host not in seen or (seen[host][4] and not err):
+            seen[host] = (url, rtype, status, src, err)
+    for host, (url, rtype, status, src, err) in seen.items():
         a, aaaa = await prober.resolve(host)
         v6 = await prober.v6_reachable(host)
         rows_out.append({**base,
@@ -277,7 +295,8 @@ async def measure_site(browser, prober, row, vantage, n_links=0, scheme="https",
             "resource_ipv6_reachable": v6,
             "first_party": "yes" if etld1(host) == site_e1 else "no",
             "http_status": status, "resource_url": url[:500],
-            "source_page": src, "entry_host": entry_host})
+            "source_page": src, "entry_host": entry_host,
+            "load_error": err, "page_text_len": page_text_len})
     return rows_out, failure
 
 
@@ -285,6 +304,16 @@ async def detect_vantage_v6():
     def _probe():
         try:
             with socket.create_connection(("2001:4860:4860::8888", 53), timeout=5):
+                return True
+        except OSError:
+            return False
+    return await asyncio.get_running_loop().run_in_executor(None, _probe)
+
+
+async def detect_vantage_v4():
+    def _probe():
+        try:
+            with socket.create_connection(("8.8.8.8", 53), timeout=5):
                 return True
         except OSError:
             return False
@@ -357,6 +386,9 @@ async def main():
                     help="首页之外再访问 N 个站内链接（原论文协议 N=5；0=仅首页）")
     ap.add_argument("--www-fallback", action="store_true",
                     help="apex 无地址记录时改试 www.{domain}（CrUX 数据集用；Tranco 复现轮不用）")
+    ap.add_argument("--ipv6-only", action="store_true",
+                    help="IPv6-only 客户端实验：要求本进程的 IPv4 出口已被阻断（scripts/setup_ipv6only.sh，"
+                         "以 `sg v6only -c ...` 运行），启动时自检；resolver 未指定时改用 2001:4860:4860::8888")
     ap.add_argument("--scheme", choices=["https", "http"], default="https",
                     help="入口 URL 协议。原论文（OpenWPM）用 http:// 入口并跟随重定向；"
                          "本项目默认 https://，对失败站用 --scheme http --redo-failures 补测以对齐")
@@ -391,6 +423,15 @@ async def main():
     has_v6 = await detect_vantage_v6()
     print(f"vantage IPv6: {'available' if has_v6 else 'UNAVAILABLE (degraded mode)'}",
           flush=True)
+    if args.ipv6_only:
+        if args.resolver == "8.8.8.8":
+            args.resolver = "2001:4860:4860::8888"
+        if not has_v6:
+            sys.exit("--ipv6-only: vantage has no IPv6")
+        if await detect_vantage_v4():
+            sys.exit("--ipv6-only: IPv4 is still reachable from this process — "
+                     "run under `sg v6only -c '...'` after scripts/setup_ipv6only.sh")
+        print("IPv6-only mode: IPv4 blocked (verified), resolver", args.resolver, flush=True)
     prober = Prober(args.resolver, has_v6)
 
     # meta.json：保留历史 attempts，附 git 版本与出口地址
@@ -403,7 +444,7 @@ async def main():
                           "files": [Path(t).name for t in args.targets]}
     meta["tool"] = {"name": "measure.py", "git_commit": git_commit(),
                     "links": args.links, "scheme": args.scheme, "www_fallback": args.www_fallback,
-                    "resolver": args.resolver,
+                    "resolver": args.resolver, "ipv6_only": args.ipv6_only,
                     "page_timeout_ms": PAGE_TIMEOUT_MS,
                     "site_hard_timeout_s": SITE_HARD_TIMEOUT}
     attempt = {"date_start_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
