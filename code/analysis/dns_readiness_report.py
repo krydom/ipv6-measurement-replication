@@ -141,15 +141,20 @@ def main():
             rec = chain.get(h)
             if rec and rec["v6_resolvable"] == "no":
                 dep_block[rec["blocking_zone"]] += 1
-    ns_provider = Counter()   # NS 名的 eTLD+1 → 无 AAAA 的 NS 出现次数（按主机计）
+    # NS 提供商：阻塞 zone 里没有 AAAA 的 NS 的注册域（<chain>_blocking_ns.csv，dns_chain.py --blocking-ns），
+    # 按受影响主机数计；文件缺失时退化为阻塞 zone 自身
+    bns = {r["zone"]: r for r in read_csv(Path(args.chain).with_name(Path(args.chain).stem + "_blocking_ns.csv"))}
+    ns_provider = Counter()
     for h, rec in chain.items():
-        if rec["v6_resolvable"] == "no" and rec["ns_names"]:
-            for nsn in rec["ns_names"].split(";"):
-                ns_provider[etld1(nsn)] += 1
+        if rec["v6_resolvable"] == "no" and rec["blocking_zone"]:
+            b = bns.get(rec["blocking_zone"])
+            provs = {etld1(n) for n in b["ns_without_aaaa"].split(";") if n} if b and b["ns_without_aaaa"] else {rec["blocking_zone"]}
+            for pv in provs:
+                ns_provider[pv] += 1
     md += ["| 阻塞 zone（首页） | 站数 |", "|---|---|"] + [f"| {z} | {v:,} |" for z, v in home_block.most_common(15)] + [""]
     md += ["| 阻塞 zone（依赖，主机×站对） | 对数 |", "|---|---|"] + [f"| {z} | {v:,} |" for z, v in dep_block.most_common(15)] + [""]
-    md += ["NS 提供商（不可解析主机所用 NS 的注册域，按主机计）：", "",
-           "| NS 提供商 | 不可解析主机数 |", "|---|---|"] + [f"| {z} | {v:,} |" for z, v in ns_provider.most_common(15)] + [""]
+    md += ["NS 提供商（阻塞 zone 里**没有 AAAA 的 NS** 的注册域，按受影响主机计；含第三方依赖主机）：", "",
+           "| NS 提供商（无 AAAA） | 不可解析主机数 |", "|---|---|"] + [f"| {z} | {v:,} |" for z, v in ns_provider.most_common(15)] + [""]
     with open(out / "blocking_zones.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["scope", "zone", "count"])

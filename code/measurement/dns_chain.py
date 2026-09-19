@@ -18,6 +18,8 @@
 输出（每主机一行，幂等续跑）：
   host, cname_chain, zones, ns_names, n_ns, n_ns_aaaa, v6_resolvable, blocking_zone
   以及 <out 同名>_mx.csv：etld1, mx_hosts, n_mx, n_mx_aaaa, mx_v6
+  --blocking-ns：读已有 <out>，对每个唯一阻塞 zone 查 NS 与各 NS 的 AAAA，写 <out 同名>_blocking_ns.csv
+  （zone, ns_all, ns_without_aaaa）→ 报告里的「NS 提供商」表只数没有 AAAA 的 NS。
 """
 import argparse
 import asyncio
@@ -231,8 +233,33 @@ async def main():
     ap.add_argument("--concurrency", type=int, default=100)
     ap.add_argument("--out", default=str(REPO_ROOT / "data/processed/dns_chain.csv"))
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--blocking-ns", action="store_true", help="只对已有结果里的阻塞 zone 查 NS/AAAA（见文件头）")
     args = ap.parse_args()
     out = Path(args.out)
+    if args.blocking_ns:
+        zones = sorted({r["blocking_zone"] for r in read_csv(out)
+                        if r["v6_resolvable"] == "no" and r["blocking_zone"] and not r["blocking_zone"].startswith("error")})
+        ch = Chain(args.resolver or ["8.8.8.8", "8.8.4.4"], args.concurrency)
+        outb = out.with_name(out.stem + "_blocking_ns.csv")
+        print(f"blocking zones={len(zones):,}", flush=True)
+        rows = []
+        sem = asyncio.Semaphore(args.concurrency)
+
+        async def one(z):
+            async with sem:
+                try:
+                    nss = await asyncio.wait_for(ch.ns(z.replace("(no_ns)", "")), timeout=60) or []
+                    no6 = [n for n in nss if not (await ch.addr(n))[1]]
+                except Exception:
+                    nss, no6 = [], []
+                rows.append({"zone": z, "ns_all": ";".join(nss), "ns_without_aaaa": ";".join(no6)})
+        await asyncio.gather(*(one(z) for z in zones))
+        with open(outb, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=["zone", "ns_all", "ns_without_aaaa"])
+            w.writeheader()
+            w.writerows(rows)
+        print(f"-> {outb} (queries={ch.q_count:,})")
+        return
     out_mx = out.with_name(out.stem + "_mx.csv")
     hosts, e1s = collect(args.run_dir)
     done = {r["host"] for r in read_csv(out)} if out.exists() else set()
