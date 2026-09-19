@@ -171,6 +171,9 @@ class Chain:
         for n in names:
             z = await self.zone_of(n)
             suffix = _ex(n).suffix
+            # 公共后缀不一定是 zone（co.jp / k12.ga.us 在父 zone 内无 NS）→ 逐级向上找到有 NS 的那一级
+            while suffix and "." in suffix and not await self.ns(suffix):
+                suffix = suffix.split(".", 1)[1]
             if z is None and _ex(n).top_domain_under_public_suffix:
                 # 有注册域却找不到任何 zone 顶点 = 注册域 NS 查询失败（多为临时错误/被墙 NS）→ 标 error，不算就绪
                 return {"host": h, "cname_chain": ";".join(chain), "zones": "", "ns_names": "", "n_ns": 0,
