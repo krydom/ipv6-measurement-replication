@@ -171,6 +171,10 @@ class Chain:
         for n in names:
             z = await self.zone_of(n)
             suffix = _ex(n).suffix
+            if z is None and _ex(n).top_domain_under_public_suffix:
+                # 有注册域却找不到任何 zone 顶点 = 注册域 NS 查询失败（多为临时错误/被墙 NS）→ 标 error，不算就绪
+                return {"host": h, "cname_chain": ";".join(chain), "zones": "", "ns_names": "", "n_ns": 0,
+                        "n_ns_aaaa": 0, "v6_resolvable": "error", "blocking_zone": "error:ns_lookup:" + n}
             for zz in ([z] if z else []) + ([suffix] if suffix and suffix != z else []):
                 if zz in zones:
                     continue
