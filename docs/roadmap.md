@@ -1,10 +1,10 @@
-# 路线图 / 接下来做什么（living document，2026-09-03 更新）
+# 路线图 / 接下来做什么（living document，2026-09-19 更新）
 
 > 每次大轮次完成或决策变化时更新并随 push 同步。当前状态见 README 状态清单与 CLAUDE.md §8。
 
 ## 一、自动流水线（测量机上按序执行，无需人工）
 
-**当前**：日本 vantage 的全部测量 **✅ 完成（2026-09-07）**——10 国轮正式报告、Tranco 双队列（http 对齐 + www 敏感性 + 判定阶梯）全部定稿并入库；VPS 空闲，等各国本地轮。VT 分类每日续跑（含 10 国轮主机，~227k，约 8 天）。
+**当前**：日本 vantage 的全部测量 **✅ 完成（2026-09-07）**——10 国轮正式报告、Tranco 双队列（http 对齐 + www 敏感性 + 判定阶梯）全部定稿并入库；VPS 空闲，等各国本地轮。VT 分类 ✅ 2026-09-16 全覆盖（229,216 主机）；B 口径终值与依赖三张表已出（`results/dependencies/report.md`，findings A9/A10/A11）。
 
 跑完后每轮固定流程（`code/measurement/README.md`）：
 
@@ -35,12 +35,17 @@
 
 1. **各国本地轮**（VPS，`docs/local-vantages.md`；中国约 2026-09-20 本人境内）：9 国 × 10k（`scripts/setup_vantage.sh` 一键置备，同一份代码，
    vantage 命名 `<国家码>-<环境>`）。与日本轮间隔尽量 ≤1 周，减少站点自身变化的干扰。
-2. **依赖分类分析**（进行中：VT 每日 19.5k 自动续跑，约 8 天覆盖两队列 160k 主机；第 1 天已出 B 口径初值与拖累表）：`categorize_deps.py` → 三张表：
-   IPv4-only 依赖服务类型分布（复现原论文）、分国家对照（新）、reach × 类别（新）。
-3. **分析收口与作图**：国家间比较、日本 vs 本地 vantage 差异（geo 维度）、排名分层、
+2. ~~**依赖分类分析**~~ ✅ 2026-09-16：VT 全覆盖 → `categorize_deps.py` + `dependency_report.py` → 三张表
+   （IPv4-only 依赖类型分布 / 分国家对照 / reach × 类别）`results/dependencies/report.md`；B 口径进 `classify.py`
+   （`class_dns_content(_upper)`）与分国家主表。剩余：功能性阻塞者类别细分重算（A10 子项）。
+3. ~~**结构分析**~~ ✅ 2026-09-19（导师要求「更深、能对上文献」的分析）：`structure_report.py` → `results/structure/`
+   （代理式 IPv6 / 依赖数模型 / 反事实修复排序 / 组织类型 / 软失败 / 不可达前缀聚类，findings A12–A19）。
+   候选深挖（待定）：IPv6-only vantage 真实可用性实验；DNS 链 IPv6 就绪度（Streibelt PAM'23）；
+   IP→ASN 正式化托管集中度；HTTPS/SVCB 记录；纵向转移的归因（第一方 vs 第三方变化）。
+4. **分析收口与作图**：国家间比较、日本 vs 本地 vantage 差异（geo 维度）、排名分层、
    纵向四点、三层口径。
-4. **论文撰写**：素材以 `docs/findings.md` 为准（A 类发现 / B 类原论文边界 / C 类校准数字）。
-5. 公开仓库前：按 CLAUDE.md §7 清理入库数据（filter-repo 或另开公开仓库）。
+5. **论文撰写**：素材以 `docs/findings.md` 为准（A 类发现 / B 类原论文边界 / C 类校准数字）。
+6. 公开仓库前：按 CLAUDE.md §7 清理入库数据（filter-repo 或另开公开仓库）。
 
 ## 五、关键外部依赖一句话
 

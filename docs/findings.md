@@ -144,32 +144,41 @@
   的 IPv6 拖累。应三层并报，而非只报论文口径。
 - **证据（新队列 W36Q9，80,039 成功站；`classify.py` 口径，排除重定向跳）**：论文口径 full **15.9%**；
   运营者口径 full **40.2%**；partial 站中 **81.9%第一方资源已全
-  IPv6、纯被第三方拖累**。固定队列同口径：A-full 14.8% → C-full 39.2%，
-  第三方独拖 81.2% of partial——两个队列一致。
+  IPv6、纯被第三方拖累**。固定队列同口径：A-full 14.6% → C-full 38.5%，
+  第三方独拖 81.2% of partial；10 国轮 10.1% → 27.6%、84.4%——三轮一致（2026-09-16 重算）。
   拖累最多的 IPv4-only 第三方域：ad.doubleclick.net（6,002 站）、
   hagen.challenges.cloudflare.com（5,669）、cm.g.doubleclick.net、www.clarity.ms、
   match.adsrvr.org 等——广告竞价与追踪像素为主；覆盖 80% 依赖关系只需前 778 个域名。
-- **第三层（内容口径 B：剔除 ads/tracking）🟡 初值（VT 第 1 天，拖累主机覆盖 ~2/3）**：
-  新队列 A-full 15.9% → **B-full ≥ 19.4%**（+2,766 站），另 6,100 站（24.8% of partial）的阻塞者
-  仅剩 ads + uncategorized 混合、待分类补全后可能再升 → B 上界约 27%；固定队列同口径
-  14.8% → ≥18.2%。**关键洞察**：按拖累站数加权 ads_tracking 占 78.9%，但"只被广告拖累"的
-  partial 站仅 11–25%——大多数 partial 站的阻塞者是多源的（广告 + CDN/安全/其他各一两个），
-  所以 B 口径远低于 C 口径（41.1%）。
-- **"谁拖了后腿"初表（两队列合并，按拖累站数加权）**：ads_tracking 78.9%、uncategorized 11.2%、
-  other 3.4%、cdn_hosting 3.0%、security 1.6%（Cloudflare 挑战页）、social 1.0%、analytics 0.3%。
-  来源：VT-FQDN 仅 509 主机、VT-eTLD+1 4,072、EasyList 3,834、curated 944、无 5,103
-  → **VT 单独覆盖率约 1/3**，原论文若仅用 VT 应有相当比例 uncategorized（引用前核对其原文）。
+- **第三层（内容口径 B：剔除 ads/tracking）✅ 终值（2026-09-16，VT 全覆盖 229,216 主机 + 兜底链）**：
+  `classify.py` 新增 `class_dns_content`（下界：uncategorized 阻塞者按内容算）/ `_upper`（上界：也剔除
+  uncategorized）。固定队列 A-full 14.6% → **B 18.5%**（上界 21.2%）→ C 38.5%；新队列 15.7 → **19.7**
+  （22.7）→ 40.2；10 国轮 10.1 → **12.8**（15.2）→ 27.6。三轮 B/A 都是 **1.26×**，C/A 2.6–2.7×。
+  **关键洞察**：按拖累站数加权 ads_tracking 占 78%，但"只被广告拖累"的 partial 站只有 **13%**
+  （上界 22–25%）——大多数 partial 站的阻塞者是多源的（广告 + CDN/安全/其他各一两个），所以
+  B 口径远低于 C 口径。分国家（10 国轮）：只被广告拖的 partial 印度 23.7% / 中国 22.8% / 韩国 16.0%
+  vs 欧美 8–11%；俄/韩/中的阻塞者 uncategorized 占 35/22/23%（本土广告技术栈 VT/EasyList 覆盖差，
+  B 下界对这三国偏保守）。
+- **"谁拖了后腿"表（三轮合并：两 Tranco 队列 + 10 国轮，229,216 第三方主机，VT 覆盖 94.5% @2026-09-15；
+  按拖累站数加权，905,306 主机×站对）**：ads_tracking **78.2%**、uncategorized 7.9%、other 4.8%、
+  cdn_hosting 4.0%、security 1.7%（Cloudflare 挑战页、hCaptcha）、social 1.7%、media_fonts 0.7%、analytics 0.6%、
+  search_portal 0.4%。判类来源（同口径加权）：EasyList **55.0%**、VT-eTLD+1 21.8%、VT-FQDN 5.3%、
+  curated 8.8%、主机名 token 1.3%、无 7.9%
+  → **VT 自身只给出 27% 拖累对的具体类别**（cookie-sync / RTB / 像素主机基本无标签），原论文若仅用 VT
+  应有相当比例 uncategorized（引用前核对其原文）。分轮表（含 VT-only 口径、重击主机数、top-50 主机）：
+  `results/dependencies/report.md`（`dependency_report.py`）。
 - **数据**：`classify.py` 新增 `class_dns_fp`/`class_reach_fp` 列与汇总列 `fp_full`/`third_party_only_partial`。
 
-### A10. 🟡 partial 的严重程度：约 2/3 是"功能性"阻塞，安全闸门与 CDN 是主因
+### A10. ✅ partial 的严重程度：约 70% 是"功能性"阻塞，安全闸门与 CDN 是主因
 
 - **主张**：原论文的 partial 是扁平的；按"阻塞主机的资源类型 × 服务分类"可分出
   **functional**（script/xhr/fetch/stylesheet/document 类阻塞者且非 ads/analytics → IPv6-only
   客户端下功能会坏）、**decorative**（阻塞者全是广告/统计或仅图片/像素/字体）、
   **unknown**（功能类阻塞者只剩 uncategorized）。
-- **证据（两队列一致）**：新队列 partial 24,606 = functional **63.9%** / decorative 19.4% /
-  unknown 16.7%；固定队列 64.6 / 19.0 / 16.4。functional partial 占成功站的 **19.6%**。
-- **功能性阻塞者的类别**（新队列 15,719 站，站可多类）：security **36.1%**、other 29.3%、
+- **证据（三轮一致；2026-09-16 VT 全覆盖后终值）**：新队列 partial 24,849 = functional **69.9%** /
+  decorative 20.7% / unknown 9.3%；固定队列 70.8 / 20.3 / 8.9；10 国轮 68.8 / 20.2 / 11.1。functional
+  partial 占成功站的 **21.0%**（固定 20.8%，10 国轮 14.2%）。分类补全把 unknown 从 ~16% 压到 ~9%，
+  多数归入 functional（初值 64%）。
+- **功能性阻塞者的类别**（新队列 15,719 站，站可多类；VT 第 1 天初值，未随全覆盖重算）：security **36.1%**、other 29.3%、
   cdn_hosting 28.3%、first_party 子域 24.7%、social 14.3%。
 - **最大单点：Cloudflare 挑战脚本主机 `hagen.challenges.cloudflare.com` 只有 A 记录**
   （8.8.8.8/1.1.1.1 均 NoAnswer；入口 `challenges.cloudflare.com` 与 www/cdnjs 均为双栈）→
@@ -181,6 +190,121 @@
   敏感性下界（把 social 归入 decorative 后 functional 约降 5–8pp）。
 - **数据**：`classify.py --dep-categories`（`partial_kind`、`n_blockers_functional` 列，
   汇总列 `partial_functional/decorative/unknown`）。
+
+### A11. 🟡 依赖类别的 IPv6 就绪度差一倍：广告/追踪依赖 AAAA 率 40–44%，其余类别 57–93%；本土广告生态各国不同
+
+- **主张**：partial 的根因是广告技术栈——不是"第三方"整体落后。按类别看全部第三方依赖
+  （不限 partial 站，主机×站对）的 AAAA 率：ads_tracking **40–44%**，security 57%（Cloudflare
+  挑战主机拖累），other 55–59%，social 69–73%，cdn_hosting 79–80%，media/fonts 85–89%，
+  analytics 87–93%——三轮一致。依赖层面的 AAAA-but-unreachable ≤0.2%（从日本测）。
+- **本土拖累主机**（10 国轮，各国 partial 站阻塞者 top-3）：欧美印一律 ad.doubleclick.net /
+  Cloudflare 挑战 / clarity.ms；俄罗斯 = top-fwz1.mail.ru、counter.yadro.ru、vk.com（全球广告栈
+  缺席，本土栈 IPv4-only）；日本 #2 = s.yimg.jp（Yahoo! JAPAN）；中国 #1 = hm.baidu.com（百度统计）；
+  韩国 #3 = tags.crwdcntrl.net。→ "谁拖后腿"有明显的国别结构，可与用户侧采用率对照。
+- **原论文 Fig. 9 对照**：他们 396 个重击域（span ≥100 站）ads ≈44%；我们 534/515/366 个重击主机
+  ads 占 **81–84%**。差异来源之一是分类源：只认 VT 标签时我们 73% 阻塞对 uncategorized（C10），
+  他们的 VT 结果可能经过人工补标或当年 VT 覆盖不同——引用时说明口径。
+- **数据**：`code/analysis/dependency_report.py` → `results/dependencies/report.md`（三张表 + CSV）。
+
+### A12. ✅ 东亚的 IPv6 是「进口」的：韩国有 AAAA 的头部站 87% 在 Cloudflare 上，本土托管 IPv6 率 3%
+
+- **主张**：国家级 IPv6 采用率是两种东西的混合——本土托管商/运营者的原生部署，和把站点前置到
+  Cloudflare 等美系 CDN 后"顺带"获得的 IPv6。分开看，各国的图景完全不同；这也解释了为什么
+  用户侧 IPv6 很高的日本（APNIC ~50%）网站侧只有 15%。
+- **证据（10 国轮，按首页 A 记录是否落在 Cloudflare 公布网段；`results/structure/.../report.md` §1–2）**：
+
+  | 国家 | CF 前置 | CF 站 AAAA | **非 CF 站 AAAA** | AAAA 站中非 CF 占比 | 非 CF 的 IPv6 提供者（/32） |
+  |---|---|---|---|---|---|
+  | Korea | 19.2% | 87.9% | **3.0%** | 12.7% | — |
+  | Japan | 8.7% | 79.8% | **8.8%** | 53.7% | CloudFront 25%、Shopify 6%、Akamai 6% |
+  | Russia | 3.2% | 94.1% | **3.9%** | 55.9% | Reg.ru 13%、Timeweb 10%、Masterhost、Selectel |
+  | China | 11.5% | 90.6% | **26.3%** | 69.0% | CERNET/CERNET2 9%、中国移动、电信 240e |
+  | Germany | 20.1% | 88.5% | 28.0% | 55.8% | Hetzner 10% |
+  | France | 26.0% | 88.9% | 20.5% | 39.6% | OVH 8% |
+  | Italy | 21.8% | 90.0% | 17.8% | 41.6% | Aruba 8.5% |
+  | UK | 33.2% | 88.4% | 23.1% | 34.5% | Shopify 11.5%、Microsoft 4% |
+  | India | 25.6% | 92.6% | 22.5% | 41.4% | CloudFront 14%、Hostinger 10% |
+
+  韩国 AAAA 站里 2606:4700::/32（Cloudflare）占 **87.2%**，top-5 前缀覆盖 96%；中国是唯一一个
+  本土网络（教育网、三大运营商）贡献 IPv6 的国家（政策驱动）；欧洲本土托管商（Hetzner/OVH/Aruba）
+  自己上了 IPv6。Tranco 全球榜：CF 前置 34.8%，AAAA 站 65.9% 在 Cloudflare。
+- **含义**：论文里应并报「原生 IPv6 率」（非 CF 站）——它才反映一国托管产业的状态；
+  同时，一国网站的 IPv6 依赖单一美国公司是脆弱性。前缀归属经 RDAP 核对（脚本 `PREFIX_OWNERS`）。
+- **数据**：`code/analysis/structure_report.py` §1–2 → `results/structure/<run>/cloudflare_by_country.csv`、`prefix_top.csv`。
+
+### A13. ✅ 「full」结构上是小站现象：依赖 >20 个主机的站 full 率 0.3%，>50 个为 0
+
+- **主张**：原论文的 full/partial 二分法在很大程度上测的是**页面复杂度**而不是运营者意愿——
+  full 的概率随依赖数指数下降。这是对原论文分类法的方法论批评，也是三层口径（A9）的理论依据。
+- **证据（10 国轮 §4；Tranco 新队列同型）**：full 站依赖主机数中位数 **2**，partial 17，ipv4_only 11。
+  按依赖数分档的 full 率：1 主机 24.6%（= AAAA 率）、2–5 个 19.1%、6–10 个 10.5%、11–20 个 **4.3%**、
+  21–50 个 **0.3%**、51+ **0.0%**——而各档首页 AAAA 率基本平（25–42%）。Tranco：11–20 个 6.9%、
+  21–50 个 0.5%、51+ 0.0%。
+- **含义**：可建模 P(full | n) ≈ p_home × p_3p^n；国家间 full 率差异一部分只是页面依赖数差异
+  （日本 partial 站依赖中位数 27，中国 7）。**首页+5 内链**协议进一步放大：home-full 站被内链拉成
+  partial 的比例日本 **23.5%**（依赖数十国最高）、德法意英 15–16%、韩国 6%（§5）。
+- **数据**：`results/structure/<run>/deps_vs_class.csv`、`home_vs_links.csv`。
+
+### A14. ✅ 反事实：Cloudflare 一个 A-only 主机名压住了全球榜 5,243 个站——修它一个，full 15.7% → 22.0%
+
+- **主张**：把"谁拖后腿"做成可操作的排序：对每个 partial 站取阻塞集合（无 AAAA 的主机，含第一方
+  子域），贪心地逐个"修复"能让最多站立刻升 full 的主机。结果极度头部集中。
+- **证据（§10）**：Tranco 新队列修复 `hagen.challenges.cloudflare.com` 一个主机 → **5,243 站升 full**
+  （full 15.7% → **22.0%**，相对 +40%）；再加 ad.doubleclick.net 只多 296 站；修 100 个主机累计 25.0%。
+  10 国轮：修 1 个 → 10.1% → 13.4%；英国 9.1% → **17.4%**、法国 11.0 → 15.9、德国 11.3 → 15.4、
+  美国 10.5 → 14.9；中国第 2 个是 hm.baidu.com、俄罗斯是 counter.yadro.ru / top-fwz1.mail.ru。
+  partial 站里 **30–35% 只有 1 个阻塞者**（中位数 3–4 个），所以单点修复效果大；剩下 40% 有 ≥6 个
+  阻塞者，怎么修都升不了。
+- **含义**：Cloudflare 自家 bot 闸门的 IPv6 缺口是当前全球网站 IPv6-full 率的最大单一瓶颈，
+  站长无法自行修复（A10 已指出主机本身只有 A 记录，入口 challenges.cloudflare.com 双栈）。
+  可作为论文的"actionable finding"并通知 Cloudflare。
+- **数据**：`results/structure/<run>/counterfactual_greedy.csv`（全体 top-100 + 各国 top-10）。
+
+### A15. ✅ 公共部门是各国 IPv6 的领头者或落后者，取决于有无强制令（结构化二级域，零成本分类）
+
+- **主张**：日韩中英印的域名注册体系本身编码组织类型（co/or/ac/go…），按此分组比 flags 更细。
+- **证据（§6）**：中国 gov.cn AAAA **67.4%** / A-full 41.8%、edu.cn 51.8% / 38.2%（2017 行动计划 + 2021
+  部署通知，政府/教育先行）；日本 go.jp 31.2% 是日本最高类别（co.jp 14.9%）；英国 gov.uk 23.2%、
+  nhs.uk **14.4%** 低于 co.uk 48.4%；印度 gov.in **10.4%**（NIC 托管）低于扁平域 45.8%；韩国 go.kr
+  **0.5%**、ac.kr 0.6%、or.kr 1.9%、co.kr 7.3%——韩国的 31.7% 几乎全部来自 .com 类扁平域名
+  （= Cloudflare，见 A12）。
+- **含义**：与政策文献对照（美 OMB M-21-07、中 2017/2021、印 DoT 2010 路线图、韩日无网站侧强制）；
+  美国政府站 56.1% AAAA 可用 NIST USGv6 监测做外部校验。
+- **数据**：`results/structure/<run>/org_type_by_sld.csv`。
+
+### A16. 🟡 本土第三方生态决定各国 partial 的"国籍"：hm.baidu.com 无 AAAA 拖住 27% 的中国站
+
+- **证据（§9）**：Google Tag Manager 嵌入率日本 78%、美英 60%、韩国 54%、德国 40%，全部双栈；
+  中国 top-1 是 hm.baidu.com（26.9%，**无 AAAA**），俄罗斯 mc.yandex.ru 70.8%（有 AAAA）但 top-fwz1.mail.ru
+  28.7%（无）。第三方 TLD：俄罗斯 .ru 35.6% 与 .com 持平，其余国家 .com 54–70%、本土 ccTLD ≤15%。
+  集中度：印度 35 个主机覆盖 50% 依赖对，中国要 203 个、覆盖 80% 要 2,915 个（碎片化）。
+- **注意**：从日本测得的 www.google.co.jp 是 vantage 产物（Google 按出口地重定向）；本地轮会变。
+- **数据**：`results/structure/<run>/third_party_top.csv`、`third_party_concentration.csv`。
+
+### A17. ✅ 中国 AAAA 不可达集中在中国移动：2409:8c6a::/32 上 52 站 33 站从日本连不通
+
+- **证据（§3）**：中国 251 个 AAAA-but-unreachable 站按 /32：中国移动 33/52（63%）、电信 240e 各段
+  约 50–85%、CERNET 19/149（13%）、CERNET2 14/130（11%）；IPv4 侧 117.187.0.0/16（移动）27 站。
+  其他国家：俄罗斯 Timeweb **25/69**、Reg.ru 9/87；德国 Hetzner 14/413；Tranco 全球 Hetzner 23/331。
+- **含义**：不可达不是随机的，是特定运营商/托管商的 IPv6 路径问题（从日本视角）；本地轮的对照
+  能区分"路由不通"与"服务未开"。
+- **数据**：`results/structure/<run>/unreachable_by_prefix.csv`。
+
+### A18. ✅ 「成功」加载中的软失败：中国 39% 的成功站主文档非 2xx，美英 20% 为 4xx（云 VPS 被 bot 防护拦）
+
+- **证据（§7）**：主文档状态码——中国 4xx 16.9% + 5xx 2.6% + 无状态码 19.4%；美国 4xx 21.1%、英国 20.1%；
+  德日印俄 9–12%。Tranco 全球 4xx 20.5%。http-only 入口：中国 8.1%，其余 ≤2.5%。
+- **含义**：这些站计入分母，其依赖集合是错误页/挑战页的依赖（往往更少 → 偏向 full）。论文需报告
+  按 2xx 过滤的敏感性；也是"云上爬 vs 住宅网爬"偏差（Zeber WWW'20、Jueckstock WWW'21）的证据，
+  与合作者住宅复核（4.7% 站仅住宅可达）合成一节。
+- **数据**：`results/structure/<run>/soft_failures.csv`。
+
+### A19. 🟡 DNS 运营习惯：美英 13% 的站 www 有 AAAA 而 apex 无；韩国 5.8% 的站重定向到 .com
+
+- **证据（§8）**：apex 无 AAAA 但落地主机有：美国 13.0%、英国 13.1%、中国 11.5%、德法意 7–8%、
+  俄罗斯 0.3%——apex 不能 CNAME 到 CDN 的老问题（HTTPS/SVCB 记录要解决的，Zirngibl IMC'23）。
+  跨 eTLD+1 重定向：韩国 5.8%（335 站落到 .com，AAAA 61% vs 同域 17%）、美国 5.5%、Tranco 9.4%。
+- **数据**：`results/structure/<run>/redirects_apex.csv`。
 
 ## B. 原论文的边界（公允表述 = 我们的扩展空间）
 
@@ -236,7 +360,7 @@ Happy Eyeballs 协议相关资源选择而可能误分类。
 | C7 | 转移每月速率基线：full→partial ~2.3–3.8%/月，partial→full ~1.3–1.4%/月，v4only 流出 ~0.8%/月（原论文内部与跨爬虫一致） | A8 |
 | C8 | **跨轮可重复性（3 天间隔，67,709 重叠站）：总一致率 98.8%**，full 保持 96.2%、partial 98.1%、v4only 99.5%、fail 98.9% → A8 的月度转移（full 保持 84.6%/3 个月）主要是真实漂移而非测量噪声 | `results/cohort_compare/report.md` §2 |
 | C9 | **原论文爬虫协议台账（作者 2026-09-03 回信 + tmautils-core 源码）**：入口 URL = **`http://{site}`** 跟随重定向（我们 = `https://`）；OpenWPM `BrowseCommand(num_links=5, sleep=3)`，整个序列 timeout 30s，`bot_mitigation=True`，10 浏览器；内链 = 同 **hostname** 随机点击（我们 = 同 eTLD+1 确定性抽样）；非网络错误的失败站每 chunk 重试至多 3 次；DNS 取自浏览器 `dns_instrument`（我们 = 固定 8.8.8.8）。名单 = `tranco` 包 top-100k 默认榜。**http-only 影响量化**：我们判为失败的站里 443 不通但 http:// 有响应的有 1,264（固定队列）/ 1,399（新队列），另 tls_error 525/664 → 约 1.3–1.4% 的站按判定数据估计因入口协议差异被计为失败；**实际 http 补测捞回固定队列 2,772 站（失败站的 13.4%）**，损耗 20.8% → **18.0%**（原论文 2025-07 为 18.2%，入口对齐后损耗率亦对齐），AAAA 44.0 / full 14.6 / partial 29.4；其余差异经 C7/C8 验证不改变结论 | `verify_failures` 交叉表；作者邮件 |
-| C10 | 原论文的依赖分类用 **VirusTotal 域名分类**（作者邮件；论文 §4.3 Fig. 9）——**但只对 396 个 span ≥ 100 站的"重击"IPv4-only 域名分类**（ads ≈175、information technology ≈70、trackers/CDN/analytics 各 ≈25），不是全量；我们对全部第三方主机分类是扩展。学术 API 已获批（2026-09-03，20,000/天）。**VT 分类挂在 FQDN 上**：`ad.doubleclick.net` 有标签而 `doubleclick.net`/`google-analytics.com`/`cloudflare.com` 为空 → 必须按 FQDN 查、空则回退 eTLD+1；厂商标签不统一（ads / advertisements / technology）→ `categorize_deps.py` 的 CLASS_RULES 按优先级归一化（泛化标签不投票）。**VT 对广告竞价/追踪像素主机覆盖不足**（top-30 拖累域 20 个无标签：match.adsrvr.org、pixel.rubiconproject.com、px4.ads.linkedin.com…）→ 兜底链 VT 具体类 > CURATED 基建表 > EasyList/EasyPrivacy（2026-09-03 快照）> VT other；`source` 列可分离出 VT-only 口径对齐原论文 | `code/analysis/categorize_deps.py`；`data/external/easylist-20260903/SOURCE.md` |
+| C10 | 原论文的依赖分类用 **VirusTotal 域名分类**（作者邮件；论文 §4.3 Fig. 9）——**但只对 396 个 span ≥ 100 站的"重击"IPv4-only 域名分类**（ads ≈175、information technology ≈70、trackers/CDN/analytics 各 ≈25），不是全量；我们对全部第三方主机分类是扩展。学术 API 已获批（2026-09-03，20,000/天）。**VT 分类挂在 FQDN 上**：`ad.doubleclick.net` 有标签而 `doubleclick.net`/`google-analytics.com`/`cloudflare.com` 为空 → 必须按 FQDN 查、空则回退 eTLD+1；厂商标签不统一（ads / advertisements / technology）→ `categorize_deps.py` 的 CLASS_RULES 按优先级归一化（泛化标签不投票）。**VT 对广告竞价/追踪像素主机覆盖不足**（top-30 拖累域 20 个无标签：match.adsrvr.org、pixel.rubiconproject.com、px4.ads.linkedin.com…）→ 兜底链 VT 具体类 > CURATED 基建表 > EasyList/EasyPrivacy（2026-09-03 快照）> 主机名 token > VT other；`source` 列可分离出 VT-only 口径对齐原论文。**2026-09-15 兜底链扩展**：主机名 token（`HOST_TOKENS`：sync/csync/cm/ssp/dsp/rtb/pixel/track…，eTLD+1 左侧标签整词匹配，source=hosttoken）+ 高拖累人工核对（klaviyo/inmobi/vimeo/disqus/parsely/hCaptcha 等 45 项入 CURATED）→ 加权 uncategorized 13.7% → 7.9%；覆盖 216,527/229,216 主机（94.5%），每日循环 `scripts/vt_daily_loop.sh`（等 00:00 UTC 配额重置自动续跑）；**✅ 2026-09-16 全覆盖 229,216 主机**（12 天，~228k 次查询）；VT-only 口径下 73% 阻塞对 uncategorized；重击主机（span ≥100）534/515/366 个 vs 原论文 396 | `code/analysis/categorize_deps.py`；`data/external/easylist-20260903/SOURCE.md` |
 | C11 | **www. 入口回退（CrUX 数据集）**：apex ERR_NAME_NOT_RESOLVED → 试 `www.`；10 国轮 10,824 失败站中 3,770（34.8%）由此恢复；成功站中 www 入口占比 JP 17.7% / CN 19.9% / KR 2.7% / 欧美 ≤2.8%。Tranco 复现轮不回退（同原论文口径）。**敏感性（隔离目录，http 入口 + www 回退）**：固定队列原论文口径的 17,994 个失败站中 **2,421（13.5%，= 全榜 2.4%）用 `www.` 可打开**，这些站 AAAA 36.3% / full 22.3%（full 率高于全体：多为单主机小站）；新队列 17,113 失败站中 **2,849（16.6%，全榜 2.8%）**可打开，AAAA 34.1% / full 20.6% → 原论文 eTLD+1 入口口径把约 2.4% 可达网站计为 loading failure（两队列一致）。**用他们自己的数据交叉验证**：固定队列 www 恢复的 2,421 站中 2,190（90%）在原论文三轮里也全部失败，2024-11 的 failure_reason 为 `dnsNotFound` 2,144 站——即这些站在原论文中同样被计为 loading failure；作者代码（tmautils-core）入口固定为 `http://{eTLD+1}`，无 www 回退。**对论文标题数字的影响（重算，用我们 2026 分类作这些站的代理）**：2025-07 轮加回 2,273 个 www 可恢复站 → 损耗 18.2% → **15.9%**，AAAA 42.4 → 42.2%，full 12.6 → **12.8%**，partial 29.8 → 29.4%——损耗率被高估 2.3pp，采用率数字仅 ±0.4pp，结论不变 | `results/*_wwwfallback/summary_by_country.csv` |
 | C5 | 入口协议注记：apex 无 A 记录的域名（japanpost.jp 等）按原论文口径原样访问计 loading-failure；pilot 中 6/200 | pilot failures.csv |
 

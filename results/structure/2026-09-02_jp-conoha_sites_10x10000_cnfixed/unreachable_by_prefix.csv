@@ -1,0 +1,51 @@
+country,prefix,owner,unreachable,aaaa_sites
+China,2409:8c6a::/32,China Mobile,33,52
+China,2001:250::/32,CERNET (CN),19,149
+China,2001:da8::/32,CERNET2 (CN),14,130
+China,240e:604::/32,China Telecom,6,11
+China,240e:66b::/32,China Telecom,6,7
+China,240e:95e::/32,China Telecom,5,9
+China,240e:644::/32,China Telecom,5,5
+China,240e:6b1::/32,China Telecom,4,7
+China,::/32,,4,4
+China,240e:6a0::/32,,4,14
+Germany,2a01:4f8::/32,Hetzner (DE),14,413
+Germany,2001:4c80::/32,,3,4
+Germany,2001:638::/32,,3,29
+Germany,2a01:238::/32,,2,36
+Germany,2a05:d014::/32,,2,33
+Germany,2a02:100e::/32,,2,2
+Germany,2a00:f48::/32,,1,29
+Germany,2a0a:51c0::/32,,1,2
+Germany,fe80::/32,,1,1
+Germany,2001:1640::/32,,1,2
+India,2001:4408::/32,,4,6
+India,2406:da1a::/32,,4,42
+India,2400:3b00::/32,,3,4
+India,2404:4100::/32,,2,6
+India,2405:8a00::/32,,1,1
+India,2404:a800::/32,,1,1
+India,2607:5300::/32,,1,1
+India,2407:3640::/32,,1,1
+India,2401:8800::/32,,1,1
+India,2406:da18::/32,,1,4
+Italy,2a00:6d40::/32,Aruba (IT),7,283
+Italy,2a01:4f8::/32,Hetzner (DE),4,44
+Italy,2001:41d0::/32,OVH (FR),2,66
+Italy,2a05:d018::/32,,2,5
+Italy,fe80::/32,,1,1
+Italy,::/32,,1,1
+Italy,2a02:420::/32,,1,1
+Italy,2001:470::/32,,1,1
+Italy,2a00:7c80::/32,,1,1
+Italy,2a02:c206::/32,,1,1
+Russia,2a03:6f00::/32,Timeweb (RU),25,69
+Russia,2a00:f940::/32,Reg.ru (RU),9,87
+Russia,2a03:6f01::/32,,4,5
+Russia,2a00:ab00::/32,Selectel (RU),3,16
+Russia,2a05:93c4::/32,,3,3
+Russia,2a01:230::/32,,2,7
+Russia,2a01:4f8::/32,Hetzner (DE),2,8
+Russia,fe80::/32,,2,2
+Russia,2a02:2c::/32,,1,1
+Russia,2a01:5560::/32,,1,2

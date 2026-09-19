@@ -1,0 +1,81 @@
+country,prefix,owner,sites,share_of_aaaa_sites
+Japan,2606:4700::/32,Cloudflare,687,0.4614
+Japan,2600:9000::/32,Amazon CloudFront,372,0.2498
+Japan,2620:127::/32,Shopify,91,0.0611
+Japan,2600:140b::/32,Akamai,88,0.0591
+Japan,2a04:4e42::/32,Fastly,25,0.0168
+Japan,2406:8c00::/32,,24,0.0161
+Japan,2406:da14::/32,,23,0.0154
+Japan,2603:1061::/32,Microsoft,18,0.0121
+China,2606:4700::/32,Cloudflare,934,0.3076
+China,2001:250::/32,CERNET (CN),150,0.0494
+China,2001:da8::/32,CERNET2 (CN),131,0.0431
+China,2600:140b::/32,Akamai,69,0.0227
+China,2409:8c6a::/32,China Mobile,57,0.0188
+China,240e:c3::/32,,56,0.0184
+China,240d:c010::/32,"Alibaba Cloud (SG, Aceville)",53,0.0175
+China,2607:3f40::/32,"Alibaba Cloud (US, Meteverse)",49,0.0161
+Korea,2606:4700::/32,Cloudflare,1669,0.8725
+Korea,2600:9000::/32,Amazon CloudFront,96,0.0502
+Korea,2600:140b::/32,Akamai,30,0.0157
+Korea,2400:52e0::/32,Bunny CDN,24,0.0125
+Korea,2001:67c::/32,,17,0.0089
+Korea,2a02:4780::/32,Hostinger,13,0.0068
+Korea,2001:4860::/32,,12,0.0063
+Korea,2603:1061::/32,Microsoft,10,0.0052
+USA,2606:4700::/32,Cloudflare,2136,0.5606
+USA,2620:127::/32,Shopify,292,0.0766
+USA,2600:9000::/32,Amazon CloudFront,256,0.0672
+USA,2600:140b::/32,Akamai,244,0.064
+USA,2620:cb::/32,Webflow,162,0.0425
+USA,2620:12a::/32,,153,0.0402
+USA,2603:1061::/32,Microsoft,132,0.0346
+USA,2606:2c40::/32,,108,0.0283
+Germany,2606:4700::/32,Cloudflare,1729,0.4302
+Germany,2a01:4f8::/32,Hetzner (DE),413,0.1028
+Germany,2620:127::/32,Shopify,347,0.0863
+Germany,2600:9000::/32,Amazon CloudFront,233,0.058
+Germany,2600:140b::/32,Akamai,170,0.0423
+Germany,2001:8d8::/32,,95,0.0236
+Germany,2603:1061::/32,Microsoft,51,0.0127
+Germany,2a06:98c1::/32,,50,0.0124
+India,2606:4700::/32,Cloudflare,2355,0.5845
+India,2600:9000::/32,Amazon CloudFront,553,0.1373
+India,2a02:4780::/32,Hostinger,388,0.0963
+India,2620:127::/32,Shopify,256,0.0635
+India,2600:140b::/32,Akamai,158,0.0392
+India,2404:6800::/32,Google,50,0.0124
+India,2406:da1a::/32,,42,0.0104
+India,2620:cb::/32,Webflow,29,0.0072
+France,2606:4700::/32,Cloudflare,2247,0.5873
+France,2620:127::/32,Shopify,345,0.0902
+France,2001:41d0::/32,OVH (FR),297,0.0776
+France,2600:140b::/32,Akamai,145,0.0379
+France,2600:9000::/32,Amazon CloudFront,132,0.0345
+France,2001:1600::/32,,69,0.018
+France,2a06:98c1::/32,,65,0.017
+France,2620:cb::/32,Webflow,55,0.0144
+Italy,2606:4700::/32,Cloudflare,1928,0.5754
+Italy,2620:127::/32,Shopify,367,0.1095
+Italy,2a00:6d40::/32,Aruba (IT),284,0.0848
+Italy,2600:9000::/32,Amazon CloudFront,184,0.0549
+Italy,2600:140b::/32,Akamai,114,0.034
+Italy,2001:41d0::/32,OVH (FR),66,0.0197
+Italy,2603:1061::/32,Microsoft,49,0.0146
+Italy,2a01:4f8::/32,Hetzner (DE),44,0.0131
+UK,2606:4700::/32,Cloudflare,2897,0.6464
+UK,2620:127::/32,Shopify,515,0.1149
+UK,2600:9000::/32,Amazon CloudFront,248,0.0553
+UK,2603:1061::/32,Microsoft,182,0.0406
+UK,2600:140b::/32,Akamai,141,0.0315
+UK,2a04:4e42::/32,Fastly,84,0.0187
+UK,2620:cb::/32,Webflow,64,0.0143
+UK,2a06:98c1::/32,,42,0.0094
+Russia,2606:4700::/32,Cloudflare,301,0.4413
+Russia,2a00:f940::/32,Reg.ru (RU),89,0.1305
+Russia,2a03:6f00::/32,Timeweb (RU),71,0.1041
+Russia,2a00:15f8::/32,Masterhost (RU),25,0.0367
+Russia,2a00:ab00::/32,Selectel (RU),16,0.0235
+Russia,2a02:6b8::/32,,14,0.0205
+Russia,2a0a:2b42::/32,,10,0.0147
+Russia,2a09:c140::/32,,9,0.0132

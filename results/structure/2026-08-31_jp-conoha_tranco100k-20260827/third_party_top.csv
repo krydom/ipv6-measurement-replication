@@ -1,0 +1,11 @@
+country,host,sites,share,aaaa,class
+Tranco2026,www.googletagmanager.com,38251,0.4615,yes,analytics
+Tranco2026,fonts.gstatic.com,29377,0.3544,yes,media_fonts
+Tranco2026,www.google.com,26708,0.3222,yes,uncategorized
+Tranco2026,fonts.googleapis.com,26271,0.3169,yes,cdn_hosting
+Tranco2026,www.google-analytics.com,23050,0.2781,yes,ads_tracking
+Tranco2026,www.google.co.jp,20627,0.2489,yes,search_portal
+Tranco2026,stats.g.doubleclick.net,19413,0.2342,yes,ads_tracking
+Tranco2026,analytics.google.com,19412,0.2342,yes,ads_tracking
+Tranco2026,googleads.g.doubleclick.net,17809,0.2149,yes,ads_tracking
+Tranco2026,static.cloudflareinsights.com,14656,0.1768,yes,cdn_hosting

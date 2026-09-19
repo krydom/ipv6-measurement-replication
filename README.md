@@ -26,7 +26,7 @@ Heidemann）的 full/partial/unavailable 分类方法，并做三个扩展：
 ├── code/
 │   ├── dataset/       目标数据集构建流水线（A 线交接，存档）
 │   ├── measurement/   测量端：measure.py 引擎、递补计划、Tranco 清单生成、说明页
-│   ├── analysis/      分析端：classify 三层口径、纵向/队列对照、VT 依赖分类、原论文校验
+│   ├── analysis/      分析端：classify 三层口径、纵向/队列对照、VT 依赖分类、结构分析/反事实、原论文校验
 │   └── common/        共用：dataset_rules.py（数据集行级规则，统一入口）
 ├── data/
 │   ├── raw/           测量原始输出 YYYY-MM-DD_<vantage>_<target-set>/ + meta.json（不入库）
@@ -69,6 +69,10 @@ Python 3.10+；测量端 `playwright + dnspython + tldextract`（setup 脚本自
 - [x] Tranco 新队列轮（W36Q9）— http 对齐后 full 15.7% / AAAA 45.6%；3 天可重复性 98.8%；www 敏感性 ✅（两队列 eTLD+1 入口漏 ~2.4%）；
       新晋站比跌出站更 IPv6 化（换血推高整体水平）；判定阶梯 ✅（新榜 dead 仅 238，no_address 12.9k = Tranco 固有）
 - [x] 我们的 10 国全量 — **日本轮 ✅ 2026-09-06 正式版**（递补/http/www 回退/判定阶梯；AAAA UK 44.8% … JP 15.0% / RU 6.8%；full IN 19.1% 最高；中国 AAAA 不可达 339；政府强制令可见）
+- [x] 依赖分类（VirusTotal 学术 API + EasyList/curated/token 兜底）✅ 2026-09-16 — 229k 第三方主机全覆盖；B 口径 full 固定 18.5 / 新 19.7 / 10 国 12.8%（= A 的 1.26×）；
+      partial 约 70% 功能性；广告依赖 AAAA 率 40–44% vs 其他类别 57–93%；本土拖累主机各国不同（`results/dependencies/report.md`）
+- [x] 结构分析 ✅ 2026-09-19 — 「代理式 IPv6」（韩国 AAAA 站 87% 在 Cloudflare，本土托管 3%）、full 率随依赖数指数下降、
+      反事实修复排序（Cloudflare 挑战主机一个 = Tranco full 15.7→22.0%）、组织类型 × IPv6、不可达前缀聚类、软失败（`results/structure/`，findings A12–A19）
 - [ ] 各国本地轮（中国 = 本人境内；其余 8 国出口待定）
 - [x] 纵向分析（`longitudinal.py`：四点轨迹、平衡面板转移矩阵、噪声基线、死亡归类、流失偏差）
 - [ ] 比较分析与论文撰写

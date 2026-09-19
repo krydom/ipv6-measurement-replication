@@ -106,10 +106,14 @@ Tranco top-100k 域名 + DNS 解析结果，三次快照（2024-11-15 / 2025-04-
   对数十万第三方域不够用）→ 对全部唯一 resource_domain 做分类；申请不下来则回退
   EasyList/EasyPrivacy + 自建映射，论文中说明口径不同。→ **学术 API 已获批（2026-09-03）**，
   key 在本机 `.env`（不入 Git）；`code/analysis/categorize_deps.py` 按 FQDN 查询 + eTLD+1 回退 +
-  归一化，缓存 `data/processed/vt_cache.jsonl`。引用义务：论文须致谢/引用 VirusTotal。
+  归一化，缓存 `data/processed/vt_cache.jsonl`；每日续跑 `scripts/vt_daily_loop.sh`（等 00:00 UTC 配额重置
+  自动跑一轮）；兜底链 VT 具体类 > CURATED > EasyList > 主机名 token > VT other（`source` 列可分离）；
+  **✅ 2026-09-16 全覆盖 229,216 主机**；依赖报告 `code/analysis/dependency_report.py` →
+  `results/dependencies/report.md`。引用义务：论文须致谢/引用 VirusTotal。
 - ~~"重要资源"的范围~~ → 已决策（2026-09-03）**三层口径并报**：A 论文口径（全部资源，主口径，
   保证可比）；B 内容口径（剔除 ads/tracking，待 VT/EasyList 标签）；C 运营者口径（仅第一方，
-  `class_dns_fp`）。findings A9：新队列 A 15.9% / C 41.1%，partial 的 82% 纯被第三方拖累。
+  `class_dns_fp`）。findings A9（2026-09-16 终值）：新队列 A 15.7 / B 19.7（上界 22.7）/ C 40.2%，10 国轮 10.1 / 12.8 / 27.6%；
+  partial 的 82–84% 纯被第三方拖累，只被广告拖的仅 13%。B 口径 = `classify.py` 的 `class_dns_content(_upper)` 列。
   另加 partial 严重程度维度（`partial_kind`：functional/decorative/unknown，资源类型×分类联合判定，
   findings A10：~64% functional，最大单点 Cloudflare 挑战主机无 AAAA）。
 - 本地 vantage（决策 2026-09-06）：中国 = 本人境内直接测（约 2026-09-20）；其余 8 国 = **云 VPS**
@@ -193,6 +197,12 @@ www. 回退 ✅（捞回 3,770）→ 递补 6,092 ✅（中国缺 406）→ http
 政府站：CN 67.5% AAAA / IN 损耗 33.6%；www 入口 JP 17.7% / CN 19.9%）；原始数据归档 Drive ｜
 合作者第二 vantage 复核 ✅ 固定队列（2026-09-04，一致率 97.0%，findings A7）｜
 **Tranco 双队列定稿 ✅ 2026-09-07**（http 入口补测 + www 敏感性 C11 + 判定阶梯复跑；固定 loss 18.0% / AAAA 44.0 / full 14.6；新 17.1 / 45.6 / 15.7）｜
-下一步：各国本地轮（VPS，`docs/local-vantages.md`；中国 ~9/20）；VT 分类续跑；依赖分类三张表 ｜
+**依赖分类 ✅ 2026-09-16**（VT 全覆盖 229k 主机；B-full 固定 18.5 / 新 19.7 / 10 国 12.8%；functional partial ~70%；
+广告依赖 AAAA 率仅 40–44% vs 其他类别 57–93%；本土拖累主机 RU mail.ru/yadro、JP s.yimg.jp、CN hm.baidu.com；
+`results/dependencies/report.md`）｜
+**结构分析 ✅ 2026-09-19**（`structure_report.py` → `results/structure/`，findings A12–A19：韩国 AAAA 站 87% 在 Cloudflare、
+本土托管 IPv6 3%；full 率随依赖数指数下降（>20 主机 0.3%）；反事实——修 Cloudflare 挑战主机一个，Tranco full 15.7→22.0%；
+组织类型：CN gov 67% / KR gov 0.5%；中国不可达集中在中国移动；成功站里中国 39% 非 2xx）｜
+下一步：各国本地轮（VPS，`docs/local-vantages.md`；中国 ~9/20）；导师要求文献锚定的深挖（候选见 roadmap §四.3）｜
 作者已于 2026-09-03 回信（VirusTotal + 爬虫源码，见 `docs/correspondence.md`），我方已回复并追问 VT 细节 ｜
 **路线图：`docs/roadmap.md`**。

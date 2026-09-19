@@ -1,0 +1,11 @@
+country,prefix,owner,unreachable,aaaa_sites
+Tranco2026,2a01:4f8::/32,Hetzner (DE),23,331
+Tranco2026,::/32,,7,16
+Tranco2026,2001:470::/32,,6,23
+Tranco2026,2001:67c::/32,,6,93
+Tranco2026,2600:1900::/32,,6,26
+Tranco2026,2407:9e00::/32,,6,6
+Tranco2026,fe80::/32,,6,6
+Tranco2026,2001:41d0::/32,OVH (FR),5,134
+Tranco2026,2001:ee0::/32,,3,10
+Tranco2026,2001:12f0::/32,,3,7
