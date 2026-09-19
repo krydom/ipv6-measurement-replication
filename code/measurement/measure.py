@@ -388,7 +388,7 @@ async def main():
                     help="apex 无地址记录时改试 www.{domain}（CrUX 数据集用；Tranco 复现轮不用）")
     ap.add_argument("--ipv6-only", action="store_true",
                     help="IPv6-only 客户端实验：要求本进程的 IPv4 出口已被阻断（scripts/setup_ipv6only.sh，"
-                         "以 `sg v6only -c ...` 运行），启动时自检；resolver 未指定时改用 2001:4860:4860::8888")
+                         "以 `sudo -n -g v6only ...` 运行），启动时自检；resolver 未指定时改用 2001:4860:4860::8888")
     ap.add_argument("--scheme", choices=["https", "http"], default="https",
                     help="入口 URL 协议。原论文（OpenWPM）用 http:// 入口并跟随重定向；"
                          "本项目默认 https://，对失败站用 --scheme http --redo-failures 补测以对齐")
@@ -430,7 +430,7 @@ async def main():
             sys.exit("--ipv6-only: vantage has no IPv6")
         if await detect_vantage_v4():
             sys.exit("--ipv6-only: IPv4 is still reachable from this process — "
-                     "run under `sg v6only -c '...'` after scripts/setup_ipv6only.sh")
+                     "run under `sudo -n -g v6only ...` after scripts/setup_ipv6only.sh")
         print("IPv6-only mode: IPv4 blocked (verified), resolver", args.resolver, flush=True)
     prober = Prober(args.resolver, has_v6)
 

@@ -54,6 +54,7 @@ class Chain:
         self._i = 0
         self.sem = asyncio.Semaphore(concurrency)
         self.q_count = 0
+        self.status = {}          # rtype -> Counter(status)
         self.zone_cache = {}     # name -> zone apex or None
         self.ns_cache = {}       # zone -> [ns names] | None(error)
         self.addr_cache = {}     # name -> (has_a, has_aaaa)
@@ -71,15 +72,21 @@ class Chain:
         self._i += 1
         async with self.sem:
             self.q_count += 1
-            try:
-                ans = await r.resolve(name, rtype, raise_on_no_answer=False)
-                if ans.rrset is None:
-                    return [], "noanswer"
-                return [x.to_text() for x in ans.rrset], "ok"
-            except dns.resolver.NXDOMAIN:
-                return [], "nxdomain"
-            except (dns.exception.DNSException, OSError):
-                return [], "error"
+            st_c = self.status.setdefault(rtype, {})
+            for attempt in range(3):              # 临时错误（超时/SERVFAIL）重试，避免污染缓存
+                try:
+                    ans = await r.resolve(name, rtype, raise_on_no_answer=False)
+                    st = "ok" if ans.rrset is not None else "noanswer"
+                    st_c[st] = st_c.get(st, 0) + 1
+                    return ([x.to_text() for x in ans.rrset] if ans.rrset is not None else []), st
+                except dns.resolver.NXDOMAIN:
+                    st_c["nxdomain"] = st_c.get("nxdomain", 0) + 1
+                    return [], "nxdomain"
+                except (dns.exception.DNSException, OSError):
+                    r = self.res[(self._i + attempt + 1) % len(self.res)]
+                    await asyncio.sleep(0.5 * (attempt + 1))
+            st_c["error"] = st_c.get("error", 0) + 1
+            return [], "error"
 
     async def cname(self, name):
         async with self.lock(("c", name)):
@@ -104,8 +111,9 @@ class Chain:
             if zone in self.ns_cache:
                 return self.ns_cache[zone]
             recs, st = await self.query(zone, "NS")
-            val = [x.rstrip(".").lower() for x in recs] if st == "ok" and recs else (None if st == "error" else [])
-            self.ns_cache[zone] = val
+            val = [x.rstrip(".").lower() for x in recs] if st == "ok" and recs else []
+            if st != "error":                     # 错误不缓存，下次再试
+                self.ns_cache[zone] = val
             return val
 
     async def zone_of(self, name):
@@ -256,7 +264,7 @@ async def main():
                 f1.flush()
                 rate = n["h"] / (time.monotonic() - t0)
                 print(f"  hosts {n['h']:,}/{len(todo):,} ({rate:.0f}/s, queries={ch.q_count:,}, "
-                      f"ETA {(len(todo) - n['h']) / rate / 60:.0f} min)", flush=True)
+                      f"ETA {(len(todo) - n['h']) / rate / 60:.0f} min) status={ch.status}", flush=True)
 
     async def wm(e):
         async with wsem:
@@ -275,6 +283,7 @@ async def main():
     await asyncio.gather(*(wm(e) for e in todo_mx))
     f2.close()
     print(f"done: hosts={n['h']:,} mx={n['m']:,} queries={ch.q_count:,} in {(time.monotonic() - t0) / 60:.1f} min -> {out}")
+    print("query status by rtype:", ch.status)
 
 
 if __name__ == "__main__":
