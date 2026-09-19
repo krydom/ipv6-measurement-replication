@@ -24,6 +24,9 @@
   aaaa_but_unreachable —— 首页有 AAAA 但 IPv6 TLS 连不通（新维度，站点级）
   class_dns_fp / class_reach_fp —— **运营者口径**：只看第一方资源（同 eTLD+1）；
     与 class_dns 的差 = 纯被第三方（广告/追踪/CDN）拖累的站。三层口径见 findings A9。
+  class_dns_content / class_dns_content_upper —— **内容口径 B**（需 --dep-categories）：
+    阻塞者中剔除 ads_tracking/analytics 类后再判 full/partial；uncategorized 阻塞者按内容算
+    （= 下界），_upper 把 uncategorized 也剔除（= 上界）。无分类表时两者都等于 class_dns。
   load_incomplete —— 首页有部分资源但加载过程报错（计入已测量，单列标记）
   partial_kind —— partial 的严重程度 = 资源类型 × 依赖分类（--dep-categories 提供
     host→class 表时启用联合判定；否则只按资源类型，会把广告脚本也算功能性）：
@@ -44,6 +47,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 OUT_COLUMNS = [
     "site", "country", "in_country_pos", "vantage",
     "class_dns", "class_reach", "class_dns_fp", "class_reach_fp",
+    "class_dns_content", "class_dns_content_upper", "n_blockers_content",
     "partial_kind", "n_blockers", "n_blockers_functional",
     "aaaa_but_unreachable", "load_incomplete",
     "home_host", "home_AAAA", "home_ipv6_reachable",
@@ -70,6 +74,8 @@ def classify_site(res_rows, failure_row):
     if not res_rows:
         return {"class_dns": "loading_failure", "class_reach": "loading_failure",
                 "class_dns_fp": "loading_failure", "class_reach_fp": "loading_failure",
+                "class_dns_content": "loading_failure", "class_dns_content_upper": "loading_failure",
+                "n_blockers_content": 0,
                 "partial_kind": "", "n_blockers": 0, "n_blockers_functional": 0,
                 "aaaa_but_unreachable": "", "load_incomplete": "",
                 "home_host": "", "home_AAAA": "", "home_ipv6_reachable": "",
@@ -142,15 +148,25 @@ def classify_site(res_rows, failure_row):
                         "websocket", "manifest", "eventsource"}
     blockers = [r for r in hosts.values() if not r["resource_AAAA"]]
     fn_blockers = [r for r in blockers if r["resource_type"] in FUNCTIONAL_TYPES]
+    def cat(r):
+        return DEP_CATEGORIES.get(r["resource_domain"], "uncategorized") \
+            if r["first_party"] == "no" else "first_party"
     if DEP_CATEGORIES:
-        def cat(r):
-            return DEP_CATEGORIES.get(r["resource_domain"], "uncategorized") \
-                if r["first_party"] == "no" else "first_party"
         fn_known = [r for r in fn_blockers
                     if cat(r) not in NONFUNCTIONAL_CLASSES and cat(r) != "uncategorized"]
         fn_unknown = [r for r in fn_blockers if cat(r) == "uncategorized"]
     else:
         fn_known, fn_unknown = fn_blockers, []
+    # 内容口径 B：阻塞者中剔除 ads_tracking/analytics（第一方与其余类别都算内容）；
+    # uncategorized 按内容算 = 下界，再把 uncategorized 也剔除 = 上界
+    content_blockers = [r for r in blockers if cat(r) not in NONFUNCTIONAL_CLASSES]
+    content_known = [r for r in content_blockers if cat(r) != "uncategorized"]
+    if not init_aaaa:
+        class_dns_content = class_dns_content_upper = "ipv4_only"
+    else:
+        class_dns_content = "full" if not content_blockers else "partial"
+        class_dns_content_upper = ("full" if not content_known else "partial") \
+            if DEP_CATEGORIES else class_dns_content
     n_block_fn = len(fn_known)
     if class_dns != "partial":
         partial_kind = ""
@@ -174,6 +190,9 @@ def classify_site(res_rows, failure_row):
 
     return {"class_dns": class_dns, "class_reach": class_reach,
             "class_dns_fp": class_dns_fp, "class_reach_fp": class_reach_fp,
+            "class_dns_content": class_dns_content,
+            "class_dns_content_upper": class_dns_content_upper,
+            "n_blockers_content": len(content_blockers),
             "partial_kind": partial_kind, "n_blockers": len(blockers),
             "n_blockers_functional": n_block_fn,
             "aaaa_but_unreachable":
@@ -268,6 +287,7 @@ def main():
                 "dns_full", "dns_partial", "dns_ipv4_only",
                 "reach_full", "reach_partial", "reach_ipv4_only",
                 "fp_full", "fp_partial", "third_party_only_partial",
+                "content_full", "content_full_upper", "content_partial",
                 "partial_functional", "partial_decorative", "partial_unknown",
                 "aaaa_but_unreachable", "load_incomplete",
                 "initial_aaaa_rate", "loss_rate"]
@@ -297,6 +317,11 @@ def main():
                    "third_party_only_partial": sum(1 for r in sub
                                                    if r["class_dns"] == "partial"
                                                    and r["class_dns_fp"] == "full"),
+                   "content_full": sum(1 for r in sub if r["class_dns_content"] == "full"),
+                   "content_full_upper": sum(1 for r in sub
+                                             if r["class_dns_content_upper"] == "full"),
+                   "content_partial": sum(1 for r in sub
+                                          if r["class_dns_content"] == "partial"),
                    "partial_functional": sum(1 for r in sub if r["partial_kind"] == "functional"),
                    "partial_decorative": sum(1 for r in sub if r["partial_kind"] == "decorative"),
                    "partial_unknown": sum(1 for r in sub if r["partial_kind"] == "unknown"),

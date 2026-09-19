@@ -1,3 +1,3 @@
-country,n_sites,loading_failure,measured,dns_full,dns_partial,dns_ipv4_only,reach_full,reach_partial,reach_ipv4_only,fp_full,fp_partial,third_party_only_partial,partial_functional,partial_decorative,partial_unknown,aaaa_but_unreachable,load_incomplete,initial_aaaa_rate,loss_rate
-Tranco,100000,17994,82006,13536,22532,45938,13207,22372,44484,33009,3059,19473,13693,5431,3408,258,389,0.44,0.18
-TOTAL,100000,17994,82006,13536,22532,45938,13207,22372,44484,33009,3059,19473,13693,5431,3408,258,389,0.44,0.18
+country,n_sites,loading_failure,measured,dns_full,dns_partial,dns_ipv4_only,reach_full,reach_partial,reach_ipv4_only,fp_full,fp_partial,third_party_only_partial,content_full,content_full_upper,content_partial,partial_functional,partial_decorative,partial_unknown,aaaa_but_unreachable,load_incomplete,initial_aaaa_rate,loss_rate
+Tranco,100000,17994,82006,13536,22532,45938,13207,22372,44484,33009,3059,19473,17467,19739,18601,14832,5624,2076,258,389,0.44,0.18
+TOTAL,100000,17994,82006,13536,22532,45938,13207,22372,44484,33009,3059,19473,17467,19739,18601,14832,5624,2076,258,389,0.44,0.18

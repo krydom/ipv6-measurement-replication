@@ -5,9 +5,10 @@
 - VT 的 categories 挂在 **FQDN** 上（ad.doubleclick.net 有、doubleclick.net 为空）→ 先查 FQDN，
   为空再回退 eTLD+1，再为空标 uncategorized。
 - 各厂商标签不统一 → CLASS_RULES 关键词表按优先级归一化（泛化标签不投票）；
-  VT 对广告像素主机覆盖不足 → 兜底顺序：VT 具体类 > CURATED 基础设施表 > EasyList/EasyPrivacy
-  （`||domain^` 后缀匹配 → ads_tracking）> VT other > uncategorized；`source` 列可区分，
-  便于单独报告 VT-only 口径以对齐原论文。
+  VT 对广告像素主机覆盖不足 → 兜底顺序：VT 具体类 > CURATED 表（基础设施 + 高拖累人工核对）>
+  EasyList/EasyPrivacy（`||domain^` 后缀匹配 → ads_tracking）> 主机名 token（sync/rtb/pixel…，
+  HOST_TOKENS）> VT other > uncategorized；`source` 列可区分（vt_fqdn/vt_etld1/curated/easylist/
+  hosttoken/none），便于单独报告 VT-only 口径以对齐原论文。
 - 磁盘缓存（JSONL，每主机一行，含查询时间），幂等可续跑；学术配额 20,000/天，
   429 时自动停下，次日重跑即续。
 - 查询顺序：先「partial 站里无 AAAA 的第三方主机」（原论文口径最需要的），按拖累站数降序；
@@ -70,7 +71,56 @@ CURATED = {
     "google-analytics.com": "analytics", "googletagmanager.com": "analytics",
     "doubleclick.net": "ads_tracking", "googlesyndication.com": "ads_tracking",
     "googleadservices.com": "ads_tracking",
+    # 2026-09-15 追加：VT/EasyList 均无结果、但拖累 partial 站最多的主机（按 drag_sites 逐个核对）
+    "klaviyo.com": "ads_tracking",          # 邮件营销自动化（表单/追踪脚本）
+    "inmobi.com": "ads_tracking", "liftdsp.com": "ads_tracking",
+    "chocolateplatform.com": "ads_tracking", "krushmedia.com": "ads_tracking",
+    "zi-scripts.com": "ads_tracking",       # ZoomInfo 访客识别
+    "applovin.com": "ads_tracking", "moloco.com": "ads_tracking", "cmcd1.com": "ads_tracking",
+    "smartadhi.com": "ads_tracking", "shb-sync.com": "ads_tracking", "copper6.com": "ads_tracking",
+    "anyrtb.com": "ads_tracking", "iqzonertb.live": "ads_tracking", "pubeasy.io": "ads_tracking",
+    "startappnetwork.com": "ads_tracking", "serv.ds.kakao.com": "ads_tracking",
+    "disqus.com": "social", "spot.im": "social", "sharethis.com": "social",
+    "vimeo.com": "media_fonts", "vimeocdn.com": "media_fonts",
+    "s.w.org": "cdn_hosting", "wp.com": "cdn_hosting",
+    "parsely.com": "analytics",
+    "trustpilot.com": "other", "intercom.io": "other", "qualified.com": "other",   # 评价/客服/聊天挂件
+    "privacymanager.io": "other",           # 同意管理（CMP）
+    "quora.com": "ads_tracking", "chimpstatic.com": "ads_tracking",      # Quora 像素 / Mailchimp
+    "mountain.com": "ads_tracking", "getpublica.com": "ads_tracking",
+    "hsforms.net": "ads_tracking", "hscollectedforms.net": "ads_tracking",   # HubSpot 表单/追踪
+    "fluctssp.smt.docomo.ne.jp": "ads_tracking",
+    "hcaptcha.com": "security",
+    "consentmanager.net": "other", "cookie-script.com": "other",         # CMP
+    "bazaarvoice.com": "other", "trustedshops.com": "other", "yotpoapi.com": "other",   # 评价挂件
+    "ip-api.com": "other", "mapbox.com": "other",
+    "sanity.io": "cdn_hosting",
 }
+
+# 主机名 token 兜底（只用于 VT / CURATED / EasyList 都无结果的主机）：广告技术栈里
+# cookie-sync / RTB / 像素 / 统计主机的命名高度规范。只取最左侧各标签（含 '-' 切分）的**整词**匹配，
+# 不做子串匹配；source=hosttoken，报告时可单独剔除。
+HOST_TOKENS = {
+    "ads_tracking": {"sync", "csync", "usync", "usersync", "idsync", "cookiesync", "cm", "ssp", "dsp", "rtb",
+                     "openrtb", "prebid", "bid", "bids", "bidder", "pixel", "pixels", "beacon",
+                     "track", "tracker", "tracking", "trk", "ads", "ad", "adserver", "adserv",
+                     "adsrv", "adx", "adtech", "banner", "banners", "retarget", "retargeting",
+                     "affiliate"},
+    "analytics":    {"analytics", "stats", "metrics", "collect", "telemetry"},
+}
+
+
+def host_token_class(host):
+    """按 eTLD+1 左侧标签的整词 token 判类；无命中返回 None。"""
+    parent = etld1(host)
+    left = host[:-len(parent)].rstrip(".") if host.endswith(parent) and host != parent else ""
+    if not left:
+        return None
+    tokens = {t for label in left.split(".") for t in label.split("-") if t}
+    for cls, toks in HOST_TOKENS.items():
+        if tokens & toks:
+            return cls
+    return None
 
 
 def normalize(categories):
@@ -123,7 +173,7 @@ def suffix_lookup(host, table):
 
 
 def classify_host(host, rec):
-    """综合判定：VT 具体类 > curated > EasyList(ads_tracking) > VT other > uncategorized。
+    """综合判定：VT 具体类 > curated > EasyList(ads_tracking) > 主机名 token > VT other > uncategorized。
     返回 (class, source)。"""
     vt_cls, _ = normalize(rec["categories"]) if rec and rec.get("status") == 200 else ("uncategorized", 0)
     if vt_cls not in ("uncategorized", "other"):
@@ -133,6 +183,9 @@ def classify_host(host, rec):
         return CURATED[cur], "curated"
     if suffix_lookup(host, easylist_domains()):
         return "ads_tracking", "easylist"
+    tok = host_token_class(host)
+    if tok:
+        return tok, "hosttoken"
     if vt_cls == "other":
         return "other", "vt_" + rec.get("source", "fqdn")
     return "uncategorized", "none"

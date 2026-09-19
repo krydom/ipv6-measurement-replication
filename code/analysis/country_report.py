@@ -47,6 +47,7 @@ def stats(rows):
         "aaaa": pct(sum(1 for r in meas if r["home_AAAA"] == "yes"), m),
         "full": pct(c["full"], m), "partial": pct(c["partial"], m), "v4": pct(c["ipv4_only"], m),
         "rfull": pct(sum(1 for r in meas if r["class_reach"] == "full"), m),
+        "bfull": pct(sum(1 for r in meas if r.get("class_dns_content") == "full"), m),
         "cfull": pct(sum(1 for r in meas if r["class_dns_fp"] == "full"), m),
         "fnpart": pct(sum(1 for r in meas if r["partial_kind"] == "functional"), m),
         "abu": sum(1 for r in meas if r["aaaa_but_unreachable"] == "yes"),
@@ -78,8 +79,8 @@ def main():
 
     # 1. 主表
     L += ["## 1. 分国家主表", "",
-          "| 国家 | 站数 | 损耗 | 首页AAAA | full | partial | v4only | reach-full | C-full(第一方) | 功能性partial | AAAA不可达 | www入口 |",
-          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+          "| 国家 | 站数 | 损耗 | 首页AAAA | full | partial | v4only | reach-full | B-full(内容) | C-full(第一方) | 功能性partial | AAAA不可达 | www入口 |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     byc = defaultdict(list)
     for r in rows:
         byc[r["country"]].append(r)
@@ -88,7 +89,7 @@ def main():
         s = stats(sub)
         ww = sum(1 for r in sub if r["site"] in www_entry)
         L.append(f"| {c} | {s['n']:,} | {s['loss']} | {s['aaaa']} | {s['full']} | {s['partial']} | {s['v4']} | "
-                 f"{s['rfull']} | {s['cfull']} | {s['fnpart']} | {s['abu']} | {pct(ww, s['m'])} |")
+                 f"{s['rfull']} | {s['bfull']} | {s['cfull']} | {s['fnpart']} | {s['abu']} | {pct(ww, s['m'])} |")
     L.append("")
 
     # 2. 失败解剖

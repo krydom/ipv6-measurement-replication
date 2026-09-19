@@ -1,0 +1,10 @@
+class,pairs,pairs_share,unique_hosts,heavy_hosts_span_ge_100,pairs_vt_only,pairs_vt_only_share
+ads_tracking,238451,0.7822,7971,429,57146,0.1875
+analytics,2449,0.008,411,4,1367,0.0045
+social,5468,0.0179,274,14,3424,0.0112
+security,6053,0.0199,9,2,2,0.0
+cdn_hosting,12399,0.0407,1562,26,8426,0.0276
+media_fonts,2134,0.007,250,6,754,0.0025
+search_portal,1060,0.0035,125,2,1060,0.0035
+other,13834,0.0454,3453,24,10746,0.0353
+uncategorized,22991,0.0754,8069,8,221914,0.728

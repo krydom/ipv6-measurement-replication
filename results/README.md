@@ -4,3 +4,11 @@
 
 每个文件应可由 `code/analysis/` 中的某个脚本从 `data/processed/` 重新生成；
 请在文件名或同名 `.meta.json` 中记录生成它的脚本与输入数据版本。
+
+- `<run>/` — 各测量轮的分国家汇总（`classify.py`）与报告（`country_report.py`）
+- `dependencies/` — 依赖分类三张表：IPv4-only 阻塞者类别分布 / 分国家对照 / 可达性 × 类别
+  （`dependency_report.py`，输入 resources.csv + site_classification.csv + dep_categories.csv）
+- `structure/<run>/` — 结构分析：Cloudflare 前置 × IPv6、AAAA 站的 /32 前缀集中度、不可达前缀聚类、依赖数 × 分类、
+  首页 vs 内链、组织类型（结构化二级域）、软失败、跨域重定向 / apex–www、第三方生态、反事实修复排序
+  （`structure_report.py`，输入 resources.csv + site_classification{,_home}.csv + dep_categories.csv）
+- `longitudinal/`、`cohort_compare/`、`original_paper_validation/` — 纵向、队列对照、原论文校验报告
