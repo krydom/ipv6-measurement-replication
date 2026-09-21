@@ -186,9 +186,11 @@ The non-binary classification of [TVH25] asks whether every organisation a page 
 
 ### Figure list
 
-1. Per-country composition of AAAA home pages by provider type (exists: `figures/asn_providers_*`, panel a).
-2. Domestic vs foreign AS AAAA rate per country (exists: panel b).
-3. Opt-out rate bar chart.
-4. *Full* rate vs dependency count, log scale, Tranco and ten-country.
-5. Counterfactual curve: cumulative *full* vs organisations fixed.
-6. Supply–demand dumbbell (exists: `figures/supply_demand_*`).
+All drawn by `code/analysis/paper_figures.py` (→ `figures/paper_*`) or the analysis scripts named (2026-09-22).
+
+1. Per-country composition of AAAA home pages by provider type — `figures/asn_providers_*` panel (a) (`asn_report.py`).
+2. Domestic vs foreign AS AAAA rate per country — `figures/asn_providers_*` panel (b).
+3. Opt-out rate per country — `figures/paper_optout`.
+4. *Full* and home-AAAA rate vs dependency count, Tranco and ten-country — `figures/paper_deps_vs_class`.
+5. Counterfactual: cumulative *full* vs hosts fixed (a) and vs organisations fixed (b) — `figures/paper_counterfactual`.
+6. Supply–demand dumbbell — `figures/supply_demand_*` (`supply_demand.py`).

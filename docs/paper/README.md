@@ -31,7 +31,8 @@
 ## 定稿前必须补的
 
 1. ~~A23 IPv6-only 实验结果~~ ✅ 已填入。若要把 C 线做成主线，需要补交互级可用性指标（JS 错误/表单提交），A23 只有可见文本量。
-2. 图：三份的图表清单里只有 `figures/supply_demand_*` 与 `figures/asn_providers_*` 已画；其余待 `code/analysis/` 出图。
+2. ~~图~~ ✅ 2026-09-22：`code/analysis/paper_figures.py` 一次出 10 张 `figures/paper_*.{pdf,png}`（全部从 `results/` 的 CSV 生成，
+   本机即可重跑），加上已有的 `supply_demand_*` 与 `asn_providers_*`，三份初稿图表清单只剩 C 线的两张次要图未画（blocking zones、partial 严重度分国家）。
 3. 是否在投稿前通知 Cloudflare（A14 主机）——导师拍板。
 4. 作者顺序、目标会议与页数（IMC/PAM 全文 vs TMA/CoNEXT 短文）。
 5. 引用列表：正文里的 [TVH25]、Kashaf IMC'20、Moura IMC'20、Zembruzki NOMS'22、Zirngibl IMC'23、Streibelt PAM'23、

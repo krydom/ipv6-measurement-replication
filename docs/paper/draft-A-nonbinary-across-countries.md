@@ -181,10 +181,12 @@ The non-binary view of IPv6 adoption is correct and portable. It is also, we fin
 
 ### Figure list (to draw)
 
-1. Supply–demand dumbbell (exists: `figures/supply_demand_*`).
-2. Four-point trajectory, balanced panel, stacked full/partial/v4only (data: `results/longitudinal/trajectories.csv`).
-3. Ten-country stacked bars under scopes A/B/C.
-4. Blocking-host counterfactual curve (cumulative *full* vs hosts fixed), Tranco and ten-country (data: `results/structure/*/counterfactual_greedy.csv`).
-5. AAAA rate by dependency category (data: `results/dependencies/`).
-6. Unreachable prefix table for China (appendix).
-7. IPv6-only outcome by dual-stack label and by country (data: `results/ipv6only/*/groups.csv`, `summary_by_country.csv`).
+All drawn by `code/analysis/paper_figures.py` → `figures/paper_*.{pdf,png}` (2026-09-22).
+
+1. Supply–demand dumbbell — `figures/supply_demand_*` (from `supply_demand.py`).
+2. Four-point trajectory, balanced panel, stacked full/partial/v4only — `figures/paper_trajectory`.
+3. Ten countries: AAAA composition and *full* under scopes A/B/C — `figures/paper_country_scopes`.
+4. Counterfactual: cumulative *full* vs hosts fixed, and by organisation — `figures/paper_counterfactual`.
+5. AAAA rate by dependency category — `figures/paper_aaaa_by_class`.
+6. Unreachable prefix table for China (appendix, table not figure).
+7. IPv6-only outcome by dual-stack label, by country, and resource failures among *partial* — `figures/paper_ipv6only`.

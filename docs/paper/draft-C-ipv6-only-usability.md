@@ -145,9 +145,11 @@ Between "this domain has an AAAA record" and "an IPv6-only client can use this w
 
 ### Figure list
 
-1. Funnel per country: all sites → resolvable IPv6-only → home AAAA → reachable → full → apex OK (one horizontal bar per country).
-2. Blocking zones: top-20 by sites blocked, coloured by country of operator.
-3. Partial severity stacked bars by country.
-4. IPv6-only experiment: outcome by dual-stack label (Table 3) and per-country load rate (data: `results/ipv6only/*/groups.csv`, `summary_by_country.csv`).
-5. Apex trap by country.
-6. Web vs MX IPv6 readiness dumbbell by country.
+Drawn by `code/analysis/paper_figures.py` → `figures/paper_*.{pdf,png}` (2026-09-22) unless noted.
+
+1. Funnel per country: resolvable IPv6-only → home AAAA → resolvable & reachable → full → apex OK — `figures/paper_funnel`.
+2. Blocking zones: top-20 by sites blocked, coloured by country of operator — **not drawn yet** (needs operator-country labels for `blocking_zones.csv`).
+3. Partial severity by country — **not drawn yet** (numbers in Table 2; per-country split in `summary_by_country.csv` columns `partial_functional/decorative/unknown`).
+4. IPv6-only experiment: outcome by dual-stack label, per-country load rate, resource failures — `figures/paper_ipv6only`.
+5. Apex trap by country — `figures/paper_apex_trap`.
+6. Web vs MX IPv6 readiness dumbbell by country — `figures/paper_web_vs_mx`.
