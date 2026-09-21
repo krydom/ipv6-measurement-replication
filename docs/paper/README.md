@@ -2,14 +2,14 @@
 
 对应 `docs/meetings/2026-09-19-analysis-candidates.md` 里等导师拍板的三条主线。三份都是英文、
 完整章节结构（摘要 → 引言 → 相关工作 → 方法 → 结果 → 讨论 → 局限 → 结论 + 图表清单），
-数字全部取自 `docs/findings.md` 与 `results/`，未新算任何数。**[TODO]** 标记的地方要么等 IPv6-only
-实验（A23）出结果，要么是图还没画。
+数字全部取自 `docs/findings.md` 与 `results/`，未新算任何数。IPv6-only 实验（A23，2026-09-22 出结果）
+已填入三份（A §8、B §6.2/§9、C §7）。剩余 **[TODO]** 是没画的图和等导师拍板的事。
 
 | 文件 | 主线 | 一句话 | 主要证据 | 现成程度 |
 |---|---|---|---|---|
-| `draft-A-nonbinary-across-countries.md` | A 国别复现 + 三层口径 | 原论文站得住且趋势延续；国别差一个量级、与用户侧无关；AAAA 基本诚实；4/5 的 partial 是第三方拖的 | A1–A11、A24、C1–C11 | 最高。只有 §8（IPv6-only）空着，其余全部有数 |
+| `draft-A-nonbinary-across-countries.md` | A 国别复现 + 三层口径 | 原论文站得住且趋势延续；国别差一个量级、与用户侧无关；AAAA 基本诚实；4/5 的 partial 是第三方拖的 | A1–A11、A23、A24、C1–C11 | 最高。全部有数 |
 | `draft-B-ipv6-by-proxy.md` | B 决策权已转移到平台/CDN | 十国 65% 的 AAAA 首页由 Cloudflare 发布；本土 AS 上的站 AAAA 11% vs 外来 47%（韩国本土 0%）；平台站 full 0.8%；修 CF 一个主机 15.7→22.0% | A12–A16、A21、A24、A25 | 高。全部有数；opt-out 里 AS209242 的解释待核 |
-| `draft-C-ipv6-only-usability.md` | C IPv6-only 可用性（四层漏斗） | DNS 链 → 地址可达 → 依赖完整 → 入口可达，每层都刷掉一批；韩国 60% 域名 IPv6-only 解析不到；70% partial 是功能性；11% 的 full 站 apex 陷阱；邮件比网页更 IPv6 | A1、A10、A17、A20、A22、A23 | 中。§7（IPv6-only 实测）整节空着，是这条线的"闭环"证据 |
+| `draft-C-ipv6-only-usability.md` | C IPv6-only 可用性（四层漏斗） | DNS 链 → 地址可达 → 依赖完整 → 入口可达，每层都刷掉一批；韩国 60% 域名 IPv6-only 解析不到；70% partial 是功能性；11% 的 full 站 apex 陷阱；邮件比网页更 IPv6 | A1、A10、A17、A20、A22、A23 | 高。§7 已用 A23 填满：13% 的 full 站 IPv6-only 打不开（apex 陷阱实测）、partial 99% 丢资源但 98% 正文不变 |
 
 ## 三条线怎么选
 
@@ -17,7 +17,8 @@
 - **B 最有话说**：一条线讲到底，每个表都指向"谁决定"；文献锚点清楚（Kashaf、Moura、Zembruzki）；有 actionable finding
   和负责任披露的故事。缺点是复现部分被压成一段，导师要的"复现"分量变轻。
 - **C 最贴用户**：问题最直接（IPv6-only 客户端能不能用），DNS 链的结果是十国里最刺眼的数字（韩国 59.5%）。
-  缺点是依赖 A23 实验结果，现在最不完整；且 DNS 链没查 glue，是上界。
+  缺点：A23 说明 partial 的"坏"主要是广告/追踪/挑战脚本层，正文基本不受影响，所以"可用性"的说法要收敛为"资源层失败 + apex 陷阱"；
+  DNS 链没查 glue，是上界。
 
 可以组合：**B 为主线，A 的复现作 §3 一节压缩进去，C 的 DNS 链和 apex 陷阱作 B 的"本土层"一节**——
 这也是 findings A22/A25 已经在讲的同一个故事（外包给美系平台的层 IPv6 高，本国自营的层低）。
@@ -29,7 +30,7 @@
 
 ## 定稿前必须补的
 
-1. A23 IPv6-only 实验结果（C §7、A §8、B 可选一段）。
+1. ~~A23 IPv6-only 实验结果~~ ✅ 已填入。若要把 C 线做成主线，需要补交互级可用性指标（JS 错误/表单提交），A23 只有可见文本量。
 2. 图：三份的图表清单里只有 `figures/supply_demand_*` 与 `figures/asn_providers_*` 已画；其余待 `code/analysis/` 出图。
 3. 是否在投稿前通知 Cloudflare（A14 主机）——导师拍板。
 4. 作者顺序、目标会议与页数（IMC/PAM 全文 vs TMA/CoNEXT 短文）。

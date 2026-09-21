@@ -1,6 +1,6 @@
 # Draft C — Can an IPv6-Only Client Use the Web? Three Layers of Readiness Behind the AAAA Record
 
-> Storyline C from the 2026-09-19 decision list: IPv6-only usability. Built on findings A1, A10, A17, A20, A22, A23 and the DNS-chain / MX results (candidates #5, #9, #11, #12). The measurement is the same as Drafts A and B; §6 depends on the IPv6-only client experiment (A23), which was still running when this draft was written, so its numbers are **[TODO]**. This is the storyline with the most empty cells but the most direct user-facing claim.
+> Storyline C from the 2026-09-19 decision list: IPv6-only usability. Built on findings A1, A10, A17, A20, A22, A23 and the DNS-chain / MX results (candidates #5, #9, #11, #12). The measurement is the same as Drafts A and B; §7 uses the IPv6-only client experiment (A23, completed 2026-09-22). This is the storyline with the most direct user-facing claim.
 >
 > Authors: [lsh], [krydom], [advisor] — The University of Tokyo. Target: IMC/PAM full paper; a shorter version fits TMA or a CoNEXT workshop.
 
@@ -8,7 +8,7 @@
 
 ## Abstract
 
-Operators are beginning to run IPv6-only access networks with NAT64/DNS64 as the IPv4 escape hatch, and the question "how much of the web works over IPv6" is becoming operational rather than aspirational. The standard proxy — the share of top sites whose home page has an AAAA record — answers a different question. We measure three layers that all have to hold before an IPv6-only client renders a page: the DNS delegation chain must be resolvable without IPv4, every address the page depends on must be reachable over IPv6, and the resources that matter must load. Across the Tranco top-100k and the 10,000 most-visited sites in each of ten countries, measured from Japan with a real browser, we find that each layer removes users the previous one admitted. 24.6% of the ten-country domains cannot be resolved by an IPv6-only resolver at all, rising to 59.5% in Korea, where the authoritative name servers of Naver, Kakao, Gabia and Cafe24 have no AAAA records; 6.1% of sites that *do* have an AAAA record are unresolvable this way, an order of magnitude more than the 0.5% whose AAAA address refuses IPv6 connections. Of sites with an AAAA record, two thirds depend on at least one IPv4-only hostname, and for 70% of those the blocker is a script, stylesheet, document or XHR rather than an advertisement. Even sites that pass every test can fail at the address bar: 11.3% of *fully* IPv6-capable sites, and 22% in the US, publish no AAAA for the bare domain the user types, so an IPv6-only client cannot reach the redirect to `www`. An IPv6-only load of 6,000 sites **[TODO: closes the loop]**. Email, by contrast, is more IPv6-ready than the web (45% of MX hosts vs 31% of home pages), because it has been outsourced to two providers that deployed. We argue that IPv6 readiness must be reported per layer, and that the layer most often forgotten — a country's own authoritative DNS — is the one that no CDN can fix.
+Operators are beginning to run IPv6-only access networks with NAT64/DNS64 as the IPv4 escape hatch, and the question "how much of the web works over IPv6" is becoming operational rather than aspirational. The standard proxy — the share of top sites whose home page has an AAAA record — answers a different question. We measure three layers that all have to hold before an IPv6-only client renders a page: the DNS delegation chain must be resolvable without IPv4, every address the page depends on must be reachable over IPv6, and the resources that matter must load. Across the Tranco top-100k and the 10,000 most-visited sites in each of ten countries, measured from Japan with a real browser, we find that each layer removes users the previous one admitted. 24.6% of the ten-country domains cannot be resolved by an IPv6-only resolver at all, rising to 59.5% in Korea, where the authoritative name servers of Naver, Kakao, Gabia and Cafe24 have no AAAA records; 6.1% of sites that *do* have an AAAA record are unresolvable this way, an order of magnitude more than the 0.5% whose AAAA address refuses IPv6 connections. Of sites with an AAAA record, two thirds depend on at least one IPv4-only hostname, and for 70% of those the blocker is a script, stylesheet, document or XHR rather than an advertisement. Even sites that pass every test can fail at the address bar: 11.3% of *fully* IPv6-capable sites, and 22% in the US, publish no AAAA for the bare domain the user types, so an IPv6-only client cannot reach the redirect to `www`. Loading 6,000 sites from a client with IPv4 rejected closes the loop: 13% of sites the classification calls *fully* IPv6-capable do not load, almost all of them apex-trap sites; 99% of *partial* sites lose at least one resource and 93% lose a functional one, yet 98% keep their visible text, because what fails is advertising, tracking and bot-challenge instrumentation rather than content. Email, by contrast, is more IPv6-ready than the web (45% of MX hosts vs 31% of home pages), because it has been outsourced to two providers that deployed. We argue that IPv6 readiness must be reported per layer, and that the layer most often forgotten — a country's own authoritative DNS — is the one that no CDN can fix.
 
 ## 1 Introduction
 
@@ -23,9 +23,9 @@ This paper measures a chain of four conditions for 280k websites across ten coun
 3. **Completeness.** Are the resources the page needs available over IPv6, and if not, do the missing ones matter? (§6, §7)
 4. **Entry.** Can the user get to the page from the domain they type, given that most sites redirect the bare domain to `www` and the two may have different records? (§8)
 
-We add a fifth condition that is not part of browsing but is part of "using the web": whether the domain can receive email over IPv6 (§9). Finally we load 6,000 sites from a client with IPv4 rejected at the kernel and compare what breaks with what the DNS-based labels predicted (§7, **[TODO]**).
+We add a fifth condition that is not part of browsing but is part of "using the web": whether the domain can receive email over IPv6 (§9). Finally we load 6,000 sites from a client with IPv4 rejected at the kernel and compare what breaks with what the DNS-based labels predicted (§7).
 
-Findings in one sentence each: authoritative DNS is the weakest layer and is a national problem, not a CDN problem; published AAAA records are honest; most *partial* is functional, not decorative; the apex trap silently disables a tenth of "fully IPv6" sites; and email got there first.
+Findings in one sentence each: authoritative DNS is the weakest layer and is a national problem, not a CDN problem; published AAAA records are honest; most *partial* is functional by resource type but the content still renders; the apex trap silently disables one in eight "fully IPv6" sites and is measured directly; and email got there first.
 
 ## 2 Related work
 
@@ -89,15 +89,26 @@ Seven in ten *partial* sites load something an IPv6-only client cannot: a script
 
 A fifth of *partial* sites are blocked only by advertising, tracking pixels, fonts and images; for those the IPv6-only experience is a page with fewer ads. Treating social hosts as trackers (some, such as TikTok analytics and Reddit pixels, are) lowers the functional share by 5–8 points.
 
-## 7 Does it actually break? The IPv6-only client **[TODO — A23]**
+## 7 Does it actually break? The IPv6-only client
 
-This section reports the experiment described in §3. Expected structure:
+The 6,000-site sample (§3) was loaded dual-stack and, five hours later, with IPv4 rejected for the browser's process group; 5,850 sites loaded dual-stack and form the denominator. Name resolution remained dual-stack, so the DNS-chain failures of §4 are *additional* to everything in this section. The block is verified by the controls: 3.6% of IPv4-only sites loaded, all traceable to DNS changes between rounds or a `www.` fallback landing on an AAAA host (A23).
 
-**Table 3. Outcome of IPv6-only loads by DNS label** (rows: full / partial-functional / partial-decorative / IPv4-only control; columns: main document failed, ≥1 functional resource failed, visible text < 50% of dual-stack, page equivalent).
+**Table 3. IPv6-only outcome by dual-stack label.**
 
-- Prediction to test: functional *partial* → measurable breakage; decorative *partial* → text equivalent; *full* → equivalent except for apex-trap sites and DNS-chain sites, which should fail at the main document.
-- Report the precision of the functional/decorative label as a predictor, per country.
-- Report the share of *full* sites that fail anyway and attribute each failure to §4 (chain), §5 (reach) or §8 (apex).
+| Dual-stack label | Sites | Main document loads | Of those: ≥1 resource fails | ≥1 functional resource fails | Median visible-text ratio | Text < 50% |
+|---|---:|---:|---:|---:|---:|---:|
+| Full | 1,459 | 87.0% | 8.5% | 6.1% | 1.00 | 0.3% |
+| Partial | 3,361 | 76.7% | 98.6% | 93.4% | 1.00 | 2.2% |
+| — functional | 1,736 loaded | | 99.5% | 99.5% | 1.00 | 2.5% |
+| — decorative | 497 loaded | | 95.4% | 68.6% | 1.00 | 0.4% |
+| — unknown | 346 loaded | | 98.6% | 98.3% | 1.00 | 3.0% |
+| IPv4-only control | 1,030 | 3.6% | | | | |
+
+**One in eight *full* sites does not load.** 87.0% of dual-stack *full* sites load IPv6-only; the failures are `ADDRESS_UNREACHABLE` on the main document. Splitting by the apex record isolates the cause: sites whose apex has an AAAA load 98.0% of the time, sites whose apex has none load 19.7%. This is Layer 4 (§8) observed rather than inferred. Per country, AAAA sites load IPv6-only 90.0% of the time in Korea, 87.5% in Russia, 83–85% in China and India, 79% in Japan, 74% in the UK and **64.8% in the US** — the country with the heaviest apex trap.
+
+**Partial breaks by resource, not by content.** 98.6% of *partial* sites that load lose at least one resource, and 93.4% lose a script, stylesheet, XHR or document. The DNS labels predict this well in the forward direction: 89.9% of hosts that fail were predicted blockers; reverse coverage is 39.7% because a failed blocker's downstream requests are never issued, so DNS overestimates the number of failing hosts but not the number of failing sites. Yet the median ratio of visible text to the dual-stack load is exactly 1.00 and only 2.2% of *partial* sites lose more than half of it (Russia 4.0%, India 3.8%, France and Italy 0.4%). The hosts that actually fail most often are DoubleClick (548 sites), the Cloudflare challenge (489), Microsoft Clarity (310), Google Ads (192), TikTok analytics (144), Klaviyo, Trustpilot, Shopify's `monorail-edge`, Yahoo! JAPAN's `s.yimg.jp`, Twitter, Pinterest, Hotjar, LinkedIn — instrumentation around the content rather than the content.
+
+**What the severity label is and is not.** The *functional* label of §6 is accurate about resources (99.5% of functional *partial* sites lose a functional resource) and somewhat over-inclusive (68.6% of *decorative* sites also do, because tracking scripts categorised as social or other count as functional). It is not a usability label: a page can lose its bot-challenge script, its analytics and its ad exchange and still show every word. Separating "an ad is missing" from "the login or checkout is missing" needs interaction-level tests — JavaScript errors, form submission, client-side navigation — which this experiment did not perform. On the evidence here, the IPv6-only web is largely readable and largely un-instrumented.
 
 ## 8 Layer 4 — Can the user get there from the address bar?
 
@@ -124,11 +135,11 @@ For 81.8% of the ten-country domains that publish MX records, 45.0% have an IPv6
 
 **What NAT64 hides.** Every failure in this paper is masked for users behind NAT64/DNS64, which is how IPv6-only networks are deployed today. Our numbers are therefore a measure of how far the web is from allowing operators to *turn NAT64 off*, and of what breaks when DNS64 synthesis is incomplete (it does not help a resolver that cannot reach the authoritative servers).
 
-**Limitations.** No glue check (resolvability is an upper bound). Single vantage (Chinese reachability). Severity labels depend on third-party categorisation with known errors. The IPv6-only experiment uses process-level IPv4 rejection on a dual-stack host, not a native IPv6-only network with NAT64 absent, so DNS resolution itself is still dual-stack in that experiment; §4 is measured separately for that reason. Soft failures on a cloud vantage (39% of Chinese "successful" loads are non-2xx) affect the dependency sets of those sites.
+**Limitations.** No glue check (resolvability is an upper bound). Single vantage (Chinese reachability). Severity labels depend on third-party categorisation with known errors. The IPv6-only experiment uses process-level IPv4 rejection on a dual-stack host, not a native IPv6-only network, so name resolution is still dual-stack in that experiment and §4 is measured separately; the two rounds are five hours apart on one day; visible-text length is a coarse usability proxy that cannot see broken interactivity. Soft failures on a cloud vantage (39% of Chinese "successful" loads are non-2xx) affect the dependency sets of those sites.
 
 ## 11 Conclusion
 
-Between "this domain has an AAAA record" and "an IPv6-only client can use this website" there are four conditions, and each one fails for a measurable and differently-owned share of the web: a quarter of national top domains at the DNS chain, a percent at the address, two thirds of the remainder at some dependency (mostly functionally), and a tenth of the survivors at the address bar. The layer that has advanced most is the one that was outsourced; the layer that has advanced least is the one each country still runs itself.
+Between "this domain has an AAAA record" and "an IPv6-only client can use this website" there are four conditions, and each one fails for a measurable and differently-owned share of the web: a quarter of national top domains at the DNS chain, a percent at the address, two thirds of the remainder at some dependency (nearly always a script, rarely the content), and one in eight of the survivors at the address bar. The layer that has advanced most is the one that was outsourced; the layer that has advanced least is the one each country still runs itself.
 
 ---
 
@@ -137,6 +148,6 @@ Between "this domain has an AAAA record" and "an IPv6-only client can use this w
 1. Funnel per country: all sites → resolvable IPv6-only → home AAAA → reachable → full → apex OK (one horizontal bar per country).
 2. Blocking zones: top-20 by sites blocked, coloured by country of operator.
 3. Partial severity stacked bars by country.
-4. **[TODO]** IPv6-only experiment outcome by predicted label (confusion-style heatmap).
+4. IPv6-only experiment: outcome by dual-stack label (Table 3) and per-country load rate (data: `results/ipv6only/*/groups.csv`, `summary_by_country.csv`).
 5. Apex trap by country.
 6. Web vs MX IPv6 readiness dumbbell by country.
