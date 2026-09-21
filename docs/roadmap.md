@@ -43,6 +43,7 @@
    同日追加：apex 陷阱 / 平台化 / CF 主动关闭率 / 组织级反事实（A20–A21、A12/A14 补记）。
    **进行中**：IPv6-only 客户端实验（VPS tmux `v6exp`，A23）；DNS 链 + MX 三层就绪度 ✅ 2026-09-19 晚（A22，`results/dns_readiness/`）。
    **会议决策清单：`docs/meetings/2026-09-19-analysis-candidates.md`**（论文主线 A/B/C、是否通知 Cloudflare、#13–#15 取舍）。
+   候选 #15 供需缺口 ✅ 2026-09-21（lsh）：`supply_demand.py` → `results/supply_demand/`、`figures/supply_demand_*`，findings A24；#13 IP→ASN 由 lsh 接手（进行中）。
 4. **分析收口与作图**：国家间比较、日本 vs 本地 vantage 差异（geo 维度）、排名分层、
    纵向四点、三层口径。
 5. **论文撰写**：素材以 `docs/findings.md` 为准（A 类发现 / B 类原论文边界 / C 类校准数字）。

@@ -31,7 +31,7 @@
 |---|---|---|---|
 | 13 | IP→ASN 正式化（pyasn + RouteViews RIB）把 #2 扩到全部托管商 | 半天 | 论文级"谁在提供各国 IPv6"表 |
 | 14 | 纵向转移归因（作者三轮 + 我们三轮：full↔partial 的变化归到第一方 / 第三方 / 依赖集变化） | 1 天，零新测量 | "IPv6 增长是运营者做的还是 CDN 迁移带来的" |
-| 15 | 供需缺口：网站侧 AAAA 率 vs APNIC/Google 用户侧采用率（日本用户 ~50% vs 网站 15%） | 半天 | 一张图讲清十国 |
+| 15 | 供需缺口：网站侧 AAAA 率 vs APNIC/Google 用户侧采用率（日本用户 ~50% vs 网站 15%） | ✅ 2026-09-21（lsh，findings A24：ρ = 0.60；日本供需比 0.27；意/韩网站侧反超；`figures/supply_demand_*.pdf`） | 一张图讲清十国 |
 | 16 | 本地轮（9 国 VPS + 中国境内）：双 vantage 差异 | 已计划 | geo 维度主菜 |
 
 ## 需要导师拍板
@@ -74,7 +74,7 @@
 |---|---|---|---|
 | 13 | Formal IP→ASN (pyasn + RouteViews RIB) extending #2 to all hosters | half a day | paper-grade "who provides each country's IPv6" table |
 | 14 | Attribution of longitudinal transitions (authors' 3 rounds + ours: full↔partial changes attributed to first-party / third-party / dependency-set changes) | 1 day, no new measurement | "is IPv6 growth operators' work or CDN migration?" |
-| 15 | Supply–demand gap: website-side AAAA vs APNIC/Google user-side adoption (Japan users ~50% vs sites 15%) | half a day | one figure that explains ten countries |
+| 15 | Supply–demand gap: website-side AAAA vs APNIC/Google user-side adoption (Japan users ~50% vs sites 15%) | ✅ 2026-09-21 (lsh, findings A24: ρ = 0.60; Japan supply/demand 0.27; Italy/Korea sites exceed users; `figures/supply_demand_*.pdf`) | one figure that explains ten countries |
 | 16 | Local rounds (9 VPSs + China in-country): dual-vantage differences | planned | the geo dimension's main course |
 
 ## Decisions for the advisor
