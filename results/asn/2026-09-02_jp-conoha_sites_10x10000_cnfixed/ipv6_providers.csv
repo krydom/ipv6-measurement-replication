@@ -1,0 +1,750 @@
+country,asn,org,as_cc,sites,share_pct,cum_pct
+Japan,13335,Cloudflare,US,787,52.9,52.9
+Japan,16509,Amazon,US,399,26.8,79.7
+Japan,20940,Akamai,NL,88,5.9,85.6
+Japan,54113,Fastly,US,29,1.9,87.5
+Japan,24282,KAGOYA JAPAN Inc.,JP,24,1.6,89.1
+Japan,8075,Microsoft,US,23,1.5,90.7
+Japan,15169,Google,US,19,1.3,91.9
+Japan,396982,Google,US,13,0.9,92.8
+Japan,2497,Internet Initiative Japan Inc.,JP,11,0.7,93.6
+Japan,209242,Cloudflare,US,11,0.7,94.3
+Japan,9370,SAKURA Internet Inc.,JP,10,0.7,95.0
+Japan,9371,SAKURA Internet Inc.,JP,10,0.7,95.6
+Japan,7684,SAKURA Internet Inc.,JP,8,0.5,96.2
+Japan,7506,"GMO Internet, Inc.",JP,5,0.3,96.5
+Japan,19551,Incapsula Inc,US,5,0.3,96.8
+Japan,2518,BIGLOBE Inc.,JP,4,0.3,97.1
+Japan,17511,OPTAGE Inc.,JP,3,0.2,97.3
+Japan,63949,Akamai,SG,3,0.2,97.5
+Japan,17514,Otsuka Corp.,JP,3,0.2,97.7
+Japan,2907,Research Organization of Information and Systems,JP,3,0.2,97.9
+Japan,26347,"New Dream Network, LLC",US,2,0.1,98.1
+Japan,43317,SIA VEESP,LV,2,0.1,98.2
+Japan,7690,Mirai Communication Network Inc.,JP,2,0.1,98.3
+Japan,24253,J-Stream Inc.,JP,2,0.1,98.5
+Japan,2516,KDDI CORPORATION,JP,1,0.1,98.5
+Japan,54994,Meteverse Limited.,CA,1,0.1,98.6
+Japan,,(unrouted),,1,0.1,98.7
+Japan,2635,"Automattic, Inc",US,1,0.1,98.7
+Japan,9355,National Institute of Information and Communicat,JP,1,0.1,98.8
+Japan,197540,netcup GmbH,DE,1,0.1,98.9
+Japan,24278,USEN CORPORATION,JP,1,0.1,98.9
+Japan,17932,Japan Advanced Institute of Science and Technolo,JP,1,0.1,99.0
+Japan,2914,"NTT America, Inc.",US,1,0.1,99.1
+Japan,10013,"FreeBit Co.,Ltd.",JP,1,0.1,99.1
+Japan,14537,Continent 8 LLC,US,1,0.1,99.2
+Japan,58791,"GMO Internet, Inc.",JP,1,0.1,99.3
+Japan,10006,"SECOM Trust Systems Co.,Ltd.",JP,1,0.1,99.3
+Japan,2500,WIDE Project,JP,1,0.1,99.4
+Japan,31898,Oracle Corporation,US,1,0.1,99.5
+Japan,141995,Contabo Asia Private Limited,SG,1,0.1,99.5
+Japan,17701,Seinan Gakuin University,JP,1,0.1,99.6
+Japan,7522,"STNet, Incorporated",JP,1,0.1,99.7
+Japan,7668,Hokuriku Telecommunication Network Co.,JP,1,0.1,99.7
+Japan,47583,Hostinger International Limited,CY,1,0.1,99.8
+Japan,16276,OVH SAS,FR,1,0.1,99.9
+Japan,18144,"Enecom,Inc.",JP,1,0.1,99.9
+Japan,20756,NAMESHIELD SAS,FR,1,0.1,100.0
+China,13335,Cloudflare,US,950,31.3,31.3
+China,4134,"No.31,Jin-rong Street",CN,306,10.1,41.4
+China,4837,CHINA UNICOM China169 Backbone,CN,272,9.0,50.3
+China,37963,Alibaba,CN,124,4.1,54.4
+China,4538,China Education and Research Network Center,CN,107,3.5,57.9
+China,54994,Meteverse Limited.,CA,98,3.2,61.2
+China,9808,"China Mobile Communications Group Co., Ltd.",CN,91,3.0,64.2
+China,20940,Akamai,NL,69,2.3,66.4
+China,138407,The Internet Data Center of Guizhou Mobile Commu,CN,57,1.9,68.3
+China,23910,China Next Generation Internet CERNET2,CN,56,1.8,70.2
+China,139341,ACE,SG,53,1.7,71.9
+China,16509,Amazon,US,50,1.6,73.6
+China,24429,Alibaba,CN,41,1.4,74.9
+China,4808,China Unicom Beijing Province Network,CN,34,1.1,76.0
+China,24547,Hebei Mobile Communication Company Limited,CN,34,1.1,77.1
+China,139057,Edgenext Legend Dynasty Pte. Ltd.,SG,30,1.0,78.1
+China,56047,China Mobile communications corporation,CN,28,0.9,79.1
+China,55990,Huawei Cloud Service data center,CN,26,0.9,79.9
+China,58563,CHINANET Hubei province network,CN,25,0.8,80.7
+China,45090,Tencent,CN,24,0.8,81.5
+China,56041,China Mobile communications corporation,CN,22,0.7,82.2
+China,38283,CHINANET SiChuan Telecom Internet Data Center,CN,20,0.7,82.9
+China,24360,CERNET2 IX at Zhengzhou University,CN,19,0.6,83.5
+China,140292,CHINATELECOM Jiangsu province Suzhou 5G network,CN,17,0.6,84.1
+China,24367,CERNET2 IX at Zhejiang University,CN,17,0.6,84.7
+China,15169,Google,US,16,0.5,85.2
+China,24358,CERNET2 IX at Huazhong University of Science and,CN,16,0.5,85.7
+China,24353,CERNET2 IX at Xi'an Jiaotong University,CN,13,0.4,86.1
+China,24357,CERNET2 IX at South China University of Technolo,CN,12,0.4,86.5
+China,24362,CERNET2 IX at University of Science and Technolo,CN,12,0.4,86.9
+China,24355,CERNET2 IX at University of Electronic Science a,CN,12,0.4,87.3
+China,134420,Chongqing Telecom,CN,12,0.4,87.7
+China,133774,Fuzhou,CN,12,0.4,88.1
+China,136191,"YICHANG, Hubei Province, P.R.China.",CN,12,0.4,88.5
+China,24359,CERNET2 IX at Central South University,CN,11,0.4,88.9
+China,,(unrouted),,11,0.4,89.2
+China,58539,"Langfang,Hebei province, P.R.China",CN,11,0.4,89.6
+China,23724,"IDC, China Telecommunications Corporation",CN,10,0.3,89.9
+China,8075,Microsoft,US,10,0.3,90.3
+China,38365,"Beijing Baidu Netcom Science and Technology Co.,",CN,10,0.3,90.6
+China,4812,China Telecom (Group),CN,10,0.3,90.9
+China,24444,Shandong Mobile Communication Company Limited,CN,10,0.3,91.2
+China,56046,China Mobile communications corporation,CN,9,0.3,91.5
+China,58466,CHINANET Guangdong province network,CN,9,0.3,91.8
+China,24445,"Henan Mobile Communications Co.,Ltd",CN,9,0.3,92.1
+China,63949,Akamai,SG,8,0.3,92.4
+China,138169,China Telecom,CN,8,0.3,92.7
+China,133775,Xiamen,CN,8,0.3,92.9
+China,134774,CHINANET Guangdong province Shenzhen MAN network,CN,7,0.2,93.1
+China,17621,China Unicom Shanghai network,CN,7,0.2,93.4
+China,24400,"Shanghai Mobile Communications Co.,Ltd.",CN,7,0.2,93.6
+China,54113,Fastly,US,6,0.2,93.8
+China,4811,China Telecom (Group),CN,6,0.2,94.0
+China,139018,Henan Luoyang IDC,CN,6,0.2,94.2
+China,21859,Zenlayer Inc,US,5,0.2,94.4
+China,131325,CHINATELECOM JIANGSU province NANTONG MAN networ,CN,5,0.2,94.5
+China,63838,Hengyang,CN,5,0.2,94.7
+China,45102,Alibaba,CN,4,0.1,94.8
+China,45899,VNPT Corp,VN,4,0.1,95.0
+China,140329,CHINATELECOM Fujian province Fuzhou 5G network,CN,4,0.1,95.1
+China,56048,China Mobile Communicaitons Corporation,CN,4,0.1,95.2
+China,24356,CERNET2 IX at Chongqing University,CN,4,0.1,95.4
+China,138370,CERNET2 regional IX at Nanchang University,CN,4,0.1,95.5
+China,47583,Hostinger International Limited,CY,3,0.1,95.6
+China,7497,Computer Network Information Center of Chinese A,CN,3,0.1,95.7
+China,906,DMIT Cloud Services,US,3,0.1,95.8
+China,132203,Tencent,CN,3,0.1,95.9
+China,134760,"Shijiazhuang IDC network, CHINANET Hebei provinc",CN,3,0.1,96.0
+China,134772,CHINANET Guangdong province Dongguan MAN network,CN,3,0.1,96.1
+China,58593,"Shanghai Blue Cloud Technology Co.,Ltd",CN,3,0.1,96.2
+China,138915,Kaopu Cloud HK Limited,HK,3,0.1,96.3
+China,4859,The State Information Center of P.R.China,CN,3,0.1,96.4
+China,45061,"Shanghai Information Network Co.,Ltd.",CN,3,0.1,96.5
+China,56040,China Mobile communications corporation,CN,3,0.1,96.6
+China,139201,Jiangxi Jiujiang IDC,CN,3,0.1,96.7
+China,138378,CERNET2 regional IX at Yunnan University,CN,3,0.1,96.8
+China,133776,Quanzhou,CN,2,0.1,96.8
+China,17428,"21Vianet.Co.,Ltd",CN,2,0.1,96.9
+China,138997,Eons Data Communications Limited,HK,2,0.1,97.0
+China,200325,"BUNNYWAY, informacijske storitve d.o.o.",SI,2,0.1,97.0
+China,23848,"Shenzhen Ping An Communication Technology Co.,Lt",CN,2,0.1,97.1
+China,17622,China Unicom Guangzhou network,CN,2,0.1,97.2
+China,17623,China Unicom Shenzen network,CN,2,0.1,97.2
+China,138438,CERNET2 regional IX at Guangxi Normal University,CN,2,0.1,97.3
+China,141679,China Telecom Beijing Tianjin Hebei Big Data Ind,CN,2,0.1,97.4
+China,17816,China Unicom IP network China169 Guangdong provi,CN,2,0.1,97.4
+China,133118,China Unicom IP network,CN,2,0.1,97.5
+China,132833,China Telecom,CN,2,0.1,97.6
+China,134542,China Unicom IP network,CN,2,0.1,97.6
+China,23853,"Shanghai Data Solution Co., Ltd.",CN,2,0.1,97.7
+China,134765,CHINANET Yunnan province IDC1 network,CN,2,0.1,97.8
+China,137718,"Beijing Volcano Engine Technology Co., Ltd.",CN,2,0.1,97.8
+China,134763,CHINANET Guangdong province network,CN,2,0.1,97.9
+China,138393,CERNET2 regional IX at Guangxi University,CN,2,0.1,98.0
+China,134238,CHINANET Jiangx province IDC network,CN,2,0.1,98.0
+China,138440,CERNET2 regional IX at Hainan Normal University,CN,2,0.1,98.1
+China,17968,Daqing zhongji petroleum telecommunication const,CN,2,0.1,98.2
+China,136190,"JINHUA, ZHEJIANG Province, P.R.China.",CN,2,0.1,98.2
+China,132510,IDC ShanXi China Mobile communications corporati,CN,2,0.1,98.3
+China,56045,China Mobile communications corporation,CN,2,0.1,98.4
+China,137726,China Petroleum & Chemical Corporation,CN,2,0.1,98.4
+China,37936,"15F,Ideal Plaza No.58 Bei Si Huan Xi Road",CN,1,0.0,98.5
+China,53667,FranTech Solutions,US,1,0.0,98.5
+China,24368,CERNET2 IX at Xiamen University,CN,1,0.0,98.5
+China,139659,LUCIDACLOUD LIMITED,HK,1,0.0,98.6
+China,139080,The Internet Data Center of Sichuan Mobile Commu,CN,1,0.0,98.6
+China,138369,CERNET2 regional IX at Shenzhen University,CN,1,0.0,98.6
+China,151823,China Telecom,CN,1,0.0,98.6
+China,7690,Mirai Communication Network Inc.,JP,1,0.0,98.7
+China,134810,China Mobile Group JiLin communications corporat,CN,1,0.0,98.7
+China,4816,China Telecom (Group),CN,1,0.0,98.7
+China,58543,Guangdong,CN,1,0.0,98.8
+China,138950,Jiangsu Wuxi International IDC network,CN,1,0.0,98.8
+China,134764,CHINANET Guangdong province network,CN,1,0.0,98.8
+China,24151,China Internet Network Infomation Center,CN,1,0.0,98.9
+China,19551,Incapsula Inc,US,1,0.0,98.9
+China,24940,Hetzner Online GmbH,DE,1,0.0,98.9
+China,209242,Cloudflare,US,1,0.0,99.0
+China,207048,froxlor GmbH,DE,1,0.0,99.0
+China,12337,noris network AG,DE,1,0.0,99.0
+China,12322,Free SAS,FR,1,0.0,99.1
+China,55960,Beijing Guanghuan Xinwang Digital,CN,1,0.0,99.1
+China,14618,Amazon,US,1,0.0,99.1
+China,2635,"Automattic, Inc",US,1,0.0,99.2
+China,134766,CHINANET Yunnan province IDC2 network,CN,1,0.0,99.2
+China,152644,QINIU Limited,HK,1,0.0,99.2
+China,63835,"No.293,Wanbao Avenue",CN,1,0.0,99.3
+China,45062,"NetEase Building No.16 Ke Yun Road,",CN,1,0.0,99.3
+China,58811,CONAC (China Organizational Name Administration ,CN,1,0.0,99.3
+China,138376,CERNET2 regional IX at Ningxia University,CN,1,0.0,99.4
+China,140330,CHINATELECOM Fujian province Xiamen 5G network,CN,1,0.0,99.4
+China,134762,CHINANET Liaoning province Dalian MAN network,CN,1,0.0,99.4
+China,137702,"Nanjing, Jiangsu Province, P.R.China.",CN,1,0.0,99.5
+China,17775,shanghai science and technology network communic,CN,1,0.0,99.5
+China,4847,China Networks Inter-Exchange,CN,1,0.0,99.5
+China,23764,CTGNet,HK,1,0.0,99.6
+China,56006,"Shanghai Pudong Development Bank Co.,Ltd.",CN,1,0.0,99.6
+China,138421,China Unicom,CN,1,0.0,99.6
+China,135629,Ningxia West Cloud Data Technology Co.Ltd.,CN,1,0.0,99.7
+China,138381,CERNET2 regional IX at Guizhou University,CN,1,0.0,99.7
+China,136958,China Unicom Guangdong IP network,CN,1,0.0,99.7
+China,140293,CHINATELECOM Jiangsu province Changzhou 5G netwo,CN,1,0.0,99.8
+China,134756,CHINANET Nanjing Jishan IDC network,CN,1,0.0,99.8
+China,139007,UNICOM InnerMongolia province network,CN,1,0.0,99.8
+China,56044,China Mobile communications corporation,CN,1,0.0,99.9
+China,138377,CERNET2 regional IX at Qinghai Normal University,CN,1,0.0,99.9
+China,136959,China Unicom Guangdong IP network,CN,1,0.0,99.9
+China,18241,State Power Information Net,CN,1,0.0,100.0
+China,136188,"NINGBO, ZHEJIANG Province, P.R.China.",CN,1,0.0,100.0
+Korea,13335,Cloudflare,US,1684,88.0,88.0
+Korea,16509,Amazon,US,101,5.3,93.3
+Korea,20940,Akamai,NL,30,1.6,94.9
+Korea,200325,"BUNNYWAY, informacijske storitve d.o.o.",SI,23,1.2,96.1
+Korea,62041,Telegram Messenger Inc,VG,17,0.9,97.0
+Korea,15169,Google,US,15,0.8,97.8
+Korea,47583,Hostinger International Limited,CY,13,0.7,98.4
+Korea,8075,Microsoft,US,10,0.5,99.0
+Korea,54113,Fastly,US,7,0.4,99.3
+Korea,20473,"The Constant Company, LLC",US,2,0.1,99.4
+Korea,396982,Google,US,2,0.1,99.5
+Korea,63949,Akamai,SG,2,0.1,99.6
+Korea,60068,Datacamp Limited,GB,1,0.1,99.7
+Korea,141995,Contabo Asia Private Limited,SG,1,0.1,99.7
+Korea,45638,SYNERGY WHOLESALE PTY LTD,AU,1,0.1,99.8
+Korea,6939,Hurricane Electric LLC,US,1,0.1,99.8
+Korea,,(unrouted),,1,0.1,99.9
+Korea,209242,Cloudflare,US,1,0.1,99.9
+Korea,32338,Hostiserver Ltd,AI,1,0.1,100.0
+USA,13335,Cloudflare,US,2650,69.6,69.6
+USA,16509,Amazon,US,304,8.0,77.5
+USA,20940,Akamai,NL,250,6.6,84.1
+USA,54113,Fastly,US,222,5.8,89.9
+USA,8075,Microsoft,US,139,3.6,93.6
+USA,209242,Cloudflare,US,109,2.9,96.4
+USA,15169,Google,US,21,0.6,97.0
+USA,19551,Incapsula Inc,US,15,0.4,97.4
+USA,2635,"Automattic, Inc",US,11,0.3,97.7
+USA,14618,Amazon,US,9,0.2,97.9
+USA,396982,Google,US,8,0.2,98.1
+USA,63949,Akamai,SG,7,0.2,98.3
+USA,,(unrouted),,4,0.1,98.4
+USA,8070,Microsoft Corporation,US,4,0.1,98.5
+USA,200325,"BUNNYWAY, informacijske storitve d.o.o.",SI,4,0.1,98.6
+USA,32934,"Facebook, Inc.",US,3,0.1,98.7
+USA,20473,"The Constant Company, LLC",US,3,0.1,98.8
+USA,13506,United States Department of the Treasury,US,2,0.1,98.8
+USA,6939,Hurricane Electric LLC,US,2,0.1,98.9
+USA,24940,Hetzner Online GmbH,DE,2,0.1,98.9
+USA,16276,OVH SAS,FR,2,0.1,99.0
+USA,237,Merit Network Inc.,US,2,0.1,99.0
+USA,47583,Hostinger International Limited,CY,2,0.1,99.1
+USA,8560,IONOS SE,DE,2,0.1,99.1
+USA,26101,Yahoo Holdings Inc.,US,1,0.0,99.2
+USA,14907,Wikimedia Foundation Inc.,US,1,0.0,99.2
+USA,40027,Netflix Streaming Services Inc.,US,1,0.0,99.2
+USA,29992,U.S. Department of Veterans Affairs,US,1,0.0,99.2
+USA,19679,"Dropbox, Inc.",US,1,0.0,99.3
+USA,30037,"Fiserv Solutions, LLC",US,1,0.0,99.3
+USA,33905,Akamai International B.V.,NL,1,0.0,99.3
+USA,14061,"DigitalOcean, LLC",US,1,0.0,99.3
+USA,394923,Artfiles LLC,US,1,0.0,99.4
+USA,15130,U. S. Department of Justice,US,1,0.0,99.4
+USA,103,Northwestern University,US,1,0.0,99.4
+USA,4385,Rochester Institute of Technology,US,1,0.0,99.4
+USA,87,Indiana University,US,1,0.0,99.5
+USA,3778,Temple University,US,1,0.0,99.5
+USA,12148,Clemson University,US,1,0.0,99.5
+USA,1351,University of Vermont,US,1,0.0,99.6
+USA,210,Utah Education Network,US,1,0.0,99.6
+USA,25656,University of Mississippi,US,1,0.0,99.6
+USA,29848,West Chester University of Pennsylvania,US,1,0.0,99.6
+USA,18460,Fort Hays State University,US,1,0.0,99.7
+USA,19106,Andrews University,US,1,0.0,99.7
+USA,26810,U.S. Dept. of Health and Human Services,US,1,0.0,99.7
+USA,27630,XFERNET,US,1,0.0,99.7
+USA,102,U.S. National Science Foundation,US,1,0.0,99.8
+USA,54290,Hostwinds LLC.,US,1,0.0,99.8
+USA,7018,"AT&T Enterprises, LLC",US,1,0.0,99.8
+USA,30811,Optimizely AB,SE,1,0.0,99.8
+USA,31859,ANGELINA COUNTY,US,1,0.0,99.9
+USA,50,Oak Ridge National Laboratory,US,1,0.0,99.9
+USA,13765,Nedelco Inc.,US,1,0.0,99.9
+USA,50613,Advania Island ehf,IS,1,0.0,99.9
+USA,60606,PRO-ZETA a.s.,CZ,1,0.0,100.0
+USA,32244,"Liquid Web, L.L.C",US,1,0.0,100.0
+Germany,13335,Cloudflare,US,2160,53.7,53.7
+Germany,24940,Hetzner Online GmbH,DE,421,10.5,64.2
+Germany,16509,Amazon,US,281,7.0,71.2
+Germany,20940,Akamai,NL,208,5.2,76.4
+Germany,8560,IONOS SE,DE,111,2.8,79.1
+Germany,8075,Microsoft,US,57,1.4,80.6
+Germany,47447,23M GmbH,DE,48,1.2,81.8
+Germany,34762,Combell NV,BE,40,1.0,82.8
+Germany,197540,netcup GmbH,DE,39,1.0,83.7
+Germany,21499,Host Europe GmbH,DE,38,0.9,84.7
+Germany,6724,Strato GmbH,DE,37,0.9,85.6
+Germany,20546,SOPRADO GmbH,DE,36,0.9,86.5
+Germany,200325,"BUNNYWAY, informacijske storitve d.o.o.",SI,34,0.8,87.3
+Germany,60253,Host Europe GmbH,DE,33,0.8,88.2
+Germany,680,Verein zur Foerderung eines Deutschen Forschungs,DE,32,0.8,89.0
+Germany,54113,Fastly,US,26,0.6,89.6
+Germany,15817,"Robert Meyer trading as ""Mittwald CM Service Gmb",DE,24,0.6,90.2
+Germany,396982,Google,US,19,0.5,90.7
+Germany,20773,Host Europe GmbH,DE,18,0.4,91.1
+Germany,209242,Cloudflare,US,15,0.4,91.5
+Germany,60068,Datacamp Limited,GB,13,0.3,91.8
+Germany,16276,OVH SAS,FR,11,0.3,92.1
+Germany,211582,ecomDATA GmbH,AT,11,0.3,92.4
+Germany,15598,NorthC Deutschland GmbH,DE,10,0.2,92.6
+Germany,30148,Sucuri,US,10,0.2,92.9
+Germany,24961,WIIT AG,DE,9,0.2,93.1
+Germany,12306,Plus.line AG,DE,8,0.2,93.3
+Germany,8648,dogado GmbH,DE,8,0.2,93.5
+Germany,553,Universitaet Stuttgart,DE,7,0.2,93.7
+Germany,8422,NetCologne Gesellschaft fur Telekommunikation mb,DE,6,0.1,93.8
+Germany,47583,Hostinger International Limited,CY,6,0.1,94.0
+Germany,12337,noris network AG,DE,5,0.1,94.1
+Germany,12816,Leibniz-Rechenzentrum,DE,5,0.1,94.2
+Germany,61157,PlusServer GmbH,DE,5,0.1,94.3
+Germany,205876,Hoasted B.V.,NL,5,0.1,94.5
+Germany,15169,Google,US,5,0.1,94.6
+Germany,34240,manitu GmbH,DE,4,0.1,94.7
+Germany,3320,Deutsche Telekom AG,DE,4,0.1,94.8
+Germany,2857,Johannes Gutenberg-Universitaet Mainz,DE,4,0.1,94.9
+Germany,20857,Signet B.V.,NL,4,0.1,95.0
+Germany,58212,dataforest GmbH,DE,4,0.1,95.1
+Germany,14061,"DigitalOcean, LLC",US,4,0.1,95.2
+Germany,,(unrouted),,4,0.1,95.3
+Germany,16188,punkt.de GmbH,DE,4,0.1,95.4
+Germany,5539,SpaceNet AG,DE,4,0.1,95.5
+Germany,44066,firstcolo GmbH,DE,4,0.1,95.6
+Germany,24971,MasterDC s.r.o.,CZ,4,0.1,95.7
+Germany,58010,uvensys GmbH,DE,3,0.1,95.7
+Germany,2635,"Automattic, Inc",US,3,0.1,95.8
+Germany,9044,BSE Software GmbH,CH,3,0.1,95.9
+Germany,205948,creoline GmbH,DE,3,0.1,96.0
+Germany,38927,Net-Build GmbH,DE,3,0.1,96.0
+Germany,42473,Anexia Cloud Solutions GmbH,AT,3,0.1,96.1
+Germany,24679,kyberio GmbH,DE,3,0.1,96.2
+Germany,200062,Optitrust GmbH,DE,3,0.1,96.3
+Germany,60781,LeaseWeb Netherlands B.V.,NL,3,0.1,96.3
+Germany,13101,TNG Stadtnetz GmbH,DE,3,0.1,96.4
+Germany,202577,Kommunale Datenverarbeitungszentrale Rhein-Erft-,DE,3,0.1,96.5
+Germany,8972,Host Europe GmbH,DE,3,0.1,96.6
+Germany,47302,cyon AG,CH,3,0.1,96.6
+Germany,44486,"Oliver Horscht is trading as ""SYNLINQ""",DE,3,0.1,96.7
+Germany,29222,Infomaniak Network SA,CH,3,0.1,96.8
+Germany,208058,InnoGames GmbH,DE,2,0.0,96.8
+Germany,25291,SysEleven GmbH,DE,2,0.0,96.9
+Germany,8365,Man-da.de GmbH,DE,2,0.0,96.9
+Germany,19551,Incapsula Inc,US,2,0.0,97.0
+Germany,8881,1&1 Versatel GmbH,DE,2,0.0,97.0
+Germany,198145,SWM Services GmbH,DE,2,0.0,97.1
+Germany,48314,Michael Sebastian Schinzel trading as IP-Project,DE,2,0.0,97.1
+Germany,25394,MK Netzdienste Verwaltungs GmbH trading as MK Ne,DE,2,0.0,97.2
+Germany,24956,Gaertner Datensysteme GmbH & Co. KG,DE,2,0.0,97.2
+Germany,15943,wilhelm.tel GmbH,DE,2,0.0,97.3
+Germany,8875,sinma GmbH,DE,2,0.0,97.3
+Germany,16097,HL komm Telekommunikations GmbH,DE,2,0.0,97.4
+Germany,35206,NovaTrend Services GmbH,CH,2,0.0,97.4
+Germany,47147,Anexia Cloud Solutions GmbH,AT,2,0.0,97.5
+Germany,60380,Michael Rottmann trading as Pixel X e.K.,DE,2,0.0,97.5
+Germany,12859,BIT BV,NL,2,0.0,97.6
+Germany,44700,Haendle & Korte GmbH,DE,2,0.0,97.6
+Germany,34225,SpeedPartner GmbH,DE,2,0.0,97.7
+Germany,8767,M-net Telekommunikations GmbH,DE,2,0.0,97.7
+Germany,29624,Krick Management GmbH trading as iWelt GmbH + Co,DE,2,0.0,97.8
+Germany,9211,Nawork Internet Informationssysteme GmbH,DE,2,0.0,97.8
+Germany,15456,InterNetX GmbH,DE,2,0.0,97.9
+Germany,9067,one4vision GmbH,DE,2,0.0,97.9
+Germany,201206,Droptop GmbH,DE,2,0.0,98.0
+Germany,41504,ARCOS-AS,DE,2,0.0,98.0
+Germany,3549,"Level 3 Parent, LLC",US,2,0.0,98.1
+Germany,201318,Suedwestfalen-IT,DE,2,0.0,98.1
+Germany,29423,gridscale GmbH,DE,2,0.0,98.2
+Germany,29686,Jonas Frey trading as Probe Networks,DE,1,0.0,98.2
+Germany,43193,Bayerisches Landesamt fuer Steuern,DE,1,0.0,98.2
+Germany,16075,TAZ-AS,DE,1,0.0,98.3
+Germany,8495,INTERNET AG Global Network,DE,1,0.0,98.3
+Germany,47610,RWTH Aachen University,DE,1,0.0,98.3
+Germany,205411,WIIT AG,DE,1,0.0,98.3
+Germany,8520,SITS Deutschland GmbH,DE,1,0.0,98.4
+Germany,5520,Universitaet zu Koeln,DE,1,0.0,98.4
+Germany,29484,Ruhr-Universitaet Bochum,DE,1,0.0,98.4
+Germany,61352,Staatsbetrieb Saechsische Informatik Dienste,DE,1,0.0,98.4
+Germany,12731,IPHH Internet Port Hamburg GmbH,DE,1,0.0,98.5
+Germany,51088,A2B IP B.V.,NL,1,0.0,98.5
+Germany,216331,Tralios IT GmbH,DE,1,0.0,98.5
+Germany,48635,Your Hosting B.V.,NL,1,0.0,98.5
+Germany,34953,RelAix Networks GmbH,DE,1,0.0,98.6
+Germany,34127,Flughafen Muenchen GmbH,DE,1,0.0,98.6
+Germany,29551,Aixit GmbH,DE,1,0.0,98.6
+Germany,12732,GutCon GmbH,DE,1,0.0,98.6
+Germany,15368,Intares GmbH,DE,1,0.0,98.7
+Germany,31027,GlobalConnect A/S,DK,1,0.0,98.7
+Germany,60955,Wavecon GmbH,DE,1,0.0,98.7
+Germany,201011,Core-Backbone GmbH,DE,1,0.0,98.7
+Germany,15703,TrueFullstaq B.V.,NL,1,0.0,98.8
+Germany,12843,TelemaxX Telekommunikation GmbH,DE,1,0.0,98.8
+Germany,9150,ML Consultancy,NL,1,0.0,98.8
+Germany,63949,Akamai,SG,1,0.0,98.8
+Germany,32338,Hostiserver Ltd,AI,1,0.0,98.9
+Germany,34549,meerfarbig GmbH & Co. KG,DE,1,0.0,98.9
+Germany,210759,Stadt Bremerhaven trading as Betrieb fuer Inform,DE,1,0.0,98.9
+Germany,8925,teuto.net Netzdienste GmbH,DE,1,0.0,98.9
+Germany,205427,i22 Digitalagentur GmbH,DE,1,0.0,99.0
+Germany,41981,Flying Circus Internet Operations GmbH,DE,1,0.0,99.0
+Germany,202040,SCT Schiele GmbH,DE,1,0.0,99.0
+Germany,29140,Hostserver GmbH,DE,1,0.0,99.0
+Germany,60824,Fraunhofer-Gesellschaft zur Foerderung der angew,DE,1,0.0,99.1
+Germany,34309,Link11 GmbH,DE,1,0.0,99.1
+Germany,41480,Systemec BV,NL,1,0.0,99.1
+Germany,21069,METANET AG,CH,1,0.0,99.1
+Germany,44949,Gigacodes GmbH,DE,1,0.0,99.2
+Germany,40509,"Fly.io, Inc.",US,1,0.0,99.2
+Germany,199753,UD Media GmbH,DE,1,0.0,99.2
+Germany,20902,DegNet GmbH,DE,1,0.0,99.2
+Germany,33828,iptoX GmbH,DE,1,0.0,99.3
+Germany,200797,UBN24 GmbH,DE,1,0.0,99.3
+Germany,199524,G-Core Labs S.A.,LU,1,0.0,99.3
+Germany,48344,Sven Wefels,DE,1,0.0,99.3
+Germany,15623,Cyberlink AG,CH,1,0.0,99.4
+Germany,213230,Hetzner Online GmbH,DE,1,0.0,99.4
+Germany,29802,"HIVELOCITY, Inc.",US,1,0.0,99.4
+Germany,31673,Uniserver Internet B.V.,NL,1,0.0,99.4
+Germany,204983,Cyberfusion B.V.,NL,1,0.0,99.5
+Germany,31477,Duocast B.V.,NL,1,0.0,99.5
+Germany,51167,Contabo GmbH,DE,1,0.0,99.5
+Germany,12941,intersaar GmbH,DE,1,0.0,99.5
+Germany,31103,Keyweb AG,DE,1,0.0,99.6
+Germany,44136,ODERLAND Webbhotell AB,SE,1,0.0,99.6
+Germany,202053,UpCloud Ltd,FI,1,0.0,99.6
+Germany,48254,20i Limited,GB,1,0.0,99.6
+Germany,35684,SHC Netzwerktechnik GmbH,DE,1,0.0,99.7
+Germany,207048,froxlor GmbH,DE,1,0.0,99.7
+Germany,15594,netzquadrat GmbH,DE,1,0.0,99.7
+Germany,8893,Artfiles New Media GmbH,DE,1,0.0,99.7
+Germany,29008,Niedermayr IT GmbH,DE,1,0.0,99.8
+Germany,9136,Wobcom GmbH,DE,1,0.0,99.8
+Germany,13045,htp GmbH,DE,1,0.0,99.8
+Germany,34372,VegaSystems GmbH & Co. KG,DE,1,0.0,99.8
+Germany,210333,Inter Krankenversicherung AG,DE,1,0.0,99.9
+Germany,20647,IPB Internet Provider in Berlin GmbH,DE,1,0.0,99.9
+Germany,9145,EWE TEL GmbH,DE,1,0.0,99.9
+Germany,15763,DOKOM Gesellschaft fuer Telekommunikation mbH,DE,1,0.0,99.9
+Germany,49855,PLUTEX GmbH,DE,1,0.0,100.0
+Germany,12886,LEW TelNet GmbH,DE,1,0.0,100.0
+Germany,25279,Treml+Sturm Datentechnik GmbH,DE,1,0.0,100.0
+India,13335,Cloudflare,US,2646,65.7,65.7
+India,16509,Amazon,US,607,15.1,80.7
+India,47583,Hostinger International Limited,CY,388,9.6,90.4
+India,20940,Akamai,NL,162,4.0,94.4
+India,15169,Google,US,67,1.7,96.1
+India,54113,Fastly,US,24,0.6,96.6
+India,8075,Microsoft,US,19,0.5,97.1
+India,48254,20i Limited,GB,11,0.3,97.4
+India,396982,Google,US,10,0.2,97.6
+India,209242,Cloudflare,US,9,0.2,97.9
+India,63949,Akamai,SG,7,0.2,98.0
+India,38185,"CDAC Noida, India",IN,6,0.1,98.2
+India,14061,"DigitalOcean, LLC",US,6,0.1,98.3
+India,16276,OVH SAS,FR,6,0.1,98.5
+India,4758,National Informatics Centre,IN,5,0.1,98.6
+India,200325,"BUNNYWAY, informacijske storitve d.o.o.",SI,4,0.1,98.7
+India,40009,"BitGravity, Inc.",US,4,0.1,98.8
+India,18229,CtrlS,IN,4,0.1,98.9
+India,24940,Hetzner Online GmbH,DE,3,0.1,99.0
+India,4755,TATA Communications formerly VSNL is Leading ISP,IN,2,0.0,99.0
+India,55824,NKN Core Network,IN,2,0.0,99.1
+India,,(unrouted),,2,0.0,99.1
+India,141995,Contabo Asia Private Limited,SG,2,0.0,99.2
+India,63420,"NetActuate, Inc",US,2,0.0,99.2
+India,132557,Sbi Cards And Payment Services Limited,IN,2,0.0,99.3
+India,51468,One.com A/S,DK,2,0.0,99.3
+India,24429,Alibaba,CN,2,0.0,99.4
+India,137661,Rajcomp Info Services Ltd.,IN,1,0.0,99.4
+India,45644,IT-Networking Department,IN,1,0.0,99.4
+India,138270,Home Credit India Finance Private Limited,IN,1,0.0,99.5
+India,9498,BHARTI Airtel Ltd.,IN,1,0.0,99.5
+India,132780,Indian Institute of Technology Delhi,IN,1,0.0,99.5
+India,24971,MasterDC s.r.o.,CZ,1,0.0,99.5
+India,152533,NATIONAL INSTITUTE OF TECHNOLOGY KARNATAKA,IN,1,0.0,99.6
+India,19551,Incapsula Inc,US,1,0.0,99.6
+India,8560,IONOS SE,DE,1,0.0,99.6
+India,20473,"The Constant Company, LLC",US,1,0.0,99.6
+India,17439,NTT COMMUNICATIONS INDIA NETWORK SERVICES PRIVAT,IN,1,0.0,99.7
+India,9583,Sify Limited,IN,1,0.0,99.7
+India,132420,"282, Sector 19",IN,1,0.0,99.7
+India,56166,IISER Bhopal Campus,IN,1,0.0,99.7
+India,135036,UCPL - NextG Network Provider,IN,1,0.0,99.8
+India,40509,"Fly.io, Inc.",US,1,0.0,99.8
+India,2635,"Automattic, Inc",US,1,0.0,99.8
+India,141288,National Institute Of Science Education And Rese,IN,1,0.0,99.8
+India,17754,Excellmedia,IN,1,0.0,99.9
+India,45638,SYNERGY WHOLESALE PTY LTD,AU,1,0.0,99.9
+India,39572,DataWeb Global Group B.V.,NL,1,0.0,99.9
+India,30148,Sucuri,US,1,0.0,99.9
+India,146943,Tier 4 Cloud Services,IN,1,0.0,100.0
+India,17917,Quadrant Televentures Limited,IN,1,0.0,100.0
+India,24186,RailTel Corporation of India Ltd,IN,1,0.0,100.0
+France,13335,Cloudflare,US,2712,70.9,70.9
+France,16276,OVH SAS,FR,298,7.8,78.7
+France,16509,Amazon,US,176,4.6,83.3
+France,20940,Akamai,NL,155,4.1,87.3
+France,29222,Infomaniak Network SA,CH,69,1.8,89.1
+France,54113,Fastly,US,48,1.3,90.4
+France,8075,Microsoft,US,39,1.0,91.4
+France,8560,IONOS SE,DE,39,1.0,92.4
+France,60362,alwaysdata SARL,FR,32,0.8,93.3
+France,47583,Hostinger International Limited,CY,29,0.8,94.0
+France,12876,Scaleway SAS,FR,17,0.4,94.5
+France,203476,GANDI SAS,FR,16,0.4,94.9
+France,209242,Cloudflare,US,15,0.4,95.3
+France,34993,CYLLENE ITS SAS,FR,13,0.3,95.6
+France,24940,Hetzner Online GmbH,DE,13,0.3,95.9
+France,15169,Google,US,13,0.3,96.3
+France,28855,Octopuce s.a.r.l.,FR,12,0.3,96.6
+France,200325,"BUNNYWAY, informacijske storitve d.o.o.",SI,10,0.3,96.9
+France,16347,ADISTA SAS,FR,9,0.2,97.1
+France,396982,Google,US,8,0.2,97.3
+France,2200,Renater,FR,7,0.2,97.5
+France,29169,GANDI SAS,FR,6,0.2,97.6
+France,12322,Free SAS,FR,5,0.1,97.8
+France,205876,Hoasted B.V.,NL,5,0.1,97.9
+France,210403,Groupe LWS SARL,FR,5,0.1,98.0
+France,,(unrouted),,4,0.1,98.1
+France,20756,NAMESHIELD SAS,FR,4,0.1,98.2
+France,41405,Altinea SAS,FR,4,0.1,98.4
+France,31034,Aruba S.p.A.,IT,4,0.1,98.5
+France,60068,Datacamp Limited,GB,4,0.1,98.6
+France,197540,netcup GmbH,DE,3,0.1,98.6
+France,14061,"DigitalOcean, LLC",US,3,0.1,98.7
+France,209097,NETSYST SAS,FR,3,0.1,98.8
+France,34762,Combell NV,BE,3,0.1,98.9
+France,208058,InnoGames GmbH,DE,2,0.1,98.9
+France,20857,Signet B.V.,NL,2,0.1,99.0
+France,199441,Cosium sarl,FR,2,0.1,99.0
+France,204046,HOPLA SASU,FR,2,0.1,99.1
+France,20546,SOPRADO GmbH,DE,1,0.0,99.1
+France,8839,SDV6TM SAS,FR,1,0.0,99.1
+France,33185,Hive Data Center Inc.,CA,1,0.0,99.2
+France,8426,Claranet Limited,GB,1,0.0,99.2
+France,202053,UpCloud Ltd,FI,1,0.0,99.2
+France,29550,Team Blue Carrier Limited,GB,1,0.0,99.2
+France,208789,SENAT,FR,1,0.0,99.3
+France,13193,Keyyo SA,FR,1,0.0,99.3
+France,199426,XOOLOO SAS,FR,1,0.0,99.3
+France,2635,"Automattic, Inc",US,1,0.0,99.3
+France,34177,Celeste SAS,FR,1,0.0,99.4
+France,6724,Strato GmbH,DE,1,0.0,99.4
+France,63949,Akamai,SG,1,0.0,99.4
+France,47160,MOJI SAS,FR,1,0.0,99.5
+France,12731,IPHH Internet Port Hamburg GmbH,DE,1,0.0,99.5
+France,30801,Nomotech SAS,FR,1,0.0,99.5
+France,207481,Wurth IT GmbH,DE,1,0.0,99.5
+France,207108,AH CLOUD LTD,GB,1,0.0,99.6
+France,42585,Metaregistrar B.V.,NL,1,0.0,99.6
+France,60781,LeaseWeb Netherlands B.V.,NL,1,0.0,99.6
+France,32934,"Facebook, Inc.",US,1,0.0,99.6
+France,200797,UBN24 GmbH,DE,1,0.0,99.7
+France,199167,AZNETWORK SAS,FR,1,0.0,99.7
+France,40509,"Fly.io, Inc.",US,1,0.0,99.7
+France,205948,creoline GmbH,DE,1,0.0,99.7
+France,5539,SpaceNet AG,DE,1,0.0,99.8
+France,40994,Hohl IT e.U.,AT,1,0.0,99.8
+France,38927,Net-Build GmbH,DE,1,0.0,99.8
+France,39020,Comvive Servidores S.L.,ES,1,0.0,99.8
+France,1712,Renater,FR,1,0.0,99.9
+France,12601,Cegedim.Cloud SASU,FR,1,0.0,99.9
+France,2027,MilkyWan Association,FR,1,0.0,99.9
+France,205787,Public Cloud Ltd.,BG,1,0.0,99.9
+France,212547,Webu SARL-SCOP,FR,1,0.0,100.0
+France,197696,Evolix SARL,FR,1,0.0,100.0
+Italy,13335,Cloudflare,US,2345,70.0,70.0
+Italy,31034,Aruba S.p.A.,IT,289,8.6,78.6
+Italy,16509,Amazon,US,210,6.3,84.9
+Italy,20940,Akamai,NL,115,3.4,88.3
+Italy,16276,OVH SAS,FR,66,2.0,90.3
+Italy,8075,Microsoft,US,51,1.5,91.8
+Italy,24940,Hetzner Online GmbH,DE,46,1.4,93.2
+Italy,54113,Fastly,US,27,0.8,94.0
+Italy,47583,Hostinger International Limited,CY,27,0.8,94.8
+Italy,52030,Server Plan S.r.l.,IT,19,0.6,95.3
+Italy,12637,SEEWEB s.r.l.,IT,16,0.5,95.8
+Italy,396982,Google,US,15,0.4,96.3
+Italy,15169,Google,US,15,0.4,96.7
+Italy,60798,Servereasy Srl,IT,14,0.4,97.1
+Italy,200325,"BUNNYWAY, informacijske storitve d.o.o.",SI,14,0.4,97.6
+Italy,209242,Cloudflare,US,11,0.3,97.9
+Italy,8560,IONOS SE,DE,7,0.2,98.1
+Italy,60068,Datacamp Limited,GB,5,0.1,98.2
+Italy,51468,One.com A/S,DK,5,0.1,98.4
+Italy,29222,Infomaniak Network SA,CH,4,0.1,98.5
+Italy,29624,Krick Management GmbH trading as iWelt GmbH + Co,DE,3,0.1,98.6
+Italy,12779,IT.Gate S.p.A.,IT,3,0.1,98.7
+Italy,208058,InnoGames GmbH,DE,2,0.1,98.7
+Italy,39479,NS3 s.r.l.,IT,2,0.1,98.8
+Italy,20857,Signet B.V.,NL,2,0.1,98.9
+Italy,137,Consortium GARR,IT,2,0.1,98.9
+Italy,199524,G-Core Labs S.A.,LU,2,0.1,99.0
+Italy,,(unrouted),,2,0.1,99.0
+Italy,20473,"The Constant Company, LLC",US,2,0.1,99.1
+Italy,205876,Hoasted B.V.,NL,2,0.1,99.2
+Italy,197540,netcup GmbH,DE,2,0.1,99.2
+Italy,20546,SOPRADO GmbH,DE,1,0.0,99.3
+Italy,20836,CDLAN SpA,IT,1,0.0,99.3
+Italy,34222,ZONER a.s.,CZ,1,0.0,99.3
+Italy,20756,NAMESHIELD SAS,FR,1,0.0,99.3
+Italy,56958,Raiola Networks S.L.,ES,1,0.0,99.4
+Italy,35592,COOLHOUSING-AS,CZ,1,0.0,99.4
+Italy,39020,Comvive Servidores S.L.,ES,1,0.0,99.4
+Italy,9009,M247 Europe SRL,RO,1,0.0,99.5
+Italy,35179,Korbank S. A.,PL,1,0.0,99.5
+Italy,59715,Comune di San Benedetto del Tronto,IT,1,0.0,99.5
+Italy,200019,ALEXHOST SRL,MD,1,0.0,99.6
+Italy,38927,Net-Build GmbH,DE,1,0.0,99.6
+Italy,45012,dogado GmbH,DE,1,0.0,99.6
+Italy,29802,"HIVELOCITY, Inc.",US,1,0.0,99.6
+Italy,197075,Active Network S.p.A.,IT,1,0.0,99.7
+Italy,59943,Level 27 BVBA,BE,1,0.0,99.7
+Italy,29550,Team Blue Carrier Limited,GB,1,0.0,99.7
+Italy,19551,Incapsula Inc,US,1,0.0,99.8
+Italy,6939,Hurricane Electric LLC,US,1,0.0,99.8
+Italy,207481,Wurth IT GmbH,DE,1,0.0,99.8
+Italy,49981,WorldStream B.V.,NL,1,0.0,99.9
+Italy,206298,RKM Regional Kabel TV Moelltal und Telekommunika,AT,1,0.0,99.9
+Italy,47447,23M GmbH,DE,1,0.0,99.9
+Italy,203476,GANDI SAS,FR,1,0.0,99.9
+Italy,24971,MasterDC s.r.o.,CZ,1,0.0,100.0
+Italy,51167,Contabo GmbH,DE,1,0.0,100.0
+UK,13335,Cloudflare,US,3518,78.5,78.5
+UK,16509,Amazon,US,294,6.6,85.1
+UK,8075,Microsoft,US,185,4.1,89.2
+UK,20940,Akamai,NL,141,3.1,92.3
+UK,54113,Fastly,US,109,2.4,94.8
+UK,209242,Cloudflare,US,34,0.8,95.5
+UK,8560,IONOS SE,DE,32,0.7,96.2
+UK,15169,Google,US,25,0.6,96.8
+UK,48254,20i Limited,GB,17,0.4,97.2
+UK,200325,"BUNNYWAY, informacijske storitve d.o.o.",SI,12,0.3,97.4
+UK,60606,PRO-ZETA a.s.,CZ,12,0.3,97.7
+UK,24940,Hetzner Online GmbH,DE,8,0.2,97.9
+UK,16276,OVH SAS,FR,8,0.2,98.1
+UK,47583,Hostinger International Limited,CY,7,0.2,98.2
+UK,63949,Akamai,SG,6,0.1,98.3
+UK,396982,Google,US,5,0.1,98.5
+UK,786,Jisc Services Limited,GB,5,0.1,98.6
+UK,41000,Freethought Internet Limited,GB,4,0.1,98.7
+UK,41357,34SP.com Limited,GB,4,0.1,98.8
+UK,14061,"DigitalOcean, LLC",US,4,0.1,98.8
+UK,44684,Mythic Beasts Ltd,GB,4,0.1,98.9
+UK,35425,Iomart Managed Services Limited,GB,3,0.1,99.0
+UK,209082,Swlines Ltd,GB,2,0.0,99.0
+UK,20546,SOPRADO GmbH,DE,2,0.0,99.1
+UK,21221,Infopact Netwerkdiensten B.V.,NL,2,0.0,99.1
+UK,20857,Signet B.V.,NL,2,0.0,99.2
+UK,20473,"The Constant Company, LLC",US,2,0.0,99.2
+UK,19551,Incapsula Inc,US,2,0.0,99.3
+UK,2635,"Automattic, Inc",US,2,0.0,99.3
+UK,47002,Tiger Technologies LLC,US,2,0.0,99.4
+UK,203315,Web Wiz Ltd,GB,2,0.0,99.4
+UK,6939,Hurricane Electric LLC,US,2,0.0,99.4
+UK,60068,Datacamp Limited,GB,2,0.0,99.5
+UK,208058,InnoGames GmbH,DE,1,0.0,99.5
+UK,204089,Apollo Duck Media Ltd,GB,1,0.0,99.5
+UK,63420,"NetActuate, Inc",US,1,0.0,99.6
+UK,50300,CustodianDC Limited,GB,1,0.0,99.6
+UK,29802,"HIVELOCITY, Inc.",US,1,0.0,99.6
+UK,59943,Level 27 BVBA,BE,1,0.0,99.6
+UK,,(unrouted),,1,0.0,99.6
+UK,40092,HostPapa,US,1,0.0,99.7
+UK,12876,Scaleway SAS,FR,1,0.0,99.7
+UK,34762,Combell NV,BE,1,0.0,99.7
+UK,1136,KPN B.V.,NL,1,0.0,99.7
+UK,213185,Eta Heese,GB,1,0.0,99.8
+UK,45014,Nuco Technologies Ltd,GB,1,0.0,99.8
+UK,42708,Glesys AB,SE,1,0.0,99.8
+UK,29222,Infomaniak Network SA,CH,1,0.0,99.8
+UK,38927,Net-Build GmbH,DE,1,0.0,99.8
+UK,45644,IT-Networking Department,IN,1,0.0,99.9
+UK,29134,"Webglobe, s.r.o.",CZ,1,0.0,99.9
+UK,12731,IPHH Internet Port Hamburg GmbH,DE,1,0.0,99.9
+UK,12488,Krystal Hosting Ltd,GB,1,0.0,99.9
+UK,15395,Rackspace Ltd.,GB,1,0.0,100.0
+UK,212228,servinga GmbH,DE,1,0.0,100.0
+UK,197540,netcup GmbH,DE,1,0.0,100.0
+Russia,13335,Cloudflare,US,303,44.4,44.4
+Russia,197695,"""Domain names registrar REG.RU"", Ltd",RU,91,13.3,57.8
+Russia,9123,"JSC ""TIMEWEB""",RU,76,11.1,68.9
+Russia,25532,"LLC ""MASTERHOST""",RU,25,3.7,72.6
+Russia,13238,YANDEX LLC,RU,14,2.1,74.6
+Russia,50340,JSC Selectel,RU,14,2.1,76.7
+Russia,35278,SPRINTHOST.RU LLC,RU,12,1.8,78.4
+Russia,24940,Hetzner Online GmbH,DE,10,1.5,79.9
+Russia,210079,EuroByte LLC,RU,10,1.5,81.4
+Russia,209242,Cloudflare,US,10,1.5,82.8
+Russia,29182,JSC IOT,RU,7,1.0,83.9
+Russia,,(unrouted),,5,0.7,84.6
+Russia,47764,LLC VK,RU,4,0.6,85.2
+Russia,32338,Hostiserver Ltd,AI,4,0.6,85.8
+Russia,7979,"Servers.com, Inc.",US,4,0.6,86.4
+Russia,47583,Hostinger International Limited,CY,4,0.6,87.0
+Russia,44094,Webhost LLC,RU,4,0.6,87.5
+Russia,198068,CLOUD.DOG OU,EE,4,0.6,88.1
+Russia,51115,HLL LLC,RU,3,0.4,88.6
+Russia,200325,"BUNNYWAY, informacijske storitve d.o.o.",SI,3,0.4,89.0
+Russia,56694,LLC Smart Ape,RU,3,0.4,89.4
+Russia,198947,"JSC ""RetnNet""",RU,3,0.4,89.9
+Russia,215730,H2NEXUS CLOUD SERVICES - FZCO,AE,3,0.4,90.3
+Russia,49505,JSC Selectel,RU,3,0.4,90.8
+Russia,20940,Akamai,NL,3,0.4,91.2
+Russia,57073,LLC Wildberries,RU,2,0.3,91.5
+Russia,200000,Hosting Ukraine LTD,UA,2,0.3,91.8
+Russia,44128,Internet-Pro LLC,RU,2,0.3,92.1
+Russia,15169,Google,US,2,0.3,92.4
+Russia,197540,netcup GmbH,DE,2,0.3,92.7
+Russia,6697,Republican Unitary Telecommunication Enterprise ,BY,2,0.3,93.0
+Russia,26383,Baxet Group Inc.,US,2,0.3,93.3
+Russia,16276,OVH SAS,FR,2,0.3,93.5
+Russia,210756,EdgeCenter LLC,RU,2,0.3,93.8
+Russia,60144,3W Infra B.V.,NL,1,0.1,94.0
+Russia,208058,InnoGames GmbH,DE,1,0.1,94.1
+Russia,8359,MTS PJSC,RU,1,0.1,94.3
+Russia,3267,IDDQD-AS,RU,1,0.1,94.4
+Russia,200350,Yandex.Cloud LLC,RU,1,0.1,94.6
+Russia,211381,Podaon SIA,LV,1,0.1,94.7
+Russia,216071,SERVERS TECH FZCO,AE,1,0.1,94.9
+Russia,200019,ALEXHOST SRL,MD,1,0.1,95.0
+Russia,8732,JSC Comcor,RU,1,0.1,95.2
+Russia,31214,TIS Dialog LLC,RU,1,0.1,95.3
+Russia,44964,DATAPLANET Ltd.,RU,1,0.1,95.5
+Russia,21453,Flex Ltd.,RU,1,0.1,95.6
+Russia,54113,Fastly,US,1,0.1,95.7
+Russia,29425,Sakh.com LLC,RU,1,0.1,95.9
+Russia,24429,Alibaba,CN,1,0.1,96.0
+Russia,201848,Trader soft LLC,RU,1,0.1,96.2
+Russia,6939,Hurricane Electric LLC,US,1,0.1,96.3
+Russia,44112,SpaceWeb Ltd,RU,1,0.1,96.5
+Russia,16509,Amazon,US,1,0.1,96.6
+Russia,64432,Variti+ LLC,RU,1,0.1,96.8
+Russia,60651,Stek Kazan LLC,RU,1,0.1,96.9
+Russia,211112,Qrator Technologies FZ-LLC,AE,1,0.1,97.1
+Russia,41722,Miran Ltd.,RU,1,0.1,97.2
+Russia,29076,Citytelecom LLC,RU,1,0.1,97.4
+Russia,40630,"GridFury, LLC",US,1,0.1,97.5
+Russia,21100,ROUTE 95 LLC,US,1,0.1,97.7
+Russia,19318,"Interserver, Inc",US,1,0.1,97.8
+Russia,8342,JSC RTComm.RU,RU,1,0.1,97.9
+Russia,8981,Federal State Budgetary Educational Institution ,RU,1,0.1,98.1
+Russia,9162,The State Educational Institution of Higher Voca,RU,1,0.1,98.2
+Russia,12668,"LLC ""KomTehCentr""",RU,1,0.1,98.4
+Russia,201589,"""EDGEAM"" LLC",AM,1,0.1,98.5
+Russia,200487,OOO VPS,RU,1,0.1,98.7
+Russia,6856,"AO IK ""Informsvyaz-Chernozemye""",RU,1,0.1,98.8
+Russia,50596,Informatsionnye Tekhnologii LLC,RU,1,0.1,99.0
+Russia,47438,Pskovline Ltd.,RU,1,0.1,99.1
+Russia,48096,Enterprise Cloud Ltd.,RU,1,0.1,99.3
+Russia,39238,OKB PROGRESS LLC,RU,1,0.1,99.4
+Russia,14061,"DigitalOcean, LLC",US,1,0.1,99.6
+Russia,205090,FIRST SERVER LIMITED,GB,1,0.1,99.7
+Russia,56690,VNET LLC,RU,1,0.1,99.9
+Russia,3175,Citytelecom LLC,RU,1,0.1,100.0

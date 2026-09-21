@@ -408,6 +408,55 @@
   （`SOURCE.md`，抓取 `code/analysis/fetch_user_side_ipv6.py`）；图 `figures/supply_demand_<run>.{pdf,png}`
   （(a) 哑铃：每国用户侧 vs 网站侧，灰带 = 三源极差；(b) 散点 + y = x）。
 
+### A25. ✅ 谁在提供各国的 IPv6（origin ASN 视角）：十国 65% 的 AAAA 首页由 Cloudflare 发布；本土 AS 上的站 AAAA 率 11%（韩国 0%、日本 2.3%）vs 外来 AS 47%——缺口在各国的本土大托管商
+
+- **主张**：把 A12 的 Cloudflare 判定推广到全部托管商后，"代理式 IPv6"是十国的普遍结构：IPv6 由少数美系 CDN/云发布，
+  各国本土托管商基本没开。"网站侧 IPv6 率"实际上是"本国头部站点有多少挂在 Cloudflare/Akamai 上"的函数；
+  真正的缺口在每个国家托管站最多的本土商家（Xserver、KT、Beget、OVH、NIC…）以及 Amazon。
+- **方法（`code/analysis/asn_report.py`，2026-09-21）**：RouteViews route-views2/route-views6 RIB **2026-09-04**（10 国轮窗口中点）→ pyasn 最长前缀匹配
+  origin AS；AS 名称与注册国来自 `autnums.html`。每站取首页主机第一个 A / AAAA；"本土" = AS 注册国 = 站点国；Cloudflare 单列（含美国站）；
+  分母 = 成功站 98,767。数据 `data/external/routeviews-20260904/`（SOURCE.md）。
+- **证据 1：AAAA 首页落在谁的 AS 上（`results/asn/<run>/summary_by_country.csv`）**
+
+  | 国家 | AAAA 站 | 本土 AS | **Cloudflare** | 其他全球 CDN·云 | 其他外来 | HHI | **本土 AS 上的站 AAAA 率** | **外来 AS 上的站 AAAA 率** | IPv4-only 站在本土 AS |
+  |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+  | Korea | 1,913 | 0.0 | **88.1** | 8.7 | 3.2 | 7783 | **0.0** | 40.4 | 64.9 |
+  | UK | 4,482 | 1.1 | 79.3 | 17.1 | 2.6 | 6239 | 6.5 | 48.9 | 16.4 |
+  | USA | 3,810 | 20.3 | 72.4 | 6.7 | 0.5 | 5001 | 15.8 | 64.3 | 73.4 |
+  | France | 3,826 | 11.7 | 71.3 | 11.5 | 5.5 | 5132 | 10.9 | 57.6 | 59.7 |
+  | Italy | 3,351 | 10.4 | 70.3 | 12.9 | 6.4 | 5033 | 11.5 | 43.1 | 40.4 |
+  | India | 4,029 | 0.9 | 65.9 | 22.3 | 10.9 | 4653 | 2.3 | 47.8 | 26.5 |
+  | Germany | 4,019 | 26.3 | 54.1 | 14.9 | 4.8 | 3094 | 22.4 | 56.1 | 61.3 |
+  | Japan | 1,489 | 6.5 | 53.6 | 38.5 | 1.3 | 3561 | **2.3** | 24.5 | 49.0 |
+  | Russia | 682 | 44.1 | 45.9 | 1.2 | 8.8 | 2314 | 3.8 | 20.6 | 84.5 |
+  | China | 3,036 | **56.0** | 31.3 | 5.3 | 7.4 | 1241 | 27.5 | 46.2 | 73.3 |
+  | ALL | 30,637 | 15.7 | **65.2** | 14.0 | 5.1 | 4254 | **11.2** | **46.6** | 56.7 |
+
+  ① **Cloudflare 一家发布了十国 65% 的 AAAA 首页**：韩国 88%、英国 79%、美法意印 66–72%；只有中国（31%，政策驱动的本土 IPv6）和俄罗斯
+  （46%，CF 在俄仅托管 3.5% 的站）低于一半。AAAA 站 origin AS 的 HHI 韩国 7,783、英国 6,239 = 准垄断；中国 1,241 最分散。
+  ② **同一国家里，站挂在本土 AS 还是外来 AS，AAAA 率差 4 倍**（11.2% vs 46.6%）。韩国本土 AS 上 5,900 站 AAAA 率 **0.0%**
+  （KT 2,163 站 0%、SK 747 站 0%、LG 523 站 0.2%、NAVER 438 站 0%）；日本 2.3%（Xserver 693 站 **0%**、Sakura 1.9–4.0%、IIJ 4.4%、
+  NTT Docomo Business 0%）；印度 2.3%（NIC 政府托管 284 站 1.8%）；俄罗斯 3.8%（DDoS-Guard 852 站 0.1%、Beget 595 站 0%、Timeweb 12%）。
+  欧洲本土商好一些：Hetzner 30%、IONOS 43%、Aruba 28%、OVH 14%。中国本土 27.5%，但**运营商高、云低**：ChinaNet 52%、Unicom 44%、
+  CERNET 71% vs Alibaba 7.5%、Tencent 6.8%（政策先到了运营商，没到云）。
+  ③ **Amazon 是多数国家最大的 IPv4-only 托管者**：AS16509 托管日本 **32.9%** 的头部站（3,258 站，AAAA 12%）、印度 22%（28%）、韩国 16%（6.5%）、
+  英国 15%（20%）、美国 13.5%（22.5%）——AWS 默认不给 AAAA（CloudFront/ALB 需显式开 dualstack），与 Cloudflare 的 72–88% 形成对照。
+  ④ **IPv4-only 站住在哪**：俄 84.5%、中 73%、美 73%、韩 65%、德 61%、法 60% 在本土 AS 上；英 16%、印 27% 在外来云上（主要是 Amazon）。
+  → 修复路径按国家不同：东亚/俄 = 本土前三大托管商开 AAAA；英印 = AWS 默认开 AAAA。
+  ⑤ **依赖侧（`blockers_by_asn.csv`，按"是该 partial 站阻塞者之一"的 partial 站占比）**：除中俄外，各国 partial 站的阻塞者都以 Amazon 为首
+  （日本 **70%**、美国 67%、英国 58%、印度 54%、德法意 50–53%），其后是 Google / Cloudflare / Fastly / Microsoft；本土平台居次——
+  日本 Yahoo! JAPAN 37% / LY 36%。中国第一是**中国移动 32%**（hm.baidu.com 等），俄罗斯是 **VK 两个 AS 35% + 21%**。
+  韩国 partial 站的阻塞者是 Cloudflare 46% / Amazon 41% / Google 30%；NAVER Cloud、Kakao 涉及全部站的 34% / 25%，
+  但它们拖住的多是本就 IPv4-only 的本土托管站。
+  ⑥ 观察：Cloudflare 第二 ASN **AS209242** 上的站 AAAA 率只有 31–46%（美 829 站 32.7%、英 31%、印 46%），远低于 AS13335 的 72–88%——
+  疑似对应某类产品/套餐或主动关闭（A12 的 opt-out 指标），待核。
+- **口径注记**：origin AS ≠ 托管商法人（转售、代管）；AS 注册国 ≠ 所有者国籍（Akamai 注册 NL、Hostinger CY、NAVER 云 SG 实体托管 438 韩站、
+  Meteverse CA = 阿里海外实体托管 227 中站，均按"外来"计——对韩国结论无影响，因这些 AS 的 AAAA 率同样为 0）。RIB 为单日快照，
+  路由日内漂移可忽略；`ASNone`（未路由）中国 167 站、俄 5 站。
+- **数据**：`results/asn/<run>/{summary_by_country,ipv6_providers,hosters_ipv6_rate,blockers_by_asn,site_asn}.csv` + `report.md`；
+  图 `figures/asn_providers_<run>.{pdf,png}`（(a) 各国 AAAA 首页按提供者类型构成；(b) 本土 vs 外来 AS 上的站的 AAAA 率）。
+  可扩展到 Tranco 两队列（同一脚本，需 Drive 归档的 resources.csv）。
+
 ## B. 原论文的边界（公允表述 = 我们的扩展空间）
 
 ### B1. ✅ 只查 AAAA，不测连通

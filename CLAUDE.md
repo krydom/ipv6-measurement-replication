@@ -207,6 +207,8 @@ www. 回退 ✅（捞回 3,770）→ 递补 6,092 ✅（中国缺 406）→ http
 CF 主动关闭率（JP 20.2%）、组织级反事实（四家公司 → Tranco full 23.2%））｜
 **进行中（2026-09-19 启动）**：IPv6-only 客户端实验（6k 站，`setup_ipv6only.sh` + `measure.py --ipv6-only`，A23）；
 DNS 链 + MX 三层就绪度 ✅（`dns_chain.py` → `results/dns_readiness/`：韩国 59.5% 头部域名 IPv6-only 解析不到、有 AAAA 站 6.1% 解析不到、MX AAAA 45% > 网页 31%，A22）；会议决策清单 `docs/meetings/2026-09-19-analysis-candidates.md` ｜
+**合作者（lsh）2026-09-21**：候选 #15 供需缺口 ✅（A24：用户侧 × 网站 AAAA ρ=0.60，日本供需比 0.27，意/韩网站侧反超）、
+#13 IP→ASN ✅（A25：Cloudflare 发布十国 65% 的 AAAA 首页；本土 AS 上的站 AAAA 率 11% vs 外来 47%，韩国本土 0%；`results/asn/`）｜
 下一步：各国本地轮（VPS，`docs/local-vantages.md`；中国 ~9/20）；导师要求文献锚定的深挖（候选见 roadmap §四.3）｜
 作者已于 2026-09-03 回信（VirusTotal + 爬虫源码，见 `docs/correspondence.md`），我方已回复并追问 VT 细节 ｜
 **路线图：`docs/roadmap.md`**。

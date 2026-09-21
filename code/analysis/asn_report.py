@@ -112,12 +112,13 @@ class ASDB:
 
 
 def bucket(org, as_cc, site_cc):
+    """Cloudflare 单列（含美国站，便于与 A12 对照）；其后本土优先（美国的 Google/Amazon、中国的 Alibaba/Tencent 算本土）。"""
     if org == "Cloudflare":
         return "cloudflare"
-    if org in GLOBAL_CDN_CLOUD:
-        return "global_cdn_cloud"
     if as_cc and as_cc == site_cc:
         return "domestic"
+    if org in GLOBAL_CDN_CLOUD:
+        return "global_cdn_cloud"
     return "other_foreign"
 
 
@@ -134,6 +135,7 @@ def main():
     ap.add_argument("--ipasn", default=str(REPO_ROOT / "data/external/routeviews-20260904/ipasn46_20260904.dat"))
     ap.add_argument("--asnames", default=str(REPO_ROOT / "data/external/routeviews-20260904/asnames.json"))
     ap.add_argument("--top", type=int, default=15)
+    ap.add_argument("--no-fig", action="store_true")
     a = ap.parse_args()
     raw = Path(a.raw_dir) if a.raw_dir else REPO_ROOT / "data/raw" / a.run
     proc = Path(a.processed_dir) if a.processed_dir else REPO_ROOT / "data/processed" / a.run
@@ -145,6 +147,7 @@ def main():
 
     home = {}                                     # site -> (country, a_ip, aaaa_ip)
     blk_sites = defaultdict(lambda: defaultdict(set))   # country -> asn -> sites (无 AAAA 第三方主机)
+    blk_part = defaultdict(lambda: defaultdict(set))    # 同上，仅 partial 站
     blk_hosts = defaultdict(lambda: defaultdict(set))
     with open(raw / "resources.csv", newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -157,6 +160,8 @@ def main():
             if r["first_party"] == "no" and not r["resource_AAAA"] and r["resource_A"]:
                 asn = db.asn(r["resource_A"].split(";")[0])
                 blk_sites[r["country"]][asn].add(s); blk_hosts[r["country"]][asn].add(h)
+                if m["class_dns"] == "partial":
+                    blk_part[r["country"]][asn].add(s)
 
     # 每站 ASN
     per_site = []   # country, site, asn4, asn6, org4, org6, bucket6, bucket4
@@ -171,7 +176,8 @@ def main():
     md += [f"# 谁在提供各国的 IPv6：origin ASN 视角（{a.run}）", "",
            f"> `code/analysis/asn_report.py`；IP→ASN = RouteViews RIB {Path(a.ipasn).name}（最长前缀匹配 origin AS），"
            f"AS 名称/注册国 = asnames.json。每站取首页主机第一个 A / AAAA。分母 = 成功站（含 www 回退）。", "",
-           "「本土」= AS 注册国 = 站点所属国；Cloudflare 单列；「其他全球 CDN·云」= " + " / ".join(o for o in ORG_MAP if o != "Cloudflare") +
+           "Cloudflare 单列（含美国站，便于与 A12 对照）；「本土」= AS 注册国 = 站点所属国（美国的 Google/Amazon、中国的 Alibaba/Tencent 算本土）；"
+           "「其他全球 CDN·云」= 外来的 " + " / ".join(o for o in ORG_MAP if o != "Cloudflare") +
            "；其余外来 AS 归「其他外来」。HHI = AAAA 站 origin ASN 的赫芬达尔指数（×10000，越大越集中）。", ""]
     md += ["## 1. 各国 AAAA 首页落在谁的 AS 上", "",
            "| 国家 | 成功站 | AAAA 站 | 本土 AS | Cloudflare | 其他全球 CDN·云 | 其他外来 | HHI | IPv4-only 站本土 AS 占比 | 本土 AS 上的站 AAAA 率 | 外来 AS 上的站 AAAA 率 |",
@@ -224,24 +230,103 @@ def main():
 
     # blockers by ASN
     blk_rows = []
-    md += ["## 4. 依赖侧：无 AAAA 的第三方主机按 origin ASN 汇总（拖住的站数，前 %d）" % a.top, ""]
+    md += ["## 4. 依赖侧：无 AAAA 的第三方主机按 origin ASN 汇总（前 %d）" % a.top, "",
+           "「涉及站」= 至少加载了一个该 ASN 上无 AAAA 第三方主机的成功站（粗口径，不套 classify 的功能性规则，含 IPv4-only 站）；"
+           "「其中 partial 站」= 这些站里首页有 AAAA 但被拖成 partial 的（该 ASN 是其阻塞者之一）。", ""]
     for c in countries:
-        tot = len([x for x in per_site if x[0] == c])
-        items = sorted(blk_sites[c].items(), key=lambda kv: -len(kv[1]))
-        md += [f"### {c}", "", "| # | ASN | 组织 | AS 国 | 无 AAAA 主机数 | 被拖住的站 | 占全国成功站 |", "|---:|---|---|---|---:|---:|---:|"]
+        L = [x for x in per_site if x[0] == c]; tot = len(L); npart = sum(1 for x in L if cls[x[1]]["class_dns"] == "partial")
+        items = sorted(blk_sites[c].items(), key=lambda kv: -len(blk_part[c][kv[0]]))
+        md += [f"### {c}（成功站 {tot}，partial {npart}）", "", "| # | ASN | 组织 | AS 国 | 无 AAAA 主机数 | 涉及站 | 其中 partial 站 | 占全国 partial |", "|---:|---|---|---|---:|---:|---:|---:|"]
         for i, (asn, sites) in enumerate(items, 1):
-            blk_rows.append([c, asn, db.org(asn), db.cc(asn), len(blk_hosts[c][asn]), len(sites), pct(len(sites), tot)])
+            np_ = len(blk_part[c][asn])
+            blk_rows.append([c, asn, db.org(asn), db.cc(asn), len(blk_hosts[c][asn]), len(sites), pct(len(sites), tot), np_, pct(np_, npart)])
             if i <= a.top:
-                md.append(f"| {i} | AS{asn} | {db.org(asn)} | {db.cc(asn)} | {len(blk_hosts[c][asn])} | {len(sites)} | {pct(len(sites), tot)}% |")
+                md.append(f"| {i} | AS{asn} | {db.org(asn)} | {db.cc(asn)} | {len(blk_hosts[c][asn])} | {len(sites)} | {np_} | {pct(np_, npart)}% |")
         md.append("")
-    write_csv(out / "blockers_by_asn.csv", ["country", "asn", "org", "as_cc", "hosts_without_aaaa", "sites_affected", "share_of_measured_pct"], blk_rows)
+    write_csv(out / "blockers_by_asn.csv", ["country", "asn", "org", "as_cc", "hosts_without_aaaa", "sites_affected", "share_of_measured_pct",
+                                            "partial_sites_affected", "share_of_partial_pct"], blk_rows)
 
     # per-site 明细（可复算）
     write_csv(out / "site_asn.csv", ["country", "site", "asn4", "asn6", "org4", "org6", "bucket6", "bucket4"],
               [list(x[:8]) for x in per_site])
+    md += [f"图：`figures/asn_providers_{a.run}.pdf|png`（(a) 各国 AAAA 首页按提供者类型构成；(b) 本土 AS vs 外来 AS 上的站的 AAAA 率）。", ""]
     (out / "report.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md[:20]))
     print("...\nwrote", out)
+    if not a.no_fig and len(countries) > 1:
+        make_figure(a.run, countries, per_site, REPO_ROOT / "figures")
+
+
+# 配色：dataviz 参考调色板前四槽（adjacent 校验通过）；文字用 ink 色
+C_DOM, C_CF, C_GLB, C_OTH = "#2a78d6", "#eb6834", "#1baf7a", "#eda100"
+C_SITE = "#86b6ef"
+C_TEXT, C_TEXT2, C_GRID, C_SURF, C_LINK = "#0b0b0b", "#52514e", "#e6e5e1", "#ffffff", "#c3c2b7"
+
+
+def make_figure(run, countries, per_site, fig_dir):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+    plt.rcParams.update({"font.size": 9, "axes.edgecolor": C_GRID, "axes.labelcolor": C_TEXT2, "xtick.color": C_TEXT2,
+                         "ytick.color": C_TEXT2, "text.color": C_TEXT, "pdf.fonttype": 42, "ps.fonttype": 42})
+    comp = {}
+    for c in countries:
+        L = [x for x in per_site if x[0] == c]; v6 = [x for x in L if x[8]]
+        b = Counter(x[6] for x in v6); n6 = len(v6) or 1
+        dom = [x for x in L if x[7] == "domestic"]; frn = [x for x in L if x[7] != "domestic"]
+        comp[c] = {"n6": len(v6), "domestic": b["domestic"] / n6, "cloudflare": b["cloudflare"] / n6,
+                   "global_cdn_cloud": b["global_cdn_cloud"] / n6, "other_foreign": b["other_foreign"] / n6,
+                   "rate_dom": (sum(1 for x in dom if x[8]) / len(dom)) if dom else float("nan"),
+                   "rate_frn": (sum(1 for x in frn if x[8]) / len(frn)) if frn else float("nan")}
+    order = sorted(countries, key=lambda c: -comp[c]["cloudflare"])
+    ys = list(range(len(order)))[::-1]
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(11, 4.6), gridspec_kw={"width_ratios": [1.35, 1], "wspace": 0.3})
+    fig.patch.set_facecolor(C_SURF)
+    # (a) 100% 堆叠条
+    segs = [("domestic", C_DOM, "domestic AS"), ("cloudflare", C_CF, "Cloudflare"),
+            ("global_cdn_cloud", C_GLB, "other global CDN / cloud"), ("other_foreign", C_OTH, "other foreign AS")]
+    for y, c in zip(ys, order):
+        left = 0.0
+        for key, col, _ in segs:
+            v = comp[c][key] * 100
+            ax.barh(y, v, left=left, height=0.62, color=col, edgecolor=C_SURF, linewidth=1.5)
+            if v >= 7:
+                ax.text(left + v / 2, y, f"{v:.0f}", ha="center", va="center", fontsize=7.5, color=C_SURF)
+            left += v
+        ax.text(101.5, y, f"n={comp[c]['n6']:,}", va="center", ha="left", fontsize=7.5, color=C_TEXT2)
+    ax.set_yticks(ys); ax.set_yticklabels(order, color=C_TEXT); ax.tick_params(axis="y", length=0)
+    ax.set_xlim(0, 118); ax.set_xticks(range(0, 101, 20)); ax.set_xlabel("share of sites with AAAA on the home page (%)")
+    ax.set_ylim(-0.7, len(order) - 0.3)
+    for sp in ("top", "right", "left"):
+        ax.spines[sp].set_visible(False)
+    ax.legend(handles=[Patch(facecolor=col, label=lab) for _, col, lab in segs], loc="upper center", bbox_to_anchor=(0.5, -0.16),
+              ncol=4, frameon=False, fontsize=7.5, handlelength=1.2, labelcolor=C_TEXT2, columnspacing=1.2)
+    ax.set_title("(a) Who originates the IPv6-enabled home pages (by origin AS)", loc="left", fontsize=10, color=C_TEXT)
+    # (b) 哑铃：本土 AS vs 外来 AS 上的站的 AAAA 率
+    for y, c in zip(ys, order):
+        d, f = comp[c]["rate_dom"] * 100, comp[c]["rate_frn"] * 100
+        bx.plot([d, f], [y, y], color=C_LINK, lw=1.4, zorder=1)
+        bx.plot(d, y, marker="o", ms=8, mfc=C_DOM, mec=C_SURF, mew=1.5, ls="", zorder=3)
+        bx.plot(f, y, marker="o", ms=8, mfc=C_SITE, mec=C_SURF, mew=1.5, ls="", zorder=3)
+        lo, hi = sorted([d, f])
+        bx.text(hi + 1.8, y, f"{hi:.0f}", va="center", ha="left", fontsize=8, color=C_TEXT2)
+        if round(lo) != round(hi):
+            bx.text(lo - 1.8, y, f"{lo:.0f}", va="center", ha="right", fontsize=8, color=C_TEXT2)
+    bx.set_yticks(ys); bx.set_yticklabels(order, color=C_TEXT); bx.tick_params(axis="y", length=0)
+    bx.set_xlim(-5, 78); bx.set_xticks(range(0, 71, 10)); bx.set_xlabel("share of sites with AAAA (%)")
+    bx.set_ylim(-0.7, len(order) - 0.3); bx.grid(axis="x", color=C_GRID, lw=0.6); bx.set_axisbelow(True)
+    for sp in ("top", "right", "left"):
+        bx.spines[sp].set_visible(False)
+    bx.legend(handles=[Line2D([], [], marker="o", ms=8, mfc=C_DOM, mec=C_SURF, mew=1.5, ls="", label="sites hosted on a domestic AS"),
+                       Line2D([], [], marker="o", ms=8, mfc=C_SITE, mec=C_SURF, mew=1.5, ls="", label="sites hosted on a foreign AS")],
+              loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=2, frameon=False, fontsize=7.5, handlelength=1.2, labelcolor=C_TEXT2)
+    bx.set_title("(b) AAAA rate by where the site is hosted", loc="left", fontsize=10, color=C_TEXT)
+    fig_dir.mkdir(exist_ok=True)
+    for ext in ("pdf", "png"):
+        fig.savefig(fig_dir / f"asn_providers_{run}.{ext}", dpi=220, bbox_inches="tight", facecolor=C_SURF)
+    print("figure:", fig_dir / f"asn_providers_{run}.png")
 
 
 if __name__ == "__main__":
