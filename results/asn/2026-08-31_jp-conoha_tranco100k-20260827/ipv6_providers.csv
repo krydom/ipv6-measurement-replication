@@ -1,0 +1,1090 @@
+country,asn,org,as_cc,sites,share_pct,cum_pct
+Tranco2026,13335,Cloudflare,US,26357,70.5,70.5
+Tranco2026,16509,Amazon,US,2514,6.7,77.3
+Tranco2026,20940,Akamai,NL,2099,5.6,82.9
+Tranco2026,54113,Fastly,US,927,2.5,85.4
+Tranco2026,15169,Google,US,543,1.5,86.8
+Tranco2026,8075,Microsoft,US,477,1.3,88.1
+Tranco2026,24940,Hetzner Online GmbH,DE,379,1.0,89.1
+Tranco2026,209242,Cloudflare,US,250,0.7,89.8
+Tranco2026,396982,Google,US,202,0.5,90.3
+Tranco2026,16276,OVH SAS,FR,166,0.4,90.8
+Tranco2026,200325,"BUNNYWAY, informacijske storitve d.o.o.",SI,155,0.4,91.2
+Tranco2026,47583,Hostinger International Limited,CY,155,0.4,91.6
+Tranco2026,63949,Akamai,SG,90,0.2,91.8
+Tranco2026,2635,"Automattic, Inc",US,88,0.2,92.1
+Tranco2026,13238,YANDEX LLC,RU,63,0.2,92.2
+Tranco2026,39572,DataWeb Global Group B.V.,NL,60,0.2,92.4
+Tranco2026,60068,Datacamp Limited,GB,60,0.2,92.6
+Tranco2026,14618,Amazon,US,49,0.1,92.7
+Tranco2026,32934,"Facebook, Inc.",US,47,0.1,92.8
+Tranco2026,20546,SOPRADO GmbH,DE,44,0.1,92.9
+Tranco2026,14061,"DigitalOcean, LLC",US,44,0.1,93.1
+Tranco2026,24429,Alibaba,CN,42,0.1,93.2
+Tranco2026,139341,ACE,SG,40,0.1,93.3
+Tranco2026,19551,Incapsula Inc,US,40,0.1,93.4
+Tranco2026,37963,Alibaba,CN,39,0.1,93.5
+Tranco2026,34762,Combell NV,BE,39,0.1,93.6
+Tranco2026,,(unrouted),,35,0.1,93.7
+Tranco2026,8560,IONOS SE,DE,32,0.1,93.8
+Tranco2026,4837,CHINA UNICOM China169 Backbone,CN,30,0.1,93.9
+Tranco2026,20473,"The Constant Company, LLC",US,29,0.1,93.9
+Tranco2026,54994,Meteverse Limited.,CA,26,0.1,94.0
+Tranco2026,10954,SERVICO FEDERAL DE PROCESSAMENTO DE DADOS - SERP,BR,24,0.1,94.1
+Tranco2026,6939,Hurricane Electric LLC,US,24,0.1,94.1
+Tranco2026,680,Verein zur Foerderung eines Deutschen Forschungs,DE,23,0.1,94.2
+Tranco2026,62041,Telegram Messenger Inc,VG,22,0.1,94.2
+Tranco2026,43037,SEZNAM-CZ,CZ,20,0.1,94.3
+Tranco2026,197540,netcup GmbH,DE,20,0.1,94.4
+Tranco2026,30148,Sucuri,US,17,0.0,94.4
+Tranco2026,208058,InnoGames GmbH,DE,17,0.0,94.4
+Tranco2026,14907,Wikimedia Foundation Inc.,US,16,0.0,94.5
+Tranco2026,45090,Tencent,CN,16,0.0,94.5
+Tranco2026,20857,Signet B.V.,NL,15,0.0,94.6
+Tranco2026,49981,WorldStream B.V.,NL,15,0.0,94.6
+Tranco2026,4134,"No.31,Jin-rong Street",CN,14,0.0,94.6
+Tranco2026,60781,LeaseWeb Netherlands B.V.,NL,12,0.0,94.7
+Tranco2026,15685,CASABLANCA INT a.s.,CZ,12,0.0,94.7
+Tranco2026,32338,Hostiserver Ltd,AI,12,0.0,94.7
+Tranco2026,139057,Edgenext Legend Dynasty Pte. Ltd.,SG,11,0.0,94.8
+Tranco2026,20847,Previder B.V.,NL,11,0.0,94.8
+Tranco2026,1103,SURF B.V.,NL,11,0.0,94.8
+Tranco2026,1653,Vetenskapsradet / SUNET,EU,11,0.0,94.9
+Tranco2026,29802,"HIVELOCITY, Inc.",US,11,0.0,94.9
+Tranco2026,63420,"NetActuate, Inc",US,11,0.0,94.9
+Tranco2026,12859,BIT BV,NL,11,0.0,95.0
+Tranco2026,12322,Free SAS,FR,10,0.0,95.0
+Tranco2026,29222,Infomaniak Network SA,CH,10,0.0,95.0
+Tranco2026,224,Sikt - Kunnskapssektorens Tjenesteleverandor,NO,10,0.0,95.0
+Tranco2026,24971,MasterDC s.r.o.,CZ,10,0.0,95.1
+Tranco2026,197695,"""Domain names registrar REG.RU"", Ltd",RU,10,0.0,95.1
+Tranco2026,34222,ZONER a.s.,CZ,10,0.0,95.1
+Tranco2026,51013,WebSupport s.r.o.,SK,9,0.0,95.1
+Tranco2026,9808,"China Mobile Communications Group Co., Ltd.",CN,9,0.0,95.2
+Tranco2026,3701,University of Oregon,US,9,0.0,95.2
+Tranco2026,44684,Mythic Beasts Ltd,GB,9,0.0,95.2
+Tranco2026,9123,"JSC ""TIMEWEB""",RU,9,0.0,95.2
+Tranco2026,53667,FranTech Solutions,US,8,0.0,95.3
+Tranco2026,27589,MOJOHOST,US,8,0.0,95.3
+Tranco2026,12306,Plus.line AG,DE,8,0.0,95.3
+Tranco2026,45899,VNPT Corp,VN,8,0.0,95.3
+Tranco2026,2852,CESNET z.s.p.o.,CZ,8,0.0,95.3
+Tranco2026,4538,China Education and Research Network Center,CN,8,0.0,95.4
+Tranco2026,18403,FPT Telecom Company,VN,8,0.0,95.4
+Tranco2026,12876,Scaleway SAS,FR,8,0.0,95.4
+Tranco2026,1659,Taiwan Academic Network (TANet) Information Cent,TW,8,0.0,95.4
+Tranco2026,48254,20i Limited,GB,8,0.0,95.4
+Tranco2026,202053,UpCloud Ltd,FI,8,0.0,95.5
+Tranco2026,27357,Rackspace Hosting,US,8,0.0,95.5
+Tranco2026,41231,Canonical Group Limited,GB,7,0.0,95.5
+Tranco2026,12337,noris network AG,DE,7,0.0,95.5
+Tranco2026,559,SWITCH,CH,7,0.0,95.5
+Tranco2026,32475,Internap Holding LLC,US,7,0.0,95.6
+Tranco2026,31898,Oracle Corporation,US,7,0.0,95.6
+Tranco2026,58010,uvensys GmbH,DE,7,0.0,95.6
+Tranco2026,553,Universitaet Stuttgart,DE,7,0.0,95.6
+Tranco2026,766,Entidad Publica Empresarial Red.es,ES,7,0.0,95.6
+Tranco2026,47447,23M GmbH,DE,7,0.0,95.7
+Tranco2026,29134,"Webglobe, s.r.o.",CZ,7,0.0,95.7
+Tranco2026,2200,Renater,FR,7,0.0,95.7
+Tranco2026,29182,JSC IOT,RU,7,0.0,95.7
+Tranco2026,24586,Intermax Group B.V.,NL,7,0.0,95.7
+Tranco2026,1916,Rede Nacional de Ensino e Pesquisa,BR,7,0.0,95.8
+Tranco2026,51167,Contabo GmbH,DE,7,0.0,95.8
+Tranco2026,7979,"Servers.com, Inc.",US,7,0.0,95.8
+Tranco2026,57073,LLC Wildberries,RU,6,0.0,95.8
+Tranco2026,21859,Zenlayer Inc,US,6,0.0,95.8
+Tranco2026,4808,China Unicom Beijing Province Network,CN,6,0.0,95.8
+Tranco2026,6724,Strato GmbH,DE,6,0.0,95.9
+Tranco2026,45102,Alibaba,CN,6,0.0,95.9
+Tranco2026,200244,Centralny Osrodek Informatyki,PL,6,0.0,95.9
+Tranco2026,786,Jisc Services Limited,GB,6,0.0,95.9
+Tranco2026,2611,BELNET,BE,6,0.0,95.9
+Tranco2026,50340,JSC Selectel,RU,6,0.0,95.9
+Tranco2026,199524,G-Core Labs S.A.,LU,6,0.0,96.0
+Tranco2026,34993,CYLLENE ITS SAS,FR,6,0.0,96.0
+Tranco2026,48635,Your Hosting B.V.,NL,6,0.0,96.0
+Tranco2026,60606,PRO-ZETA a.s.,CZ,6,0.0,96.0
+Tranco2026,40509,"Fly.io, Inc.",US,6,0.0,96.0
+Tranco2026,1930,"Fundacao para a Ciencia e a Tecnologia, I.P.",PT,6,0.0,96.0
+Tranco2026,43541,VSHOSTING-CDN,CZ,6,0.0,96.0
+Tranco2026,31034,Aruba S.p.A.,IT,6,0.0,96.1
+Tranco2026,23888,"National Telecommunication Corporation HQ,",PK,6,0.0,96.1
+Tranco2026,28855,Octopuce s.a.r.l.,FR,6,0.0,96.1
+Tranco2026,47764,LLC VK,RU,5,0.0,96.1
+Tranco2026,19679,"Dropbox, Inc.",US,5,0.0,96.1
+Tranco2026,49505,JSC Selectel,RU,5,0.0,96.1
+Tranco2026,10230,internet content provider,SG,5,0.0,96.1
+Tranco2026,21785,"Red Hat, Inc.",US,5,0.0,96.2
+Tranco2026,12816,Leibniz-Rechenzentrum,DE,5,0.0,96.2
+Tranco2026,16686,"easyDNS Technologies, Inc.",CA,5,0.0,96.2
+Tranco2026,56173,internet content provider,SG,5,0.0,96.2
+Tranco2026,33837,Fredrik Holmqvist,SE,5,0.0,96.2
+Tranco2026,25532,"LLC ""MASTERHOST""",RU,5,0.0,96.2
+Tranco2026,34240,manitu GmbH,DE,5,0.0,96.2
+Tranco2026,174,"Cogent Communications, LLC",US,5,0.0,96.3
+Tranco2026,39020,Comvive Servidores S.L.,ES,5,0.0,96.3
+Tranco2026,9044,BSE Software GmbH,CH,5,0.0,96.3
+Tranco2026,20773,Host Europe GmbH,DE,5,0.0,96.3
+Tranco2026,140292,CHINATELECOM Jiangsu province Suzhou 5G network,CN,5,0.0,96.3
+Tranco2026,8648,dogado GmbH,DE,5,0.0,96.3
+Tranco2026,3320,Deutsche Telekom AG,DE,5,0.0,96.3
+Tranco2026,8068,Microsoft,US,4,0.0,96.3
+Tranco2026,12732,GutCon GmbH,DE,4,0.0,96.4
+Tranco2026,51468,One.com A/S,DK,4,0.0,96.4
+Tranco2026,399358,"Anthropic, PBC",US,4,0.0,96.4
+Tranco2026,203055,Datacenter Luxembourg S.A.,LU,4,0.0,96.4
+Tranco2026,22548,Nucleo de Inf. e Coord. do Ponto BR - NIC.BR,BR,4,0.0,96.4
+Tranco2026,38244,VNG Corporation,VN,4,0.0,96.4
+Tranco2026,1853,ACONET,AT,4,0.0,96.4
+Tranco2026,29670,"Individual Network Berlin (""IN-Berlin"") e.V.",DE,4,0.0,96.4
+Tranco2026,42371,MAGEX Solutions Kft.,HU,4,0.0,96.4
+Tranco2026,19994,Rackspace Hosting,US,4,0.0,96.5
+Tranco2026,34309,Link11 GmbH,DE,4,0.0,96.5
+Tranco2026,56041,China Mobile communications corporation,CN,4,0.0,96.5
+Tranco2026,3303,Swisscom (Schweiz) AG,CH,4,0.0,96.5
+Tranco2026,8422,NetCologne Gesellschaft fur Telekommunikation mb,DE,4,0.0,96.5
+Tranco2026,153773,MetaQuotes Ltd,HK,4,0.0,96.5
+Tranco2026,5483,Magyar Telekom Plc.,HU,4,0.0,96.5
+Tranco2026,9370,SAKURA Internet Inc.,JP,4,0.0,96.5
+Tranco2026,7552,Viettel Group,VN,4,0.0,96.5
+Tranco2026,1955,KIFU (Governmental Info Tech Development Agency),HU,4,0.0,96.6
+Tranco2026,4811,China Telecom (Group),CN,4,0.0,96.6
+Tranco2026,15598,NorthC Deutschland GmbH,DE,4,0.0,96.6
+Tranco2026,29075,IELO-LIAZO SERVICES SAS,FR,4,0.0,96.6
+Tranco2026,23910,China Next Generation Internet CERNET2,CN,4,0.0,96.6
+Tranco2026,132203,Tencent,CN,4,0.0,96.6
+Tranco2026,29423,gridscale GmbH,DE,4,0.0,96.6
+Tranco2026,58466,CHINANET Guangdong province network,CN,4,0.0,96.6
+Tranco2026,29686,Jonas Frey trading as Probe Networks,DE,4,0.0,96.6
+Tranco2026,3216,"PJSC ""Vimpelcom""",RU,4,0.0,96.6
+Tranco2026,39287,Materialism s.r.l.,RO,4,0.0,96.7
+Tranco2026,63199,"CDS Global Cloud Co., Ltd",US,4,0.0,96.7
+Tranco2026,44964,DATAPLANET Ltd.,RU,4,0.0,96.7
+Tranco2026,135905,VIETNAM POSTS AND TELECOMMUNICATIONS GROUP,VN,4,0.0,96.7
+Tranco2026,205948,creoline GmbH,DE,4,0.0,96.7
+Tranco2026,55990,Huawei Cloud Service data center,CN,4,0.0,96.7
+Tranco2026,15817,"Robert Meyer trading as ""Mittwald CM Service Gmb",DE,4,0.0,96.7
+Tranco2026,41887,Prolocation B.V.,NL,4,0.0,96.7
+Tranco2026,41000,Freethought Internet Limited,GB,4,0.0,96.7
+Tranco2026,5539,SpaceNet AG,DE,4,0.0,96.8
+Tranco2026,47002,Tiger Technologies LLC,US,4,0.0,96.8
+Tranco2026,134351,Leaseweb Japan K.K.,JP,4,0.0,96.8
+Tranco2026,26347,"New Dream Network, LLC",US,4,0.0,96.8
+Tranco2026,40824,Webzilla Inc.,US,4,0.0,96.8
+Tranco2026,22989,"Free Software Foundation, Inc.",US,3,0.0,96.8
+Tranco2026,33070,Rackspace Hosting,US,3,0.0,96.8
+Tranco2026,33191,"Notion Labs, Inc.",US,3,0.0,96.8
+Tranco2026,36850,University of North Carolina at Chapel Hill,US,3,0.0,96.8
+Tranco2026,399522,"The Producers, Inc.",US,3,0.0,96.8
+Tranco2026,513,CERN - European Organization for Nuclear Researc,CH,3,0.0,96.8
+Tranco2026,87,Indiana University,US,3,0.0,96.9
+Tranco2026,1741,CSC - Tieteen tietotekniikan keskus Oy,FI,3,0.0,96.9
+Tranco2026,16326,SmalS vzw,BE,3,0.0,96.9
+Tranco2026,16347,ADISTA SAS,FR,3,0.0,96.9
+Tranco2026,42649,Baffin Bay Networks AB,SE,3,0.0,96.9
+Tranco2026,58563,CHINANET Hubei province network,CN,3,0.0,96.9
+Tranco2026,31103,Keyweb AG,DE,3,0.0,96.9
+Tranco2026,8070,Microsoft Corporation,US,3,0.0,96.9
+Tranco2026,8365,Man-da.de GmbH,DE,3,0.0,96.9
+Tranco2026,207048,froxlor GmbH,DE,3,0.0,96.9
+Tranco2026,41174,SiteVision AB,SE,3,0.0,96.9
+Tranco2026,20756,NAMESHIELD SAS,FR,3,0.0,96.9
+Tranco2026,211582,ecomDATA GmbH,AT,3,0.0,96.9
+Tranco2026,45179,SiteHost New Zealand,NZ,3,0.0,97.0
+Tranco2026,133775,Xiamen,CN,3,0.0,97.0
+Tranco2026,215740,Netulu Incorporated,US,3,0.0,97.0
+Tranco2026,48596,InterNetworX Management GmbH,DE,3,0.0,97.0
+Tranco2026,56837,Tigron bv,BE,3,0.0,97.0
+Tranco2026,24547,Hebei Mobile Communication Company Limited,CN,3,0.0,97.0
+Tranco2026,22512,OpenBSD,CA,3,0.0,97.0
+Tranco2026,8517,National Academic Network and Information Center,TR,3,0.0,97.0
+Tranco2026,6697,Republican Unitary Telecommunication Enterprise ,BY,3,0.0,97.0
+Tranco2026,198249,Ops One AG,CH,3,0.0,97.0
+Tranco2026,7684,SAKURA Internet Inc.,JP,3,0.0,97.0
+Tranco2026,31313,Serviciul de Telecomunicatii Speciale,RO,3,0.0,97.0
+Tranco2026,12595,Onworx BV,NL,3,0.0,97.1
+Tranco2026,2716,Universidade Federal do Rio Grande do Sul,BR,3,0.0,97.1
+Tranco2026,7859,pair Networks,US,3,0.0,97.1
+Tranco2026,25459,Eurofiber Cloud Infra B.V.,NL,3,0.0,97.1
+Tranco2026,200000,Hosting Ukraine LTD,UA,3,0.0,97.1
+Tranco2026,2107,ARNES,SI,3,0.0,97.1
+Tranco2026,35819,"Etihad Etisalat, a joint stock company",SA,3,0.0,97.1
+Tranco2026,24357,CERNET2 IX at South China University of Technolo,CN,3,0.0,97.1
+Tranco2026,59943,Level 27 BVBA,BE,3,0.0,97.1
+Tranco2026,61157,PlusServer GmbH,DE,3,0.0,97.1
+Tranco2026,213230,Hetzner Online GmbH,DE,3,0.0,97.1
+Tranco2026,8875,sinma GmbH,DE,3,0.0,97.1
+Tranco2026,210977,Triple Interactive B.V.,NL,3,0.0,97.1
+Tranco2026,12731,IPHH Internet Port Hamburg GmbH,DE,3,0.0,97.2
+Tranco2026,6855,"Slovak Telekom, a.s.",SK,3,0.0,97.2
+Tranco2026,15703,TrueFullstaq B.V.,NL,3,0.0,97.2
+Tranco2026,34779,"T-2, d.o.o.",SI,3,0.0,97.2
+Tranco2026,43614,Economia a.s.,CZ,3,0.0,97.2
+Tranco2026,21499,Host Europe GmbH,DE,3,0.0,97.2
+Tranco2026,19318,"Interserver, Inc",US,3,0.0,97.2
+Tranco2026,29789,"Reflected Networks, Inc.",US,3,0.0,97.2
+Tranco2026,4230,CLARO S.A.,BR,3,0.0,97.2
+Tranco2026,202509,Cloud City Oy,FI,3,0.0,97.2
+Tranco2026,12488,Krystal Hosting Ltd,GB,3,0.0,97.2
+Tranco2026,40027,Netflix Streaming Services Inc.,US,2,0.0,97.2
+Tranco2026,5408,National Infrastructures for Research and Techno,GR,2,0.0,97.2
+Tranco2026,37936,"15F,Ideal Plaza No.58 Bei Si Huan Xi Road",CN,2,0.0,97.3
+Tranco2026,51894,Mikrotikls SIA,LV,2,0.0,97.3
+Tranco2026,6185,Apple Inc.,US,2,0.0,97.3
+Tranco2026,44112,SpaceWeb Ltd,RU,2,0.0,97.3
+Tranco2026,8414,International Telecommunication Union,CH,2,0.0,97.3
+Tranco2026,35278,SPRINTHOST.RU LLC,RU,2,0.0,97.3
+Tranco2026,11019,"HAProxy Technologies, Inc.",US,2,0.0,97.3
+Tranco2026,212066,Buyuk Reklam Cozumleri LLC,TR,2,0.0,97.3
+Tranco2026,210275,Saudi Information Technology Company CJSC,SA,2,0.0,97.3
+Tranco2026,13535,"Ning Interactive, Inc.",US,2,0.0,97.3
+Tranco2026,3316,"Join-stock company ""Internet Exchange""MSK-IX""",RU,2,0.0,97.3
+Tranco2026,55836,Reliance Jio Infocomm Limited,IN,2,0.0,97.3
+Tranco2026,44133,IPAX GmbH,AT,2,0.0,97.3
+Tranco2026,62744,Quintex Alliance Consulting,US,2,0.0,97.3
+Tranco2026,24211,PT. Detik Ini JUga,ID,2,0.0,97.3
+Tranco2026,25394,MK Netzdienste Verwaltungs GmbH trading as MK Ne,DE,2,0.0,97.3
+Tranco2026,212477,RoyaleHosting BV,NL,2,0.0,97.3
+Tranco2026,25291,SysEleven GmbH,DE,2,0.0,97.3
+Tranco2026,36351,IBM Cloud,US,2,0.0,97.4
+Tranco2026,7922,"Comcast Cable Communications, LLC",US,2,0.0,97.4
+Tranco2026,26810,U.S. Dept. of Health and Human Services,US,2,0.0,97.4
+Tranco2026,137409,GSL Networks Pty LTD,AU,2,0.0,97.4
+Tranco2026,41064,Telefun SAS,FR,2,0.0,97.4
+Tranco2026,25248,RADIOKOMUNIKACE a.s.,CZ,2,0.0,97.4
+Tranco2026,55569,Criteo APAC,JP,2,0.0,97.4
+Tranco2026,9924,"Taiwan Fixed Network, Telco and Network Service ",TW,2,0.0,97.4
+Tranco2026,45644,IT-Networking Department,IN,2,0.0,97.4
+Tranco2026,212098,Jeroen van Brink trading as Infrapod,NL,2,0.0,97.4
+Tranco2026,8391,Knipp Medien und Kommunikation GmbH,DE,2,0.0,97.4
+Tranco2026,7497,Computer Network Information Center of Chinese A,CN,2,0.0,97.4
+Tranco2026,2516,KDDI CORPORATION,JP,2,0.0,97.4
+Tranco2026,38185,"CDAC Noida, India",IN,2,0.0,97.4
+Tranco2026,41357,34SP.com Limited,GB,2,0.0,97.4
+Tranco2026,400519,Developed Methods LLC,US,2,0.0,97.4
+Tranco2026,29484,Ruhr-Universitaet Bochum,DE,2,0.0,97.4
+Tranco2026,24362,CERNET2 IX at University of Science and Technolo,CN,2,0.0,97.4
+Tranco2026,198066,"Grupo Loading Systems, S.L.",ES,2,0.0,97.4
+Tranco2026,133119,China Unicom IP network,CN,2,0.0,97.5
+Tranco2026,47172,Greenhost BV,NL,2,0.0,97.5
+Tranco2026,202553,Dienst Uitvoering Onderwijs,NL,2,0.0,97.5
+Tranco2026,47160,MOJI SAS,FR,2,0.0,97.5
+Tranco2026,53164,UNIVERSIDADE FEDERAL DA BAHIA,BR,2,0.0,97.5
+Tranco2026,2857,Johannes Gutenberg-Universitaet Mainz,DE,2,0.0,97.5
+Tranco2026,15201,Universo Online S.A.,BR,2,0.0,97.5
+Tranco2026,31078,Alexej Senderkin,DE,2,0.0,97.5
+Tranco2026,4637,Telstra Global,HK,2,0.0,97.5
+Tranco2026,138169,China Telecom,CN,2,0.0,97.5
+Tranco2026,61098,Akenes SA,CH,2,0.0,97.5
+Tranco2026,26042,"FiberState, LLC",US,2,0.0,97.5
+Tranco2026,237,Merit Network Inc.,US,2,0.0,97.5
+Tranco2026,24358,CERNET2 IX at Huazhong University of Science and,CN,2,0.0,97.5
+Tranco2026,40630,"GridFury, LLC",US,2,0.0,97.5
+Tranco2026,39790,Web4U s.r.o.,CZ,2,0.0,97.5
+Tranco2026,8987,Amazon,US,2,0.0,97.5
+Tranco2026,10881,FUNPAR - Fundacao da UFPR para o DCTC,BR,2,0.0,97.5
+Tranco2026,12511,Die Schweizerische Post AG,CH,2,0.0,97.5
+Tranco2026,214673,mijn.host B.V.,NL,2,0.0,97.6
+Tranco2026,4758,National Informatics Centre,IN,2,0.0,97.6
+Tranco2026,5610,"O2 Czech Republic, a.s.",CZ,2,0.0,97.6
+Tranco2026,31245,Agence Tunisienne Internet - ATI - Agence Tunisi,TN,2,0.0,97.6
+Tranco2026,24013,SB Professional Services,SB,2,0.0,97.6
+Tranco2026,44066,firstcolo GmbH,DE,2,0.0,97.6
+Tranco2026,42388,Anexia Cloud Solutions GmbH,AT,2,0.0,97.6
+Tranco2026,210909,Tutao GmbH,DE,2,0.0,97.6
+Tranco2026,134762,CHINANET Liaoning province Dalian MAN network,CN,2,0.0,97.6
+Tranco2026,20860,IOMART CLOUD SERVICES LIMITED,GB,2,0.0,97.6
+Tranco2026,2108,Croatian Academic and Research Network,HR,2,0.0,97.6
+Tranco2026,39392,SuperNetwork,CZ,2,0.0,97.6
+Tranco2026,9121,Turk Telekomunikasyon Anonim Sirketi,TR,2,0.0,97.6
+Tranco2026,4782,Data Communication Business Group,TW,2,0.0,97.6
+Tranco2026,7162,Universo Online S.A.,BR,2,0.0,97.6
+Tranco2026,2497,Internet Initiative Japan Inc.,JP,2,0.0,97.6
+Tranco2026,7359,"CenturyLink Communications, LLC",US,2,0.0,97.6
+Tranco2026,3428,ESnet,US,2,0.0,97.6
+Tranco2026,13506,United States Department of the Treasury,US,2,0.0,97.7
+Tranco2026,8839,SDV6TM SAS,FR,2,0.0,97.7
+Tranco2026,56047,China Mobile communications corporation,CN,2,0.0,97.7
+Tranco2026,57672,Daniel James Austin,GB,2,0.0,97.7
+Tranco2026,13036,T-Mobile Czech Republic a.s.,CZ,2,0.0,97.7
+Tranco2026,60362,alwaysdata SARL,FR,2,0.0,97.7
+Tranco2026,20559,Fundaments B.V.,NL,2,0.0,97.7
+Tranco2026,210644,AEZA GROUP LLC,RU,2,0.0,97.7
+Tranco2026,12996,Domeneshop AS,NO,2,0.0,97.7
+Tranco2026,32097,"WholeSale Internet, Inc.",US,2,0.0,97.7
+Tranco2026,23848,"Shenzhen Ping An Communication Technology Co.,Lt",CN,2,0.0,97.7
+Tranco2026,81,MCNC,US,2,0.0,97.7
+Tranco2026,205787,Public Cloud Ltd.,BG,2,0.0,97.7
+Tranco2026,201771,ARABIAN INTERNET & COMMUNICATIONS SERVICES CO.LT,SA,2,0.0,97.7
+Tranco2026,50304,Blix Solutions AS,NO,2,0.0,97.7
+Tranco2026,51115,HLL LLC,RU,2,0.0,97.7
+Tranco2026,137,Consortium GARR,IT,2,0.0,97.7
+Tranco2026,204074,Nordisk Media Utveckling AB,SE,2,0.0,97.7
+Tranco2026,197942,Forsakringskassan,SE,2,0.0,97.7
+Tranco2026,24355,CERNET2 IX at University of Electronic Science a,CN,2,0.0,97.8
+Tranco2026,9509,Department of Employment and Workplace Relations,AU,2,0.0,97.8
+Tranco2026,8758,Iway AG,CH,2,0.0,97.8
+Tranco2026,17823,"T.H.NIC Co.,Ltd.",TH,2,0.0,97.8
+Tranco2026,4657,StarHub Ltd,SG,2,0.0,97.8
+Tranco2026,131447,POPIDC powered by CSLoxinfo,TH,2,0.0,97.8
+Tranco2026,29551,Aixit GmbH,DE,2,0.0,97.8
+Tranco2026,2602,Fondation RESTENA,LU,2,0.0,97.8
+Tranco2026,17428,"21Vianet.Co.,Ltd",CN,2,0.0,97.8
+Tranco2026,23902,Vietnam Internet network information center (VNN,VN,2,0.0,97.8
+Tranco2026,34086,T-Systems International GmbH,DE,2,0.0,97.8
+Tranco2026,37693,OOREDOO TUNISIE SA,TN,2,0.0,97.8
+Tranco2026,42473,Anexia Cloud Solutions GmbH,AT,2,0.0,97.8
+Tranco2026,4609,Companhia de Telecomunicacoes de Macau SARL,MO,2,0.0,97.8
+Tranco2026,38283,CHINANET SiChuan Telecom Internet Data Center,CN,2,0.0,97.8
+Tranco2026,4812,China Telecom (Group),CN,2,0.0,97.8
+Tranco2026,8732,JSC Comcor,RU,2,0.0,97.8
+Tranco2026,3301,Telia Company AB,SE,2,0.0,97.8
+Tranco2026,6730,Sunrise GmbH,CH,2,0.0,97.8
+Tranco2026,24085,Quang Trung Software City Development Company,VN,2,0.0,97.9
+Tranco2026,57081,"Scarfbot Technologies, s.r.o.",CZ,2,0.0,97.9
+Tranco2026,51395,Datasource AG,CH,2,0.0,97.9
+Tranco2026,1850,Internet a Islandi hf,IS,2,0.0,97.9
+Tranco2026,198324,Etersoft LLC,RU,2,0.0,97.9
+Tranco2026,2033,Panix,US,2,0.0,97.9
+Tranco2026,50245,Serverel Inc.,US,2,0.0,97.9
+Tranco2026,47302,cyon AG,CH,2,0.0,97.9
+Tranco2026,29169,GANDI SAS,FR,2,0.0,97.9
+Tranco2026,208694,LEON AARON TIEKOETTER,DE,2,0.0,97.9
+Tranco2026,141679,China Telecom Beijing Tianjin Hebei Big Data Ind,CN,2,0.0,97.9
+Tranco2026,49544,i3D.net B.V,NL,2,0.0,97.9
+Tranco2026,43190,Totaalnet Internet Works B.V.,NL,2,0.0,97.9
+Tranco2026,394102,"NetFire, LLC",US,2,0.0,97.9
+Tranco2026,8767,M-net Telekommunikations GmbH,DE,2,0.0,97.9
+Tranco2026,15954,"Tecnocratica Centro de Datos, S.L.",ES,2,0.0,97.9
+Tranco2026,212317,Hetzner Online GmbH,DE,2,0.0,97.9
+Tranco2026,204089,Apollo Duck Media Ltd,GB,2,0.0,97.9
+Tranco2026,8728,AS INFONET,EE,2,0.0,97.9
+Tranco2026,24173,Netnam Company,VN,2,0.0,98.0
+Tranco2026,12779,IT.Gate S.p.A.,IT,2,0.0,98.0
+Tranco2026,1257,Tele2 Sverige AB,EU,2,0.0,98.0
+Tranco2026,20766,"Association ""Gitoyen""",FR,2,0.0,98.0
+Tranco2026,17511,OPTAGE Inc.,JP,2,0.0,98.0
+Tranco2026,25560,rh-tec Business GmbH,DE,2,0.0,98.0
+Tranco2026,11878,"tzulo, inc.",US,2,0.0,98.0
+Tranco2026,4621,UNINET-TH,TH,2,0.0,98.0
+Tranco2026,31673,Uniserver Internet B.V.,NL,2,0.0,98.0
+Tranco2026,17234,Gustavus Adolphus College,US,2,0.0,98.0
+Tranco2026,8511,ASIAINFO LLC,KG,2,0.0,98.0
+Tranco2026,40994,Hohl IT e.U.,AT,2,0.0,98.0
+Tranco2026,13030,Init7 (Switzerland) Ltd.,CH,2,0.0,98.0
+Tranco2026,58061,Scalaxy B.V.,LV,2,0.0,98.0
+Tranco2026,25668,Cipherkey Exchange Corp.,CA,2,0.0,98.0
+Tranco2026,209097,NETSYST SAS,FR,2,0.0,98.0
+Tranco2026,23724,"IDC, China Telecommunications Corporation",CN,2,0.0,98.0
+Tranco2026,51059,Brightbox Systems Ltd,GB,2,0.0,98.0
+Tranco2026,48287,"JSC ""RU-CENTER""",RU,2,0.0,98.1
+Tranco2026,20647,IPB Internet Provider in Berlin GmbH,DE,2,0.0,98.1
+Tranco2026,12637,SEEWEB s.r.l.,IT,2,0.0,98.1
+Tranco2026,5404,conova communications GmbH,AT,2,0.0,98.1
+Tranco2026,48851,Radware Ltd,IL,2,0.0,98.1
+Tranco2026,28299,LWSA S/A,BR,2,0.0,98.1
+Tranco2026,60798,Servereasy Srl,IT,2,0.0,98.1
+Tranco2026,40009,"BitGravity, Inc.",US,2,0.0,98.1
+Tranco2026,31214,TIS Dialog LLC,RU,2,0.0,98.1
+Tranco2026,2027,MilkyWan Association,FR,2,0.0,98.1
+Tranco2026,56430,Chroot Network SRL,RO,2,0.0,98.1
+Tranco2026,60253,Host Europe GmbH,DE,2,0.0,98.1
+Tranco2026,28725,CETIN a.s.,CZ,2,0.0,98.1
+Tranco2026,25234,"ACTIVE 24, s.r.o.",CZ,2,0.0,98.1
+Tranco2026,13135,Wieske's Crew GmbH,DE,2,0.0,98.1
+Tranco2026,7018,"AT&T Enterprises, LLC",US,2,0.0,98.1
+Tranco2026,24282,KAGOYA JAPAN Inc.,JP,2,0.0,98.1
+Tranco2026,150156,99IT,BD,2,0.0,98.1
+Tranco2026,210403,Groupe LWS SARL,FR,2,0.0,98.1
+Tranco2026,39570,Loopia AB,SE,2,0.0,98.2
+Tranco2026,23352,DEFT.COM,US,1,0.0,98.2
+Tranco2026,26101,Yahoo Holdings Inc.,US,1,0.0,98.2
+Tranco2026,8359,MTS PJSC,RU,1,0.0,98.2
+Tranco2026,40428,"Pandora Media, LLC",US,1,0.0,98.2
+Tranco2026,29097,Hostpoint AG,CH,1,0.0,98.2
+Tranco2026,47524,AS-TURKSAT,TR,1,0.0,98.2
+Tranco2026,206170,Yelles AB,SE,1,0.0,98.2
+Tranco2026,200521,Ministerio de Transformacion Digital y de la Fun,ES,1,0.0,98.2
+Tranco2026,29992,U.S. Department of Veterans Affairs,US,1,0.0,98.2
+Tranco2026,43193,Bayerisches Landesamt fuer Steuern,DE,1,0.0,98.2
+Tranco2026,9597,KDDI Web Communications Inc.,JP,1,0.0,98.2
+Tranco2026,137661,Rajcomp Info Services Ltd.,IN,1,0.0,98.2
+Tranco2026,27257,Webair Internet Development Company Inc.,US,1,0.0,98.2
+Tranco2026,207304,Y. Izdeu men Jarnama LLP,KZ,1,0.0,98.2
+Tranco2026,45544,SUPERDATA-VN,VN,1,0.0,98.2
+Tranco2026,33333,"objx.net, LLC",US,1,0.0,98.2
+Tranco2026,50472,Chaos Computer Club e.V.,DE,1,0.0,98.2
+Tranco2026,103,Northwestern University,US,1,0.0,98.2
+Tranco2026,131660,"Data Communication Business Group,",TW,1,0.0,98.2
+Tranco2026,34343,Eweka Internet Services B.V.,NL,1,0.0,98.2
+Tranco2026,48716,PS Internet Company LLP,KZ,1,0.0,98.2
+Tranco2026,23344,"Disney Worldwide Services, Inc.",US,1,0.0,98.2
+Tranco2026,42708,Glesys AB,SE,1,0.0,98.2
+Tranco2026,33764,(AfriNIC) Ltd - African Network Information Cent,MU,1,0.0,98.2
+Tranco2026,10745,ARIN Operations,US,1,0.0,98.2
+Tranco2026,5403,APA-IT Informations Technologie G.m.b.H,AT,1,0.0,98.2
+Tranco2026,29298,SUSE Software Solutions Germany GmbH,DE,1,0.0,98.2
+Tranco2026,47610,RWTH Aachen University,DE,1,0.0,98.2
+Tranco2026,262178,Pontificia Universidad Catolica Madre y Maestra ,DO,1,0.0,98.2
+Tranco2026,52016,JSC ADFACT,RU,1,0.0,98.2
+Tranco2026,206238,Freedom Internet BV,NL,1,0.0,98.2
+Tranco2026,199993,Associacao DNS.PT,PT,1,0.0,98.2
+Tranco2026,35179,Korbank S. A.,PL,1,0.0,98.2
+Tranco2026,39832,Opera Norway AS,NO,1,0.0,98.2
+Tranco2026,57630,84 Grams AB,SE,1,0.0,98.2
+Tranco2026,328014,Rwanda Internet Exchange Point (RINEX) c/o RICTA,RW,1,0.0,98.2
+Tranco2026,201589,"""EDGEAM"" LLC",AM,1,0.0,98.3
+Tranco2026,398962,CONTROLD INC.,CA,1,0.0,98.3
+Tranco2026,39122,Blacknight Internet Solutions Limited,IE,1,0.0,98.3
+Tranco2026,8674,Netnod AB,SE,1,0.0,98.3
+Tranco2026,34878,Karlsruhe Institute of Technology,DE,1,0.0,98.3
+Tranco2026,56655,Gigahost AS,NO,1,0.0,98.3
+Tranco2026,25192,"CZ.NIC, z.s.p.o.",CZ,1,0.0,98.3
+Tranco2026,43081,World News PTE. LTD,SG,1,0.0,98.3
+Tranco2026,12148,Clemson University,US,1,0.0,98.3
+Tranco2026,131392,GMO-Z.com Runsystem Joint Stock Company,VN,1,0.0,98.3
+Tranco2026,60175,Wortmann AG,DE,1,0.0,98.3
+Tranco2026,16462,University of Victoria,CA,1,0.0,98.3
+Tranco2026,5520,Universitaet zu Koeln,DE,1,0.0,98.3
+Tranco2026,823,University of Western Ontario,CA,1,0.0,98.3
+Tranco2026,206873,GalaxyStar LLC,RU,1,0.0,98.3
+Tranco2026,1133,SURF B.V.,NL,1,0.0,98.3
+Tranco2026,12400,Partner Communications Ltd.,IL,1,0.0,98.3
+Tranco2026,47917,RTV Slovenija,SI,1,0.0,98.3
+Tranco2026,4385,Rochester Institute of Technology,US,1,0.0,98.3
+Tranco2026,8664,University of Warsaw,PL,1,0.0,98.3
+Tranco2026,17621,China Unicom Shanghai network,CN,1,0.0,98.3
+Tranco2026,1351,University of Vermont,US,1,0.0,98.3
+Tranco2026,715,"WoodyNet, Inc.",US,1,0.0,98.3
+Tranco2026,56694,LLC Smart Ape,RU,1,0.0,98.3
+Tranco2026,16075,TAZ-AS,DE,1,0.0,98.3
+Tranco2026,132557,Sbi Cards And Payment Services Limited,IN,1,0.0,98.3
+Tranco2026,19200,Universidade Federal do Rio Grande do Sul,BR,1,0.0,98.3
+Tranco2026,3778,Temple University,US,1,0.0,98.3
+Tranco2026,33885,Telenor Sverige AB,SE,1,0.0,98.3
+Tranco2026,29278,Rackhost Zrt.,HU,1,0.0,98.3
+Tranco2026,25373,GOVSK-AS,SK,1,0.0,98.3
+Tranco2026,38328,Ministry of Finance,TH,1,0.0,98.3
+Tranco2026,208789,SENAT,FR,1,0.0,98.3
+Tranco2026,271354,UNIVERSIDADE FEDERAL DE MINAS GERAIS,BR,1,0.0,98.3
+Tranco2026,3236,SERVER.UA LLC,UA,1,0.0,98.3
+Tranco2026,5470,Aristotle University of Thessaloniki,GR,1,0.0,98.3
+Tranco2026,51269,HEXATOM s.a.r.l.,FR,1,0.0,98.3
+Tranco2026,3258,xTom Japan Corporation,JP,1,0.0,98.4
+Tranco2026,17623,China Unicom Shenzen network,CN,1,0.0,98.4
+Tranco2026,33185,Hive Data Center Inc.,CA,1,0.0,98.4
+Tranco2026,142052,Mempool Space K.K.,JP,1,0.0,98.4
+Tranco2026,12494,"OOO ""Post ltd""",RU,1,0.0,98.4
+Tranco2026,53724,EXTRAVM LLC,US,1,0.0,98.4
+Tranco2026,215859,Hetzner Online GmbH,DE,1,0.0,98.4
+Tranco2026,29311,Solvinity B.V.,NL,1,0.0,98.4
+Tranco2026,50049,RedSwitches,NL,1,0.0,98.4
+Tranco2026,31960,Eduardo Mondlane University,MZ,1,0.0,98.4
+Tranco2026,13041,Consorci de Serveis Universitaris de Catalunya,ES,1,0.0,98.4
+Tranco2026,263779,Academia Nacional de Ciencias,CR,1,0.0,98.4
+Tranco2026,8495,INTERNET AG Global Network,DE,1,0.0,98.4
+Tranco2026,60592,Gransy s.r.o.,CZ,1,0.0,98.4
+Tranco2026,4760,HKT Limited,HK,1,0.0,98.4
+Tranco2026,29119,AIRE NETWORKS DEL MEDITERRANEO SL UNIPERSONAL,ES,1,0.0,98.4
+Tranco2026,36786,Universite Laval,CA,1,0.0,98.4
+Tranco2026,199118,Heinlein Support GmbH,DE,1,0.0,98.4
+Tranco2026,9583,Sify Limited,IN,1,0.0,98.4
+Tranco2026,49434,FBW NETWORKS SAS,FR,1,0.0,98.4
+Tranco2026,49014,Wirtschaftskammer Oesterreich,AT,1,0.0,98.4
+Tranco2026,263300,Universidade Federal de Santa Catarina,BR,1,0.0,98.4
+Tranco2026,48823,Hosting.de GmbH,DE,1,0.0,98.4
+Tranco2026,32181,GigeNET,US,1,0.0,98.4
+Tranco2026,9555,Verizon Australia PTY Limited,AU,1,0.0,98.4
+Tranco2026,5692,Universidad Nacional de La Plata,AR,1,0.0,98.4
+Tranco2026,137670,Canara Bank,IN,1,0.0,98.4
+Tranco2026,61352,Staatsbetrieb Saechsische Informatik Dienste,DE,1,0.0,98.4
+Tranco2026,6315,"XMission, L.C.",US,1,0.0,98.4
+Tranco2026,396997,Blockstream USA Corporation,US,1,0.0,98.4
+Tranco2026,139203,Guizhou GuiAn IDC,CN,1,0.0,98.4
+Tranco2026,8267,Academic Computer Centre CYFRONET AGH,PL,1,0.0,98.4
+Tranco2026,30312,Netgate,US,1,0.0,98.4
+Tranco2026,34663,Belastingdienst,NL,1,0.0,98.4
+Tranco2026,142437,"Thai Name Server Co., Ltd.",TH,1,0.0,98.4
+Tranco2026,3323,National Technical University of Athens,GR,1,0.0,98.4
+Tranco2026,26383,Baxet Group Inc.,US,1,0.0,98.4
+Tranco2026,8893,Artfiles New Media GmbH,DE,1,0.0,98.5
+Tranco2026,27790,Universidad Nacional de Cordoba,AR,1,0.0,98.5
+Tranco2026,28001,LACNIC - Latin American and Caribbean IP address,UY,1,0.0,98.5
+Tranco2026,8194,"VAS ""Latvijas Valsts radio un televizijas centrs",LV,1,0.0,98.5
+Tranco2026,12401,internic Datenkommunikations GmbH,AT,1,0.0,98.5
+Tranco2026,209082,Swlines Ltd,GB,1,0.0,98.5
+Tranco2026,54415,WIZ K.K.,JP,1,0.0,98.5
+Tranco2026,32872,"Difficult Computing, LLC",US,1,0.0,98.5
+Tranco2026,201848,Trader soft LLC,RU,1,0.0,98.5
+Tranco2026,20792,VISTEC Internet Service GmbH,DE,1,0.0,98.5
+Tranco2026,42307,Sveriges Meteorologiska och Hydrologiska Institu,SE,1,0.0,98.5
+Tranco2026,2549,Universidad de Guadalajara,MX,1,0.0,98.5
+Tranco2026,16876,ICANN,US,1,0.0,98.5
+Tranco2026,53166,UNIVERSIDADE ESTADUAL PAULISTA,BR,1,0.0,98.5
+Tranco2026,400861,0x7c0 Labs LLC,US,1,0.0,98.5
+Tranco2026,27678,NIC Chile,CL,1,0.0,98.5
+Tranco2026,133776,Quanzhou,CN,1,0.0,98.5
+Tranco2026,30742,Bremen Briteline GmbH,DE,1,0.0,98.5
+Tranco2026,377,Sandia National Laboratories,US,1,0.0,98.5
+Tranco2026,28649,Desktop Sigmanet Comunicacao Multimidia SA,BR,1,0.0,98.5
+Tranco2026,3390,University of Missouri - Kansas City,US,1,0.0,98.5
+Tranco2026,136907,HUAWEI CLOUDS,HK,1,0.0,98.5
+Tranco2026,25656,University of Mississippi,US,1,0.0,98.5
+Tranco2026,211571,XT NETWORK SAS,FR,1,0.0,98.5
+Tranco2026,15830,Equinix (EMEA) Acquisition Enterprises B.V.,NL,1,0.0,98.5
+Tranco2026,21282,KazNIC Organization,KZ,1,0.0,98.5
+Tranco2026,30037,"Fiserv Solutions, LLC",US,1,0.0,98.5
+Tranco2026,57656,ALTIA CONSULTORES S.A.,ES,1,0.0,98.5
+Tranco2026,58811,CONAC (China Organizational Name Administration ,CN,1,0.0,98.5
+Tranco2026,402020,Planisys Corp,US,1,0.0,98.5
+Tranco2026,27630,XFERNET,US,1,0.0,98.5
+Tranco2026,29014,ScaleUp Technologies GmbH & Co. KG,DE,1,0.0,98.5
+Tranco2026,45650,VIA NET COMMUNICATION LTD.,NP,1,0.0,98.5
+Tranco2026,134756,CHINANET Nanjing Jishan IDC network,CN,1,0.0,98.5
+Tranco2026,34927,iFog GmbH,CH,1,0.0,98.5
+Tranco2026,9009,M247 Europe SRL,RO,1,0.0,98.5
+Tranco2026,197078,Yarnet Ltd,RU,1,0.0,98.5
+Tranco2026,15456,InterNetX GmbH,DE,1,0.0,98.5
+Tranco2026,216071,SERVERS TECH FZCO,AE,1,0.0,98.6
+Tranco2026,56089,OFFRATEL,NC,1,0.0,98.6
+Tranco2026,270530,Companhia Paranaense de Energia - COPEL,BR,1,0.0,98.6
+Tranco2026,208772,Freifunk Stuttgart e.V.,DE,1,0.0,98.6
+Tranco2026,16019,Vodafone Czech Republic a.s.,CZ,1,0.0,98.6
+Tranco2026,20044,S/A ESTADO DE MINAS,BR,1,0.0,98.6
+Tranco2026,24400,"Shanghai Mobile Communications Co.,Ltd.",CN,1,0.0,98.6
+Tranco2026,55308,Department of Information Technology and Digital,VN,1,0.0,98.6
+Tranco2026,328126,Orange Tunisie,TN,1,0.0,98.6
+Tranco2026,59253,LEASEWEB SINGAPORE PTE. LTD.,SG,1,0.0,98.6
+Tranco2026,51088,A2B IP B.V.,NL,1,0.0,98.6
+Tranco2026,26218,EMP. DE TEC. E INF. DA PREVIDENCIA - DATAPREV,BR,1,0.0,98.6
+Tranco2026,8473,Bahnhof AB,SE,1,0.0,98.6
+Tranco2026,37474,ISPA SA,ZA,1,0.0,98.6
+Tranco2026,210861,Open Networks Association,CH,1,0.0,98.6
+Tranco2026,2597,Consiglio Nazionale delle Ricerche,IT,1,0.0,98.6
+Tranco2026,60164,Webtrekk GmbH,DE,1,0.0,98.6
+Tranco2026,401754,"Double Dog Adventures, LLC",US,1,0.0,98.6
+Tranco2026,15440,"UAB ""Baltnetos komunikacijos""",LT,1,0.0,98.6
+Tranco2026,262672,"Digirati Informatica, servicos e telecomunicacoe",BR,1,0.0,98.6
+Tranco2026,211757,Panascais ehf.,IS,1,0.0,98.6
+Tranco2026,24368,CERNET2 IX at Xiamen University,CN,1,0.0,98.6
+Tranco2026,61207,Hostek AB,SE,1,0.0,98.6
+Tranco2026,42730,EVANZO e-commerce GmbH,DE,1,0.0,98.6
+Tranco2026,15991,Swedish Tax Agency,SE,1,0.0,98.6
+Tranco2026,46231,Watch Communications,US,1,0.0,98.6
+Tranco2026,48943,KAPPER NETWORK-COMMUNICATIONS GmbH,AT,1,0.0,98.6
+Tranco2026,50,Oak Ridge National Laboratory,US,1,0.0,98.6
+Tranco2026,59925,Seonet Multimedia s.r.o.,CZ,1,0.0,98.6
+Tranco2026,58046,The Ministry of Digital Transformation,SI,1,0.0,98.6
+Tranco2026,210079,EuroByte LLC,RU,1,0.0,98.6
+Tranco2026,209671,Qrator Labs CZ s.r.o.,CZ,1,0.0,98.6
+Tranco2026,48971,DATAWIRE AG,CH,1,0.0,98.6
+Tranco2026,51559,Netinternet Bilisim Teknolojileri AS,TR,1,0.0,98.6
+Tranco2026,327767,Ultimate Linux Solutions (Pty) Ltd,ZA,1,0.0,98.6
+Tranco2026,134238,CHINANET Jiangx province IDC network,CN,1,0.0,98.6
+Tranco2026,15879,Vancis IP B.V.,NL,1,0.0,98.6
+Tranco2026,835,GoCodeIT Inc,CA,1,0.0,98.7
+Tranco2026,15474,Rannsokna- og haskolanet Islands hf.,IS,1,0.0,98.7
+Tranco2026,27715,Locaweb Servicos de Internet S/A,BR,1,0.0,98.7
+Tranco2026,24151,China Internet Network Infomation Center,CN,1,0.0,98.7
+Tranco2026,57169,EDIS GmbH,AT,1,0.0,98.7
+Tranco2026,8520,SITS Deutschland GmbH,DE,1,0.0,98.7
+Tranco2026,18530,"Isomedia, Inc.",US,1,0.0,98.7
+Tranco2026,3582,University of Oregon,US,1,0.0,98.7
+Tranco2026,32751,"Nuclearfallout Enterprises, Inc.",US,1,0.0,98.7
+Tranco2026,10242,US Internet Corp,US,1,0.0,98.7
+Tranco2026,134774,CHINANET Guangdong province Shenzhen MAN network,CN,1,0.0,98.7
+Tranco2026,31424,Netrics AG,CH,1,0.0,98.7
+Tranco2026,60404,The Infrastructure Group B.V.,NL,1,0.0,98.7
+Tranco2026,38719,Dreamscape Networks Limited,AU,1,0.0,98.7
+Tranco2026,60131,High5! B.V.,NL,1,0.0,98.7
+Tranco2026,60380,Michael Rottmann trading as Pixel X e.K.,DE,1,0.0,98.7
+Tranco2026,2119,Telenor Norge AS,NO,1,0.0,98.7
+Tranco2026,29672,S:t Erik Kommunikation AB,SE,1,0.0,98.7
+Tranco2026,28027,Escuela Superior Politecnica del Litoral,EC,1,0.0,98.7
+Tranco2026,213081,ungleich glarus ag,CH,1,0.0,98.7
+Tranco2026,47527,DLX A/S,DK,1,0.0,98.7
+Tranco2026,12735,TurkNet Iletisim Hizmetleri A.S.,TR,1,0.0,98.7
+Tranco2026,38450,Ministry of Infomation Communication Technology,TH,1,0.0,98.7
+Tranco2026,4755,TATA Communications formerly VSNL is Leading ISP,IN,1,0.0,98.7
+Tranco2026,48447,Sectigo Limited,GB,1,0.0,98.7
+Tranco2026,203493,Egor Timoshenko,RU,1,0.0,98.7
+Tranco2026,3130,RGnet OU,EE,1,0.0,98.7
+Tranco2026,201832,COSIMO Vertriebs und Beratungs GmbH,DE,1,0.0,98.7
+Tranco2026,20495,We Dare B.V.,NL,1,0.0,98.7
+Tranco2026,5786,University of Puerto Rico,PR,1,0.0,98.7
+Tranco2026,1213,ASIERA TECHNOLOGY SERVICES CLG,IE,1,0.0,98.7
+Tranco2026,29432,TREX Regional Exchanges Oy,FI,1,0.0,98.7
+Tranco2026,26206,University of Regina,CA,1,0.0,98.7
+Tranco2026,39387,DELO-AS,SI,1,0.0,98.7
+Tranco2026,9355,National Institute of Information and Communicat,JP,1,0.0,98.7
+Tranco2026,139317,Ningbo Dahuamao Information Technology Co Ltd,CN,1,0.0,98.7
+Tranco2026,15943,wilhelm.tel GmbH,DE,1,0.0,98.7
+Tranco2026,62416,"SAMPLING LINE-SERVICOS E INTERNET, LDA",PT,1,0.0,98.8
+Tranco2026,9211,Nawork Internet Informationssysteme GmbH,DE,1,0.0,98.8
+Tranco2026,32244,"Liquid Web, L.L.C",US,1,0.0,98.8
+Tranco2026,965,Webhosting Holdings LLC,US,1,0.0,98.8
+Tranco2026,61468,CEDIA,EC,1,0.0,98.8
+Tranco2026,40999,dus.net GmbH,DE,1,0.0,98.8
+Tranco2026,21430,WIA spol. s.r.o.,CZ,1,0.0,98.8
+Tranco2026,131436,Information Technology and Digital Transformatio,VN,1,0.0,98.8
+Tranco2026,210,Utah Education Network,US,1,0.0,98.8
+Tranco2026,29413,KOMRO Gesellschaft fuer Telekommunikation mit be,DE,1,0.0,98.8
+Tranco2026,30021,"SonicWALL, Inc.",US,1,0.0,98.8
+Tranco2026,25905,"FireServe, LLC",US,1,0.0,98.8
+Tranco2026,6772,ImproWare AG,CH,1,0.0,98.8
+Tranco2026,138407,The Internet Data Center of Guizhou Mobile Commu,CN,1,0.0,98.8
+Tranco2026,132647,Pengelola Nama Domain Internet Indonesia,ID,1,0.0,98.8
+Tranco2026,208414,"WEDOS Internet, a.s.",CZ,1,0.0,98.8
+Tranco2026,9411,"Kasetsart University, Thailand",TH,1,0.0,98.8
+Tranco2026,28631,Banrisul - Banco do Estado do Rio Grande do Sul,BR,1,0.0,98.8
+Tranco2026,201814,MEVSPACE sp. z o.o.,PL,1,0.0,98.8
+Tranco2026,4608,Asia Pacific Network Information Centre,AU,1,0.0,98.8
+Tranco2026,62359,3Q GmbH,DE,1,0.0,98.8
+Tranco2026,135967,Bach Kim Network solutions Join stock company,VN,1,0.0,98.8
+Tranco2026,24359,CERNET2 IX at Central South University,CN,1,0.0,98.8
+Tranco2026,200139,Statens Vegvesen,NO,1,0.0,98.8
+Tranco2026,268118,UNIVERSIDADE FEDERAL DE SANTA MARIA,BR,1,0.0,98.8
+Tranco2026,2799,Polismyndigheten,SE,1,0.0,98.8
+Tranco2026,202984,Chernyshov Aleksandr Aleksandrovich,RU,1,0.0,98.8
+Tranco2026,17754,Excellmedia,IN,1,0.0,98.8
+Tranco2026,49855,PLUTEX GmbH,DE,1,0.0,98.8
+Tranco2026,42652,inexio Informationstechnologie und Telekommunika,DE,1,0.0,98.8
+Tranco2026,8455,atom86 BV,NL,1,0.0,98.8
+Tranco2026,3267,IDDQD-AS,RU,1,0.0,98.8
+Tranco2026,14371,Paul Bunyan Communications,US,1,0.0,98.8
+Tranco2026,212567,Freie Netze Muenchen e.V.,DE,1,0.0,98.8
+Tranco2026,22781,"Strong Technology, LLC.",US,1,0.0,98.8
+Tranco2026,2914,"NTT America, Inc.",US,1,0.0,98.8
+Tranco2026,4618,Internet Thailand Company Limited,TH,1,0.0,98.8
+Tranco2026,8881,1&1 Versatel GmbH,DE,1,0.0,98.8
+Tranco2026,216107,Noah van der Aa trading as Frumentum Media,NL,1,0.0,98.9
+Tranco2026,213065,Uitvoeringsinstituut werknemersverzekeringen,NL,1,0.0,98.9
+Tranco2026,15594,netzquadrat GmbH,DE,1,0.0,98.9
+Tranco2026,39658,Statistics Sweden,SE,1,0.0,98.9
+Tranco2026,8015,"US Signal Company, L.L.C.",US,1,0.0,98.9
+Tranco2026,201155,embeDD GmbH,CH,1,0.0,98.9
+Tranco2026,19106,Andrews University,US,1,0.0,98.9
+Tranco2026,25151,Cyso Group B.V.,NL,1,0.0,98.9
+Tranco2026,198792,DSTORAGE s.a.s.,FR,1,0.0,98.9
+Tranco2026,134810,China Mobile Group JiLin communications corporat,CN,1,0.0,98.9
+Tranco2026,61493,InterBS S.R.L. (BAEHOST),AR,1,0.0,98.9
+Tranco2026,4270,Red de Interconexion Universitaria,AR,1,0.0,98.9
+Tranco2026,31549,Aria Shatel PJSC,IR,1,0.0,98.9
+Tranco2026,211595,OTP Bank Nyrt. Hungary,HU,1,0.0,98.9
+Tranco2026,33905,Akamai International B.V.,NL,1,0.0,98.9
+Tranco2026,21221,Infopact Netwerkdiensten B.V.,NL,1,0.0,98.9
+Tranco2026,2018,Tertiary Education and Research Network of South,ZA,1,0.0,98.9
+Tranco2026,30830,Network Operations B.V,NL,1,0.0,98.9
+Tranco2026,397423,Tier.Net Technologies LLC,US,1,0.0,98.9
+Tranco2026,198913,CONET Deutschland GmbH,DE,1,0.0,98.9
+Tranco2026,16223,"MAXNET TELECOM, LTD",UA,1,0.0,98.9
+Tranco2026,5518,SIA Tet,LV,1,0.0,98.9
+Tranco2026,40395,VIRTBIZ Internet Services,US,1,0.0,98.9
+Tranco2026,49272,Trafikverket,SE,1,0.0,98.9
+Tranco2026,21034,Micso Information Technology Srl,IT,1,0.0,98.9
+Tranco2026,134420,Chongqing Telecom,CN,1,0.0,98.9
+Tranco2026,27833,BVNET S.A.,AR,1,0.0,98.9
+Tranco2026,11351,Charter Communications Inc,US,1,0.0,98.9
+Tranco2026,59545,Vertixo BV,NL,1,0.0,98.9
+Tranco2026,50178,Limitis s.r.l.,IT,1,0.0,98.9
+Tranco2026,29848,West Chester University of Pennsylvania,US,1,0.0,98.9
+Tranco2026,50009,QUARTZ TELECOM LLC,RU,1,0.0,98.9
+Tranco2026,47544,IQ PL Sp. z o.o.,PL,1,0.0,98.9
+Tranco2026,25387,Goteborg Kommun,SE,1,0.0,98.9
+Tranco2026,45731,"ARDH GLOBAL INDONESIA, PT",ID,1,0.0,98.9
+Tranco2026,200350,Yandex.Cloud LLC,RU,1,0.0,98.9
+Tranco2026,61486,Universidad Nacional de Quilmes,AR,1,0.0,98.9
+Tranco2026,8636,MAXnet Systems Ltd.,RU,1,0.0,99.0
+Tranco2026,5421,SU-NET-AS,BG,1,0.0,99.0
+Tranco2026,37992,Thammasat University in thailand,TH,1,0.0,99.0
+Tranco2026,51369,"LLC ""TRC FIORD""",RU,1,0.0,99.0
+Tranco2026,29355,Kcell JSC,KZ,1,0.0,99.0
+Tranco2026,7650,The Education University of Hong Kong,HK,1,0.0,99.0
+Tranco2026,9100,Convotis Schweiz AG,CH,1,0.0,99.0
+Tranco2026,17420,"Acer e-Enabling Data Center, Inc.",TW,1,0.0,99.0
+Tranco2026,214139,Private.coffee- Verein zur Forderung von Privats,AT,1,0.0,99.0
+Tranco2026,200503,D-Link Trade Ltd.,RU,1,0.0,99.0
+Tranco2026,15368,Intares GmbH,DE,1,0.0,99.0
+Tranco2026,24278,USEN CORPORATION,JP,1,0.0,99.0
+Tranco2026,21453,Flex Ltd.,RU,1,0.0,99.0
+Tranco2026,198096,Junta de Andalucia,ES,1,0.0,99.0
+Tranco2026,33028,"VEXXHOST, Inc.",CA,1,0.0,99.0
+Tranco2026,17932,Japan Advanced Institute of Science and Technolo,JP,1,0.0,99.0
+Tranco2026,8342,JSC RTComm.RU,RU,1,0.0,99.0
+Tranco2026,33650,"Comcast Cable Communications, LLC",US,1,0.0,99.0
+Tranco2026,12597,Gotalandsnatet AB,SE,1,0.0,99.0
+Tranco2026,132780,Indian Institute of Technology Delhi,IN,1,0.0,99.0
+Tranco2026,55674,Universitas Negeri Yogyakarta,ID,1,0.0,99.0
+Tranco2026,197422,Tetaneutral.net Association declaree,FR,1,0.0,99.0
+Tranco2026,20712,Andrews & Arnold Ltd,GB,1,0.0,99.0
+Tranco2026,55824,NKN Core Network,IN,1,0.0,99.0
+Tranco2026,34224,Neterra Ltd.,BG,1,0.0,99.0
+Tranco2026,199669,Okay-Telecom Ltd.,RU,1,0.0,99.0
+Tranco2026,36894,Mauritius Digital Promotion Agency,MU,1,0.0,99.0
+Tranco2026,21951,St. Olaf College,US,1,0.0,99.0
+Tranco2026,7575,Australian Academic and Research Network (AARNet,AU,1,0.0,99.0
+Tranco2026,5577,root SA,LU,1,0.0,99.0
+Tranco2026,13092,Akademska mreza Republike Srbije - AMRES,RS,1,0.0,99.0
+Tranco2026,7872,United States Antarctic Program,US,1,0.0,99.0
+Tranco2026,199973,Migrationsverket,SE,1,0.0,99.0
+Tranco2026,3255,LLC EKSINTECH,UA,1,0.0,99.0
+Tranco2026,30256,Acadia University,CA,1,0.0,99.0
+Tranco2026,6083,Posix Systems (Pty) Ltd,ZA,1,0.0,99.0
+Tranco2026,50939,Space Ro SRL,RO,1,0.0,99.0
+Tranco2026,3842,"InMotion Hosting, Inc.",US,1,0.0,99.0
+Tranco2026,12605,LIWEST Kabelmedien GmbH,AT,1,0.0,99.1
+Tranco2026,3223,Voxility LLP,GB,1,0.0,99.1
+Tranco2026,56301,National Data Center building,MN,1,0.0,99.1
+Tranco2026,398101,"GoDaddy.com, LLC",US,1,0.0,99.1
+Tranco2026,5432,Proximus NV,BE,1,0.0,99.1
+Tranco2026,57692,Kapsi Internet-kayttajat ry,FI,1,0.0,99.1
+Tranco2026,131353,NhanHoa Software company,VN,1,0.0,99.1
+Tranco2026,200062,Optitrust GmbH,DE,1,0.0,99.1
+Tranco2026,399760,Zabbly,CA,1,0.0,99.1
+Tranco2026,199216,Compass-Verlag GmbH,AT,1,0.0,99.1
+Tranco2026,52442,Universidad Nacional de Lujan,AR,1,0.0,99.1
+Tranco2026,30857,"Communications, Space & Technology Commission (S",SA,1,0.0,99.1
+Tranco2026,31543,myNet GmbH,AT,1,0.0,99.1
+Tranco2026,58543,Guangdong,CN,1,0.0,99.1
+Tranco2026,263410,Instituto Federal Catarinense,BR,1,0.0,99.1
+Tranco2026,39932,Ergon Informatik AG,CH,1,0.0,99.1
+Tranco2026,56958,Raiola Networks S.L.,ES,1,0.0,99.1
+Tranco2026,15919,Servicios de Hosting en Internet S.A.,ES,1,0.0,99.1
+Tranco2026,132642,Universitas Ahmad Dahlan,ID,1,0.0,99.1
+Tranco2026,49457,Openbusiness S.A.,CH,1,0.0,99.1
+Tranco2026,208854,Entropia e.V.,DE,1,0.0,99.1
+Tranco2026,138369,CERNET2 regional IX at Shenzhen University,CN,1,0.0,99.1
+Tranco2026,21060,Atea A/S,DK,1,0.0,99.1
+Tranco2026,21976,"NJEDge.Net, Inc.",US,1,0.0,99.1
+Tranco2026,51691,F-Solutions Oy,FI,1,0.0,99.1
+Tranco2026,34127,Flughafen Muenchen GmbH,DE,1,0.0,99.1
+Tranco2026,39264,"""Region Svyaz Konsalt"" LLC",RU,1,0.0,99.1
+Tranco2026,201011,Core-Backbone GmbH,DE,1,0.0,99.1
+Tranco2026,61272,UAB Bacloud,LT,1,0.0,99.1
+Tranco2026,44050,Petersburg Internet Network ltd.,RU,1,0.0,99.1
+Tranco2026,35425,Iomart Managed Services Limited,GB,1,0.0,99.1
+Tranco2026,50926,"AXARNET COMUNICACIONES, S.L.",ES,1,0.0,99.1
+Tranco2026,56485,TheHost LLC,UA,1,0.0,99.1
+Tranco2026,22302,"INOC, LLC",US,1,0.0,99.1
+Tranco2026,39238,OKB PROGRESS LLC,RU,1,0.0,99.1
+Tranco2026,31275,LLC Telecom-Service,RU,1,0.0,99.1
+Tranco2026,8278,TUC-AS,GR,1,0.0,99.1
+Tranco2026,43733,Viva Armenia CJSC,AM,1,0.0,99.2
+Tranco2026,27768,COMPANIA PARAGUAYA DE COMUNICACIONES S.A. (COPAC,PY,1,0.0,99.2
+Tranco2026,25454,ORANGE MOLDOVA S.A.,MD,1,0.0,99.2
+Tranco2026,38345,Internet Domain Name System Beijing Engineering ,CN,1,0.0,99.2
+Tranco2026,197869,Luxembourg House of Cybersecurity,LU,1,0.0,99.2
+Tranco2026,9794,PT. Core Mediatech (D-NET),ID,1,0.0,99.2
+Tranco2026,203446,SMARTNET Germany GmbH,DE,1,0.0,99.2
+Tranco2026,34883,FH-JOANNEUM,AT,1,0.0,99.2
+Tranco2026,44700,Haendle & Korte GmbH,DE,1,0.0,99.2
+Tranco2026,12601,Cegedim.Cloud SASU,FR,1,0.0,99.2
+Tranco2026,54566,Servikus LLC,US,1,0.0,99.2
+Tranco2026,16298,Lubbers Box Telematica BV,NL,1,0.0,99.2
+Tranco2026,56577,Relink LTD,RU,1,0.0,99.2
+Tranco2026,5538,Institute of Mathematics and Computer Science of,LV,1,0.0,99.2
+Tranco2026,45668,AIMS Data Centre Sdn Bhd,MY,1,0.0,99.2
+Tranco2026,5578,"SWAN, a.s.",SK,1,0.0,99.2
+Tranco2026,18460,Fort Hays State University,US,1,0.0,99.2
+Tranco2026,134760,"Shijiazhuang IDC network, CHINANET Hebei provinc",CN,1,0.0,99.2
+Tranco2026,34420,Netaffairs Hosting B.V.,NL,1,0.0,99.2
+Tranco2026,209377,4Consult B.V.,NL,1,0.0,99.2
+Tranco2026,62212,SmartApe OU,EE,1,0.0,99.2
+Tranco2026,6786,Cronon GmbH,DE,1,0.0,99.2
+Tranco2026,203378,General Authority of ZAKAT & TAX,SA,1,0.0,99.2
+Tranco2026,206125,Nicklas Yli-Lantta,FI,1,0.0,99.2
+Tranco2026,200462,"Lennart Seitz trading as ""ETH-Services""",DE,1,0.0,99.2
+Tranco2026,36236,"NetActuate, Inc",US,1,0.0,99.2
+Tranco2026,9371,SAKURA Internet Inc.,JP,1,0.0,99.2
+Tranco2026,205411,WIIT AG,DE,1,0.0,99.2
+Tranco2026,12496,Infinity Developments Limited,GB,1,0.0,99.2
+Tranco2026,39351,31173 Services AB,SE,1,0.0,99.2
+Tranco2026,197782,Chaostreff Dortmund e.V.,DE,1,0.0,99.2
+Tranco2026,15600,Quickline AG,CH,1,0.0,99.2
+Tranco2026,267892,COMISION NACIONAL DE TELECOMUNICACIONES CONATEL ,VE,1,0.0,99.2
+Tranco2026,1140,Stichting Internet Domeinregistratie Nederland,NL,1,0.0,99.2
+Tranco2026,39662,Finnish Transport and Communications Agency,FI,1,0.0,99.2
+Tranco2026,2603,NORDUnet,DK,1,0.0,99.2
+Tranco2026,20055,Wholesail networks LLC,US,1,0.0,99.2
+Tranco2026,6702,"Science Production Company ""Trifle"" Ltd.",UA,1,0.0,99.3
+Tranco2026,11170,Roller Network LLC,US,1,0.0,99.3
+Tranco2026,50572,Nordlo Improve AB,SE,1,0.0,99.3
+Tranco2026,41955,SerNet Service Network GmbH,DE,1,0.0,99.3
+Tranco2026,48803,Mediateknik i Varberg AB,SE,1,0.0,99.3
+Tranco2026,47381,Servergarden Kft.,HU,1,0.0,99.3
+Tranco2026,18747,IFX Corporation,US,1,0.0,99.3
+Tranco2026,19624,"Data Room, Inc",US,1,0.0,99.3
+Tranco2026,134763,CHINANET Guangdong province network,CN,1,0.0,99.3
+Tranco2026,210756,EdgeCenter LLC,RU,1,0.0,99.3
+Tranco2026,53046,UNIVERSIDADE ESTADUAL DE PONTA GROSSA,BR,1,0.0,99.3
+Tranco2026,197248,Dravanet Co Ltd.,HU,1,0.0,99.3
+Tranco2026,17705,InSPire Net Ltd,NZ,1,0.0,99.3
+Tranco2026,31590,Rackhosting.com ApS,DK,1,0.0,99.3
+Tranco2026,397373,H4Y Technologies LLC,US,1,0.0,99.3
+Tranco2026,197731,The Internet Engineering Group B.V.,NL,1,0.0,99.3
+Tranco2026,38880,Micron21 Datacentre Pty Ltd,AU,1,0.0,99.3
+Tranco2026,39791,TPS-AS,CZ,1,0.0,99.3
+Tranco2026,28907,"Internet Invest, Ltd.",US,1,0.0,99.3
+Tranco2026,28685,Routit BV,NL,1,0.0,99.3
+Tranco2026,39837,mur.at - Verein zur Foerderung von Netzwerkkunst,AT,1,0.0,99.3
+Tranco2026,48614,ITSOFT LLC,RU,1,0.0,99.3
+Tranco2026,23881,UDomain Web Hosting Company Ltd,HK,1,0.0,99.3
+Tranco2026,62121,Christian Ebsen ApS,DK,1,0.0,99.3
+Tranco2026,51906,recast IT GmbH & Co. KG,DE,1,0.0,99.3
+Tranco2026,207083,HOSTSLIM OU,EE,1,0.0,99.3
+Tranco2026,39686,Eurofiber Nederland BV,NL,1,0.0,99.3
+Tranco2026,35704,ITZBund,DE,1,0.0,99.3
+Tranco2026,34755,Turkiye Odalar ve Borsalar Birligi,TR,1,0.0,99.3
+Tranco2026,25176,AC-Net AB,SE,1,0.0,99.3
+Tranco2026,24956,Gaertner Datensysteme GmbH & Co. KG,DE,1,0.0,99.3
+Tranco2026,13306,Unics EOOD,BG,1,0.0,99.3
+Tranco2026,207843,vBoxx B.V.,NL,1,0.0,99.3
+Tranco2026,270814,ZAAZ PROVEDOR DE INTERNET E TELECOMUNICACOES LTD,BR,1,0.0,99.3
+Tranco2026,36909,Habari Node Public Limited,TZ,1,0.0,99.3
+Tranco2026,28601,UNIVERSIDADE DO ESTADO DE SANTA CATARINA,BR,1,0.0,99.3
+Tranco2026,42422,SecurityNet.cz s.r.o.,CZ,1,0.0,99.3
+Tranco2026,38365,"Beijing Baidu Netcom Science and Technology Co.,",CN,1,0.0,99.3
+Tranco2026,3170,VeloxServ Communications Ltd,GB,1,0.0,99.4
+Tranco2026,51090,"""Internet Society"" Public Organisation",AM,1,0.0,99.4
+Tranco2026,44143,A1SERBIA-AS,RS,1,0.0,99.4
+Tranco2026,11071,InfoWest,US,1,0.0,99.4
+Tranco2026,32505,Conterra,US,1,0.0,99.4
+Tranco2026,61424,eServer s.r.o.,SK,1,0.0,99.4
+Tranco2026,2607,Zdruzenie pouzivatelov Slovenskej akademickej da,SK,1,0.0,99.4
+Tranco2026,61307,AS STV,EE,1,0.0,99.4
+Tranco2026,25773,RADWARE INC.,US,1,0.0,99.4
+Tranco2026,2116,GLOBALCONNECT AS,NO,1,0.0,99.4
+Tranco2026,13489,UNE EPM TELECOMUNICACIONES S.A.,CO,1,0.0,99.4
+Tranco2026,57037,Manuel Krebs trading as MKQ Internetservice,DE,1,0.0,99.4
+Tranco2026,47314,VINCI SA,FR,1,0.0,99.4
+Tranco2026,23483,Shasta County Office of Education,US,1,0.0,99.4
+Tranco2026,8926,Moldtelecom SA,MD,1,0.0,99.4
+Tranco2026,8943,Jump Networks Ltd,GB,1,0.0,99.4
+Tranco2026,50673,Serverius Holding B.V.,NL,1,0.0,99.4
+Tranco2026,57944,IP-Connect LLC,UA,1,0.0,99.4
+Tranco2026,135980,Information and Communication Technology Center ,VN,1,0.0,99.4
+Tranco2026,8253,DUTHNET-AS,GR,1,0.0,99.4
+Tranco2026,15366,DNS:NET Internet Service GmbH,DE,1,0.0,99.4
+Tranco2026,28661,HOTLINK INTERNET LTDA,BR,1,0.0,99.4
+Tranco2026,3257,GTT Communications Inc.,US,1,0.0,99.4
+Tranco2026,9002,RETN Limited,GB,1,0.0,99.4
+Tranco2026,59711,HZ Hosting Ltd,BG,1,0.0,99.4
+Tranco2026,10835,Visionary Communications LLC,US,1,0.0,99.4
+Tranco2026,56046,China Mobile communications corporation,CN,1,0.0,99.4
+Tranco2026,42503,Oktawave S.A.,PL,1,0.0,99.4
+Tranco2026,13039,Global Village GmbH,DE,1,0.0,99.4
+Tranco2026,263235,Universidad Nacional de Misiones,AR,1,0.0,99.4
+Tranco2026,263776,Vito Hugo Gonzalez,AR,1,0.0,99.4
+Tranco2026,134772,CHINANET Guangdong province Dongguan MAN network,CN,1,0.0,99.4
+Tranco2026,12931,IDKOM Networks GmbH,DE,1,0.0,99.4
+Tranco2026,25279,Treml+Sturm Datentechnik GmbH,DE,1,0.0,99.4
+Tranco2026,12129,"123.Net, Inc.",US,1,0.0,99.4
+Tranco2026,38248,VTC-VN,VN,1,0.0,99.4
+Tranco2026,17378,"TierPoint, LLC",US,1,0.0,99.4
+Tranco2026,15329,Deno,US,1,0.0,99.5
+Tranco2026,198145,SWM Services GmbH,DE,1,0.0,99.5
+Tranco2026,21002,Ministry of Finance of Saudi Arabia,SA,1,0.0,99.5
+Tranco2026,41625,Express Teleservice Corp,US,1,0.0,99.5
+Tranco2026,16524,MetTel,US,1,0.0,99.5
+Tranco2026,22458,"CONVERGEONE HOLDINGS, INC.",US,1,0.0,99.5
+Tranco2026,41046,"O2 Czech Republic, a.s.",CZ,1,0.0,99.5
+Tranco2026,13037,Zen Internet Ltd,GB,1,0.0,99.5
+Tranco2026,6848,Telenet BV,BE,1,0.0,99.5
+Tranco2026,396356,Latitude.sh,US,1,0.0,99.5
+Tranco2026,47215,dogado GmbH,DE,1,0.0,99.5
+Tranco2026,13259,Delta Telesystems Ltd.,RU,1,0.0,99.5
+Tranco2026,206264,Amarutu Technology Ltd,SC,1,0.0,99.5
+Tranco2026,152644,QINIU Limited,HK,1,0.0,99.5
+Tranco2026,9162,The State Educational Institution of Higher Voca,RU,1,0.0,99.5
+Tranco2026,23342,"Unitedlayer, Inc.",US,1,0.0,99.5
+Tranco2026,53939,Telx,US,1,0.0,99.5
+Tranco2026,20853,eTOP sp. z o.o.,PL,1,0.0,99.5
+Tranco2026,195,San Diego Supercomputer Center,US,1,0.0,99.5
+Tranco2026,12360,KEVAG Telekom GmbH,DE,1,0.0,99.5
+Tranco2026,73,University of Washington,US,1,0.0,99.5
+Tranco2026,5619,Tieto Norway AS,NO,1,0.0,99.5
+Tranco2026,199938,Netzwerge GmbH,DE,1,0.0,99.5
+Tranco2026,205689,Whatbox Inc.,CA,1,0.0,99.5
+Tranco2026,43826,CSIT LLC,RU,1,0.0,99.5
+Tranco2026,197019,"WEDOS Internet, a.s.",CZ,1,0.0,99.5
+Tranco2026,51184,Fonira Telekom GmbH,AT,1,0.0,99.5
+Tranco2026,210083,Privex Inc.,BZ,1,0.0,99.5
+Tranco2026,8426,Claranet Limited,GB,1,0.0,99.5
+Tranco2026,151867,Department of Science and Technology of Dong Nai,VN,1,0.0,99.5
+Tranco2026,3327,CITIC Telecom CPC Netherlands B.V.,NL,1,0.0,99.5
+Tranco2026,133159,Mammoth Media Pty Ltd,AU,1,0.0,99.5
+Tranco2026,31272,WildPark Co,UA,1,0.0,99.5
+Tranco2026,152533,NATIONAL INSTITUTE OF TECHNOLOGY KARNATAKA,IN,1,0.0,99.5
+Tranco2026,263857,Tribunal de Contas da Uniao,BR,1,0.0,99.5
+Tranco2026,27947,Telconet S.A,EC,1,0.0,99.5
+Tranco2026,42567,MOJOHOST B.V.,NL,1,0.0,99.5
+Tranco2026,394923,Artfiles LLC,US,1,0.0,99.6
+Tranco2026,50131,Spartan Host Ltd,GB,1,0.0,99.6
+Tranco2026,205427,i22 Digitalagentur GmbH,DE,1,0.0,99.6
+Tranco2026,271821,UNIVERSIDAD TECNICA DEL NORTE,EC,1,0.0,99.6
+Tranco2026,206884,Finansinspektionen,SE,1,0.0,99.6
+Tranco2026,24961,WIIT AG,DE,1,0.0,99.6
+Tranco2026,40092,HostPapa,US,1,0.0,99.6
+Tranco2026,51895,Ingo Klein,DE,1,0.0,99.6
+Tranco2026,28760,Infotech EDV-Systeme GmbH,AT,1,0.0,99.6
+Tranco2026,15130,U. S. Department of Justice,US,1,0.0,99.6
+Tranco2026,14807,StormWeb Canada Hosting Inc.,CA,1,0.0,99.6
+Tranco2026,206667,JOTTA GROUP AS,NO,1,0.0,99.6
+Tranco2026,24992,DIC Online Wolf Ltd & Co. KG,AT,1,0.0,99.6
+Tranco2026,376,Reseau d'Informations Scientifiques du Quebec (R,CA,1,0.0,99.6
+Tranco2026,138438,CERNET2 regional IX at Guangxi Normal University,CN,1,0.0,99.6
+Tranco2026,12574,Hosting.de GmbH,DE,1,0.0,99.6
+Tranco2026,211993,Soverin B.V.,NL,1,0.0,99.6
+Tranco2026,47292,Sentia Denmark A/S,DK,1,0.0,99.6
+Tranco2026,22356,Durand do Brasil Ltda,BR,1,0.0,99.6
+Tranco2026,30962,comtrance service GmbH,DE,1,0.0,99.6
+Tranco2026,19429,ETB - Colombia,CO,1,0.0,99.6
+Tranco2026,268589,BRDrive Datacenter  Cloud  Ti,BR,1,0.0,99.6
+Tranco2026,54456,"CloudAccess.net, LLC",US,1,0.0,99.6
+Tranco2026,273103,TV&MAS S.A.S,CO,1,0.0,99.6
+Tranco2026,2614,Agentia de Administrare a Retelei Nationale de I,RO,1,0.0,99.6
+Tranco2026,15623,Cyberlink AG,CH,1,0.0,99.6
+Tranco2026,9245,COMPASS NZ,NZ,1,0.0,99.6
+Tranco2026,13765,Nedelco Inc.,US,1,0.0,99.6
+Tranco2026,31133,PJSC MegaFon,RU,1,0.0,99.6
+Tranco2026,204027,Registerenheten i Bronnoysund,NO,1,0.0,99.6
+Tranco2026,21692,SECRETARIA ANTICORRUPCION Y BUEN GOBIERNO,MX,1,0.0,99.6
+Tranco2026,34602,MEGASVYAZ LLC,RU,1,0.0,99.6
+Tranco2026,8778,Slovanet a.s.,SK,1,0.0,99.6
+Tranco2026,394838,Pulse,US,1,0.0,99.6
+Tranco2026,8916,Portfast Ltd,GB,1,0.0,99.6
+Tranco2026,139018,Henan Luoyang IDC,CN,1,0.0,99.6
+Tranco2026,42675,Obehosting AB,SE,1,0.0,99.6
+Tranco2026,25720,Honeycomb Internet Services,US,1,0.0,99.6
+Tranco2026,35297,Dataline LLC,UA,1,0.0,99.7
+Tranco2026,45638,SYNERGY WHOLESALE PTY LTD,AU,1,0.0,99.7
+Tranco2026,34511,Fundacion Integra,ES,1,0.0,99.7
+Tranco2026,43766,Mobile Telecommunication Company Saudi Arabia Jo,SA,1,0.0,99.7
+Tranco2026,396881,drServer.net,US,1,0.0,99.7
+Tranco2026,8981,Federal State Budgetary Educational Institution ,RU,1,0.0,99.7
+Tranco2026,45903,CMC Telecom Infrastructure Company,VN,1,0.0,99.7
+Tranco2026,7219,"Tulix Systems, Inc.",US,1,0.0,99.7
+Tranco2026,204059,Neutrinet ASBL,BE,1,0.0,99.7
+Tranco2026,12668,"LLC ""KomTehCentr""",RU,1,0.0,99.7
+Tranco2026,34225,SpeedPartner GmbH,DE,1,0.0,99.7
+Tranco2026,8449,"""ElCat"" Ltd.",KG,1,0.0,99.7
+Tranco2026,207006,Antti Johannes Wilhelm Brummer,FI,1,0.0,99.7
+Tranco2026,138270,Home Credit India Finance Private Limited,IN,1,0.0,99.7
+Tranco2026,21274,State Scientific Enterprise 'United Institute of,BY,1,0.0,99.7
+Tranco2026,200019,ALEXHOST SRL,MD,1,0.0,99.7
+Tranco2026,213192,NetBase BV,NL,1,0.0,99.7
+Tranco2026,206924,Ben Cartwright-Cox,GB,1,0.0,99.7
+Tranco2026,33984,Surfplanet GmbH,DE,1,0.0,99.7
+Tranco2026,207966,"AO ""State Technical Service""",KZ,1,0.0,99.7
+Tranco2026,33362,"Wikstrom Telephone Company, Incorporated",US,1,0.0,99.7
+Tranco2026,34409,Polska Press Sp. z o.o.,PL,1,0.0,99.7
+Tranco2026,44574,Network Services Ltd.,GB,1,0.0,99.7
+Tranco2026,35753,Etihad Salam Telecom CJSC,SA,1,0.0,99.7
+Tranco2026,34372,VegaSystems GmbH & Co. KG,DE,1,0.0,99.7
+Tranco2026,138915,Kaopu Cloud HK Limited,HK,1,0.0,99.7
+Tranco2026,15022,Adept Internet (Pty) Ltd CT,ZA,1,0.0,99.7
+Tranco2026,50911,"LLC ""Electron-Telecom""",RU,1,0.0,99.7
+Tranco2026,42378,RTR-AS,AT,1,0.0,99.7
+Tranco2026,63410,PrivateSystems Networks,US,1,0.0,99.7
+Tranco2026,17622,China Unicom Guangzhou network,CN,1,0.0,99.7
+Tranco2026,55306,Vietnam bank for Agriculture anh Rural Developme,VN,1,0.0,99.7
+Tranco2026,266444,3L CLOUD INTERNET SERVICES LTDA - EPP,BR,1,0.0,99.7
+Tranco2026,37349,Aptus Solutions Ltd,TZ,1,0.0,99.7
+Tranco2026,18390,Spintel Pty Ltd,AU,1,0.0,99.7
+Tranco2026,24353,CERNET2 IX at Xi'an Jiaotong University,CN,1,0.0,99.7
+Tranco2026,51400,SPOJE.NET s.r.o.,CZ,1,0.0,99.7
+Tranco2026,201419,Buypass AS,NO,1,0.0,99.8
+Tranco2026,263713,Server Lodge S.A.,CR,1,0.0,99.8
+Tranco2026,210759,Stadt Bremerhaven trading as Betrieb fuer Inform,DE,1,0.0,99.8
+Tranco2026,205890,ETES GmbH,DE,1,0.0,99.8
+Tranco2026,214996,netcup GmbH,DE,1,0.0,99.8
+Tranco2026,262742,Fundacao Universidade Federal do ABC - UFABC,BR,1,0.0,99.8
+Tranco2026,17222,MUNDIVOX DO BRASIL LTDA,BR,1,0.0,99.8
+Tranco2026,51865,DIDWW Ireland Limited,IE,1,0.0,99.8
+Tranco2026,142036,Hosteons Pte. Ltd.,SG,1,0.0,99.8
+Tranco2026,7506,"GMO Internet, Inc.",JP,1,0.0,99.8
+Tranco2026,197204,TeleMaks Ltd,RU,1,0.0,99.8
+Tranco2026,268021,Odara Internet Ltda,BR,1,0.0,99.8
+Tranco2026,210181,Pablo Sarria Perez,ES,1,0.0,99.8
+Tranco2026,24550,Websurfer Nepal Internet Service Provider,NP,1,0.0,99.8
+Tranco2026,35401,"AO ""Tele-Service Tula""",RU,1,0.0,99.8
+Tranco2026,30791,za-internet GmbH,DE,1,0.0,99.8
+Tranco2026,4816,China Telecom (Group),CN,1,0.0,99.8
+Tranco2026,32435,DotAlliance,CA,1,0.0,99.8
+Tranco2026,51758,ProcoliX B.V.,NL,1,0.0,99.8
+Tranco2026,35339,AtNOC GmbH,AT,1,0.0,99.8
+Tranco2026,9835,Government Information Technology Services,TH,1,0.0,99.8
+Tranco2026,27750,Cooperacion Latino Americana de Redes Avanzadas,UY,1,0.0,99.8
+Tranco2026,42697,Netic A/S,DK,1,0.0,99.8
+Tranco2026,45458,SBN-ISP/AWN-ISP and SBN-NIX/AWN-NIX,TH,1,0.0,99.8
+Tranco2026,11845,Vox Telecom Ltd,ZA,1,0.0,99.8
+Tranco2026,31477,Duocast B.V.,NL,1,0.0,99.8
+Tranco2026,29624,Krick Management GmbH trading as iWelt GmbH + Co,DE,1,0.0,99.8
+Tranco2026,53107,EVEO S.A.,BR,1,0.0,99.8
+Tranco2026,202344,LLC Basalt Svobodnoe Programnoe Obespechenie,RU,1,0.0,99.8
+Tranco2026,2514,"NTT PC Communications, Inc.",JP,1,0.0,99.8
+Tranco2026,139080,The Internet Data Center of Sichuan Mobile Commu,CN,1,0.0,99.8
+Tranco2026,214036,"Ultahost, Inc.",US,1,0.0,99.8
+Tranco2026,11802,Centro de Informatica e Automacao do Estado de S,BR,1,0.0,99.8
+Tranco2026,45800,"Suan sunandha Rajabhat University, which is one ",TH,1,0.0,99.8
+Tranco2026,7693,KSC Commercial Internet Co. Ltd.,TH,1,0.0,99.8
+Tranco2026,269791,ESCUELA SUPERIOR POLITECNICA DE CHIMBORAZO,EC,1,0.0,99.8
+Tranco2026,14847,"Peck Servers, LLC",US,1,0.0,99.8
+Tranco2026,11815,Cooperativa Telefonica de V.G.G. Ltda.,AR,1,0.0,99.9
+Tranco2026,60955,Wavecon GmbH,DE,1,0.0,99.9
+Tranco2026,50957,MEMSET Ltd,GB,1,0.0,99.9
+Tranco2026,44620,Netlen Internet Hizmetleri Ltd. Sti.,TR,1,0.0,99.9
+Tranco2026,397168,National Capital Freenet Inc,CA,1,0.0,99.9
+Tranco2026,29330,Next Layer Telekommunikationsdienstleistungs- un,AT,1,0.0,99.9
+Tranco2026,39704,CJ2 Hosting B.V.,NL,1,0.0,99.9
+Tranco2026,21069,METANET AG,CH,1,0.0,99.9
+Tranco2026,29691,Nine Internet Solutions AG,CH,1,0.0,99.9
+Tranco2026,20723,"AVONET, s.r.o.",CZ,1,0.0,99.9
+Tranco2026,54290,Hostwinds LLC.,US,1,0.0,99.9
+Tranco2026,2515,Japan Network Information Center,JP,1,0.0,99.9
+Tranco2026,62000,SERVERD SAS,FR,1,0.0,99.9
+Tranco2026,197277,State Institute for Drug Control,CZ,1,0.0,99.9
+Tranco2026,205876,Hoasted B.V.,NL,1,0.0,99.9
+Tranco2026,43317,SIA VEESP,LV,1,0.0,99.9
+Tranco2026,42532,SIA VEESP,LV,1,0.0,99.9
+Tranco2026,58487,CV. Rumahweb Indonesia,ID,1,0.0,99.9
+Tranco2026,18229,CtrlS,IN,1,0.0,99.9
+Tranco2026,133938,XeonBD,BD,1,0.0,99.9
+Tranco2026,203476,GANDI SAS,FR,1,0.0,99.9
+Tranco2026,60246,Consumer Internet Cooperative PG-19,RU,1,0.0,99.9
+Tranco2026,18451,LES.NET,CA,1,0.0,99.9
+Tranco2026,14080,Telmex Colombia S.A.,CO,1,0.0,99.9
+Tranco2026,17514,Otsuka Corp.,JP,1,0.0,99.9
+Tranco2026,46261,"QuickPacket, LLC",US,1,0.0,99.9
+Tranco2026,35592,COOLHOUSING-AS,CZ,1,0.0,99.9
+Tranco2026,51586,ServerZone s.r.o.,CZ,1,0.0,99.9
+Tranco2026,51083,Association Grenode,FR,1,0.0,99.9
+Tranco2026,204983,Cyberfusion B.V.,NL,1,0.0,99.9
+Tranco2026,12312,ecotel communication ag,DE,1,0.0,99.9
+Tranco2026,393802,Carahsoft Technology Corp.,US,1,0.0,99.9
+Tranco2026,39029,Redpill Linpro AS,NO,1,0.0,99.9
+Tranco2026,40146,"Right Connection, Inc.",US,1,0.0,99.9
+Tranco2026,34568,ConnectingBytes GmbH,DE,1,0.0,99.9
+Tranco2026,30740,Exa Networks Limited,GB,1,0.0,99.9
+Tranco2026,200941,vioma GmbH,DE,1,0.0,99.9
+Tranco2026,15704,XTRA TELECOM S.A.,ES,1,0.0,99.9
+Tranco2026,266618,MEGA PROVEDOR - SERVICOS DE INTERNET LTDA - ME,BR,1,0.0,100.0
+Tranco2026,26496,"GoDaddy.com, LLC",US,1,0.0,100.0
+Tranco2026,47147,Anexia Cloud Solutions GmbH,AT,1,0.0,100.0
+Tranco2026,50300,CustodianDC Limited,GB,1,0.0,100.0
+Tranco2026,34019,Hivane Association,FR,1,0.0,100.0
+Tranco2026,204515,Association Crans,FR,1,0.0,100.0
+Tranco2026,37399,Switch Telecom,ZA,1,0.0,100.0
+Tranco2026,38927,Net-Build GmbH,DE,1,0.0,100.0
+Tranco2026,208591,Aitire S.L,ES,1,0.0,100.0
+Tranco2026,216263,Radicenter OU,EE,1,0.0,100.0
+Tranco2026,56740,DataHata Ltd,BY,1,0.0,100.0
+Tranco2026,33470,Canby Telephone Association,US,1,0.0,100.0
+Tranco2026,23951,PT JEMBATAN CITRA NUSANTARA,ID,1,0.0,100.0
+Tranco2026,44489,Starnet,CZ,1,0.0,100.0
+Tranco2026,198985,AQUILENET,FR,1,0.0,100.0
+Tranco2026,211507,Julian Achter,DE,1,0.0,100.0
+Tranco2026,203424,TUSSA IKT AS,NO,1,0.0,100.0
+Tranco2026,28191,Jupiter Telecomunicacoes e Informatica Ltda,BR,1,0.0,100.0
+Tranco2026,17995,PT iForte Global Internet,ID,1,0.0,100.0

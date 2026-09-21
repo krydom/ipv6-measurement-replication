@@ -1,0 +1,3 @@
+country,measured,aaaa_sites,aaaa_domestic_pct,aaaa_cloudflare_pct,aaaa_global_cdn_cloud_pct,aaaa_other_foreign_pct,hhi_asn6,v4only_domestic_pct,aaaa_rate_on_domestic_as,aaaa_rate_on_foreign_as
+Tranco2026,80039,37363,0.0,71.2,18.8,10.0,5066,0.0,,46.7
+ALL,80039,37363,0.0,71.2,18.8,10.0,5066,0.0,,46.7

@@ -450,12 +450,24 @@
   但它们拖住的多是本就 IPv4-only 的本土托管站。
   ⑥ 观察：Cloudflare 第二 ASN **AS209242** 上的站 AAAA 率只有 31–46%（美 829 站 32.7%、英 31%、印 46%），远低于 AS13335 的 72–88%——
   疑似对应某类产品/套餐或主动关闭（A12 的 opt-out 指标），待核。
+- **证据 2：Tranco 两队列（全球榜，同一脚本，`results/asn/2026-08-{28,31}_jp-conoha_tranco100k-*/`）**——全球榜与十国榜结构一致：
+
+  | 队列 | 成功站 | AAAA 站 | Cloudflare | 其他全球 CDN·云 | 其他 | HHI | 美国注册 AS 占 AAAA 站 / 占全部站 | CF 托管全部站的份额（其 AAAA 率） | Amazon 托管份额（AAAA 率） |
+  |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+  | 固定队列（2024-10 榜） | 79,234 | 35,513 | **69.7** | 21.1 | 9.2 | 4848 | 85.4 / 71.0 | 35.0%（86.1%） | 13.8%（23.4%） |
+  | 新队列（2026-08 榜） | 80,039 | 37,363 | **71.2** | 18.8 | 10.0 | 5066 | 85.5 / 70.3 | 37.1%（86.9%） | 13.1%（23.9%） |
+
+  ⑦ 全球 top-100k 有 AAAA 的首页 **85% 由美国注册的 AS 发布**（全部站按 IPv4 AS 计只有 71%）；十国榜为 78% vs 51%，日本注册 AS 只发布了
+  十国榜 0.3% 的 AAAA 首页（却托管 4.4% 的站）、俄罗斯 1.0% vs 8.3%。⑧ 22 个月换血后 Cloudflare 的份额还在涨：托管全部站 35.0 → 37.1%，
+  发布 AAAA 站 69.7 → 71.2%——A4 "新晋站更 IPv6 化"的机制就是新晋站更多挂在 CF 上。⑨ 全球榜 partial 站的阻塞者：Cloudflare 涉及 **53%**
+  （即 A14 的 challenges 主机）、Amazon 52%、Google 38%、Fastly 28%、Microsoft 26%。⑩ Cloudflare 第二 ASN AS209242 在全球榜托管 2.3–2.9% 的站，
+  AAAA 率同样只有 39%（vs AS13335 86%），跨队列稳定，支持 ⑥ 的"产品/套餐差异"假设。
 - **口径注记**：origin AS ≠ 托管商法人（转售、代管）；AS 注册国 ≠ 所有者国籍（Akamai 注册 NL、Hostinger CY、NAVER 云 SG 实体托管 438 韩站、
   Meteverse CA = 阿里海外实体托管 227 中站，均按"外来"计——对韩国结论无影响，因这些 AS 的 AAAA 率同样为 0）。RIB 为单日快照，
   路由日内漂移可忽略；`ASNone`（未路由）中国 167 站、俄 5 站。
 - **数据**：`results/asn/<run>/{summary_by_country,ipv6_providers,hosters_ipv6_rate,blockers_by_asn,site_asn}.csv` + `report.md`；
   图 `figures/asn_providers_<run>.{pdf,png}`（(a) 各国 AAAA 首页按提供者类型构成；(b) 本土 vs 外来 AS 上的站的 AAAA 率）。
-  可扩展到 Tranco 两队列（同一脚本，需 Drive 归档的 resources.csv）。
+  Tranco 两队列同一脚本已跑（证据 2）；`as_country.csv` = AAAA 首页按 AS 注册国。
 
 ## B. 原论文的边界（公允表述 = 我们的扩展空间）
 

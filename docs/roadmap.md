@@ -44,7 +44,7 @@
    **进行中**：IPv6-only 客户端实验（VPS tmux `v6exp`，A23）；DNS 链 + MX 三层就绪度 ✅ 2026-09-19 晚（A22，`results/dns_readiness/`）。
    **会议决策清单：`docs/meetings/2026-09-19-analysis-candidates.md`**（论文主线 A/B/C、是否通知 Cloudflare、#13–#15 取舍）。
    候选 #15 供需缺口 ✅ 2026-09-21（lsh）：`supply_demand.py` → `results/supply_demand/`、`figures/supply_demand_*`，findings A24。
-   候选 #13 IP→ASN ✅ 2026-09-21（lsh）：`asn_report.py`（RouteViews RIB 2026-09-04 + pyasn）→ `results/asn/`、`figures/asn_providers_*`，findings A25；Tranco 两队列可用同一脚本补跑（需 Drive 归档）。
+   候选 #13 IP→ASN ✅ 2026-09-21（lsh）：`asn_report.py`（RouteViews RIB 2026-09-04 + pyasn）→ `results/asn/`、`figures/asn_providers_*`，findings A25；Tranco 两队列 ✅ 同日补跑（全球榜 CF 发布 70% AAAA 首页、美国注册 AS 85%）。
 4. **分析收口与作图**：国家间比较、日本 vs 本地 vantage 差异（geo 维度）、排名分层、
    纵向四点、三层口径。
 5. **论文撰写**：素材以 `docs/findings.md` 为准（A 类发现 / B 类原论文边界 / C 类校准数字）。

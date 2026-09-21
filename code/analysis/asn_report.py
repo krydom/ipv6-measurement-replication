@@ -119,7 +119,7 @@ def bucket(org, as_cc, site_cc):
         return "domestic"
     if org in GLOBAL_CDN_CLOUD:
         return "global_cdn_cloud"
-    return "other_foreign"
+    return "other_foreign" if site_cc else "other"   # 无国别队列（Tranco）：没有"本土/外来"之分
 
 
 def hhi(counter):
@@ -188,10 +188,20 @@ def main():
         b6 = Counter(x[6] for x in v6); b4 = Counter(x[7] for x in v4)
         dom_all = [x for x in L if x[7] == "domestic"]; for_all = [x for x in L if x[7] != "domestic"]
         row = [c, len(L), len(v6), pct(b6["domestic"], len(v6)), pct(b6["cloudflare"], len(v6)),
-               pct(b6["global_cdn_cloud"], len(v6)), pct(b6["other_foreign"], len(v6)), hhi(Counter(x[3] for x in v6)),
+               pct(b6["global_cdn_cloud"], len(v6)), pct(b6["other_foreign"] + b6["other"], len(v6)), hhi(Counter(x[3] for x in v6)),
                pct(b4["domestic"], len(v4)),
                pct(sum(1 for x in dom_all if x[8]), len(dom_all)), pct(sum(1 for x in for_all if x[8]), len(for_all))]
         sum_rows.append(row); md.append("| " + " | ".join(str(v) for v in row) + " |")
+    # 1b. AAAA 首页按 AS 注册国（全部站）
+    v6_all = [x for x in per_site if x[8]]; ccs6 = Counter(db.cc(x[3]) or "?" for x in v6_all)
+    ccs_all = Counter(db.cc(x[2]) or "?" for x in per_site)
+    md += ["", "### 1b. AAAA 首页的 origin AS 注册国（全部站；对照全部成功站的 IPv4 origin AS 注册国）", "",
+           "| AS 注册国 | AAAA 站 | 占 AAAA 站 | 全部站（按 IPv4 AS） | 占全部站 |", "|---|---:|---:|---:|---:|"]
+    ascc_rows = []
+    for cc_, n in ccs6.most_common(12):
+        ascc_rows.append([cc_, n, pct(n, len(v6_all)), ccs_all[cc_], pct(ccs_all[cc_], len(per_site))])
+        md.append(f"| {cc_} | {n} | {pct(n, len(v6_all))}% | {ccs_all[cc_]} | {pct(ccs_all[cc_], len(per_site))}% |")
+    write_csv(out / "as_country.csv", ["as_cc", "aaaa_sites", "aaaa_share_pct", "all_sites_by_v4_as", "all_share_pct"], ascc_rows)
     write_csv(out / "summary_by_country.csv",
               ["country", "measured", "aaaa_sites", "aaaa_domestic_pct", "aaaa_cloudflare_pct", "aaaa_global_cdn_cloud_pct",
                "aaaa_other_foreign_pct", "hhi_asn6", "v4only_domestic_pct", "aaaa_rate_on_domestic_as", "aaaa_rate_on_foreign_as"], sum_rows)
