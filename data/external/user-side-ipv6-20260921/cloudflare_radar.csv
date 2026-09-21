@@ -1,0 +1,11 @@
+cc,ipv6_pct,date_range,as_of,method
+JP,52.05,2026-08-24..2026-09-21,2026-09-21,browser in-page fetch radar.cloudflare.com/charts/IpVersionXY/fetch?dateRange=28d&location=jp&botClass=LIKELY_HUMAN (legend.IPv6)
+CN,35.44,2026-08-24..2026-09-21,2026-09-21,browser in-page fetch radar.cloudflare.com/charts/IpVersionXY/fetch?dateRange=28d&location=cn&botClass=LIKELY_HUMAN (legend.IPv6)
+KR,17.04,2026-08-24..2026-09-21,2026-09-21,browser in-page fetch radar.cloudflare.com/charts/IpVersionXY/fetch?dateRange=28d&location=kr&botClass=LIKELY_HUMAN (legend.IPv6)
+US,49.52,2026-08-24..2026-09-21,2026-09-21,browser in-page fetch radar.cloudflare.com/charts/IpVersionXY/fetch?dateRange=28d&location=us&botClass=LIKELY_HUMAN (legend.IPv6)
+DE,56.38,2026-08-24..2026-09-21,2026-09-21,browser in-page fetch radar.cloudflare.com/charts/IpVersionXY/fetch?dateRange=28d&location=de&botClass=LIKELY_HUMAN (legend.IPv6)
+IN,71.03,2026-08-24..2026-09-21,2026-09-21,browser in-page fetch radar.cloudflare.com/charts/IpVersionXY/fetch?dateRange=28d&location=in&botClass=LIKELY_HUMAN (legend.IPv6)
+FR,67.14,2026-08-24..2026-09-21,2026-09-21,browser in-page fetch radar.cloudflare.com/charts/IpVersionXY/fetch?dateRange=28d&location=fr&botClass=LIKELY_HUMAN (legend.IPv6)
+IT,16.83,2026-08-24..2026-09-21,2026-09-21,browser in-page fetch radar.cloudflare.com/charts/IpVersionXY/fetch?dateRange=28d&location=it&botClass=LIKELY_HUMAN (legend.IPv6)
+GB,38.22,2026-08-24..2026-09-21,2026-09-21,browser in-page fetch radar.cloudflare.com/charts/IpVersionXY/fetch?dateRange=28d&location=gb&botClass=LIKELY_HUMAN (legend.IPv6)
+RU,7.41,2026-08-24..2026-09-21,2026-09-21,browser in-page fetch radar.cloudflare.com/charts/IpVersionXY/fetch?dateRange=28d&location=ru&botClass=LIKELY_HUMAN (legend.IPv6)

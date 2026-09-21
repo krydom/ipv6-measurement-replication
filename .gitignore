@@ -64,3 +64,5 @@ tmp/
 !data/raw/*/failure_verdicts*.csv
 !data/processed/vt_run_dirs.txt
 !data/external/paper/**
+!data/external/user-side-ipv6-*/**
+!data/external/routeviews-*/**
