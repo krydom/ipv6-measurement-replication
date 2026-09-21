@@ -11,7 +11,8 @@ Heidemann）的 full/partial/unavailable 分类方法，并做三个扩展：
    中国为 CrUX+Chinaz 双源）；
 2. **方法**：原论文只查 AAAA 记录 → 我们同时**实测 IPv6 TCP/TLS 连通性**
    （`class_dns` / `class_reach` 双口径，差集 = AAAA-but-unreachable 新维度）；
-3. **地区**：单一美国观测点 → **双 vantage**（日本基线 × 各站所属国本地网络）。
+3. **地区**：单一美国观测点 → 日本观测点（原计划的各国本地 vantage 轮已于 2026-09-21 取消，
+   仅保留合作者 jp-home 住宅网的失败站复核作为第二视角）。
 
 新人（或 AI 助手）从 **[SETUP.md](SETUP.md)** 开始；设计决策与任务状态见
 **[CLAUDE.md](CLAUDE.md)**；**接下来做什么见 [docs/roadmap.md](docs/roadmap.md)**；
@@ -78,6 +79,6 @@ Python 3.10+；测量端 `playwright + dnspython + tldextract`（setup 脚本自
 - [x] DNS 链 + MX 三层就绪度 ✅ 2026-09-19（`dns_chain.py` → `dns_readiness_report.py`，`results/dns_readiness/`）— 韩国 59.5% 头部域名 IPv6-only 解析不到；
       有 AAAA 的站 6.1% 解析不到；MX 有 AAAA 45% > 网页 31%（A22）
 - 会议决策清单：`docs/meetings/2026-09-19-analysis-candidates.md`
-- [ ] 各国本地轮（中国 = 本人境内；其余 8 国出口待定）
+- ~~[ ] 各国本地轮（中国 = 本人境内；其余 8 国出口待定）~~ ❌ 取消 2026-09-21（导师决定）
 - [x] 纵向分析（`longitudinal.py`：四点轨迹、平衡面板转移矩阵、噪声基线、死亡归类、流失偏差）
 - [ ] 比较分析与论文撰写

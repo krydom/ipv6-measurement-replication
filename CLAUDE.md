@@ -17,14 +17,17 @@ Heidemann）的 full/partial/unavailable 分类方法，扩展为 **10 国 × 10
 - **双 vantage 设计（2026-08-27 定稿）**：每个网站都测两遍——①统一从日本发起（跨国对照基线）；
   ②从该站所属国家的本地网络发起（本地视角）。日本站两者合一，只需一遍。
   "日本 vs 本地"的差异（geo-block、CDN 就近解析对 AAAA/连通性的影响）是超越原论文的
-  第一类分析维度。
+  第一类分析维度。**→ 2026-09-21 导师决定：9 国本地轮（8 国 VPS + 中国境内）全部取消**，
+  论文只用日本单一 vantage；geo 维度退化为合作者 jp-home 第二 vantage 的失败站复核
+  （一致率 94.7–97.9%，住宅网可达的失败站集中在中国/印度，findings A7）。
 - 网站分类：IPv6-full / IPv6-partial / IPv4-only(unavailable) / loading-failure，
   与原论文对齐；另加一个新维度：**AAAA-but-unreachable**（有 AAAA 但 IPv6 HTTPS 连不通）。
 - 预注册降级规则：pilot 中某国干净测量成功率 < 70% → 该国降级为 case study（重点盯中、俄）。
 - 中国样本 = CrUX 头部 3,000 + Chinaz 递补 7,000（`list_source` 列），论文中做双源敏感性分析。
 - （2026-08-27 决策）**adult_suspect 355 行保留**，不剔除；**government 站保留**，
   无特殊处理（双 vantage 设计已覆盖"从国内测政府站"的需求）。
-- **中国的本地测量由本人在中国境内直接执行**（不经 VPN），其余 8 国本地出口方式待定（见 §6）。
+- ~~**中国的本地测量由本人在中国境内直接执行**（不经 VPN），其余 8 国本地出口方式待定（见 §6）。~~
+  → 已随本地轮一并取消（2026-09-21）。
 
 ## 3. 数据集规格（`data/external/ipv6-target-lists-20260827/dataset/`，不入 Git）
 
@@ -116,9 +119,11 @@ Tranco top-100k 域名 + DNS 解析结果，三次快照（2024-11-15 / 2025-04-
   partial 的 82–84% 纯被第三方拖累，只被广告拖的仅 13%。B 口径 = `classify.py` 的 `class_dns_content(_upper)` 列。
   另加 partial 严重程度维度（`partial_kind`：functional/decorative/unknown，资源类型×分类联合判定，
   findings A10：~64% functional，最大单点 Cloudflare 挑战主机无 AAAA）。
-- 本地 vantage（决策 2026-09-06）：中国 = 本人境内直接测（约 2026-09-20）；其余 8 国 = **云 VPS**
+- ~~本地 vantage（决策 2026-09-06）：中国 = 本人境内直接测（约 2026-09-20）；其余 8 国 = **云 VPS**
   （候选商与顺序见 `docs/local-vantages.md`；俄罗斯付款/合规最难，备选轻量探测）；各 vantage 必须有
-  原生 IPv6，`setup_vantage.sh` 置备，ASN 入 meta.json。
+  原生 IPv6，`setup_vantage.sh` 置备，ASN 入 meta.json。~~
+  → **2026-09-21 导师决定取消全部本地轮**（含中国境内轮）。`docs/local-vantages.md` 与
+  `setup_vantage.sh` 保留作记录，不再推进；论文中说明为单 vantage（日本）设计。
 - ~~adult_suspect 355 行的伦理口径~~ → 已决策保留（见 §2）。
 - 第二 vantage 失败站复核：**由合作者回日本后从住宅/校园网执行**（任务书
   `docs/second-vantage-check.md`，verify_failures.py 模式 2，只需 dnspython）。
@@ -209,6 +214,7 @@ CF 主动关闭率（JP 20.2%）、组织级反事实（四家公司 → Tranco 
 DNS 链 + MX 三层就绪度 ✅（`dns_chain.py` → `results/dns_readiness/`：韩国 59.5% 头部域名 IPv6-only 解析不到、有 AAAA 站 6.1% 解析不到、MX AAAA 45% > 网页 31%，A22）；会议决策清单 `docs/meetings/2026-09-19-analysis-candidates.md` ｜
 **合作者（lsh）2026-09-21**：候选 #15 供需缺口 ✅（A24：用户侧 × 网站 AAAA ρ=0.60，日本供需比 0.27，意/韩网站侧反超）、
 #13 IP→ASN ✅（A25：Cloudflare 发布十国 65% 的 AAAA 首页；本土 AS 上的站 AAAA 率 11% vs 外来 47%，韩国本土 0%；`results/asn/`）｜
-下一步：各国本地轮（VPS，`docs/local-vantages.md`；中国 ~9/20）；导师要求文献锚定的深挖（候选见 roadmap §四.3）｜
+**各国本地轮已取消（2026-09-21 导师决定，含中国境内轮）**｜
+下一步：收 IPv6-only 实验结果（A23）→ 分析收口与作图 → 论文撰写；导师要求文献锚定的深挖（候选见 roadmap §四.3）｜
 作者已于 2026-09-03 回信（VirusTotal + 爬虫源码，见 `docs/correspondence.md`），我方已回复并追问 VT 细节 ｜
 **路线图：`docs/roadmap.md`**。
