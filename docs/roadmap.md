@@ -43,7 +43,7 @@
 3. ~~**结构分析**~~ ✅ 2026-09-19（导师要求「更深、能对上文献」的分析）：`structure_report.py` → `results/structure/`
    （代理式 IPv6 / 依赖数模型 / 反事实修复排序 / 组织类型 / 软失败 / 不可达前缀聚类，findings A12–A19）。
    同日追加：apex 陷阱 / 平台化 / CF 主动关闭率 / 组织级反事实（A20–A21、A12/A14 补记）。
-   **进行中**：IPv6-only 客户端实验（VPS tmux `v6exp`，A23）；DNS 链 + MX 三层就绪度 ✅ 2026-09-19 晚（A22，`results/dns_readiness/`）。
+   IPv6-only 客户端实验 ✅ 2026-09-22（A23，`results/ipv6only/`）；DNS 链 + MX 三层就绪度 ✅ 2026-09-19 晚（A22，`results/dns_readiness/`）。
    **会议决策清单：`docs/meetings/2026-09-19-analysis-candidates.md`**（论文主线 A/B/C、是否通知 Cloudflare、#13–#15 取舍）。
    候选 #15 供需缺口 ✅ 2026-09-21（lsh）：`supply_demand.py` → `results/supply_demand/`、`figures/supply_demand_*`，findings A24。
    候选 #13 IP→ASN ✅ 2026-09-21（lsh）：`asn_report.py`（RouteViews RIB 2026-09-04 + pyasn）→ `results/asn/`、`figures/asn_providers_*`，findings A25；Tranco 两队列 ✅ 同日补跑（全球榜 CF 发布 70% AAAA 首页、美国注册 AS 85%）。

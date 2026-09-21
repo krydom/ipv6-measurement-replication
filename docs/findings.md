@@ -323,7 +323,9 @@
   full 站 apex 有 A 无 AAAA **11.3%**（美国 21.9%、英国 18.8%、法国 14.1%、日本 11.6%、俄罗斯 2.7%）；
   partial 站 **24.9%**（美国 37.1%、英国 30.9%）。apex 完全无地址（www-only）：日本 full 17.9% / 中国 30.4%，
   其余 ≤2.8%——日中的 www-only 习惯是另一回事。
-- **实测验证进行中**：IPv6-only 客户端实验（A23）里这些站应表现为主文档 ADDRESS_UNREACHABLE。
+- **实测验证 ✅（A23，2026-09-22）**：IPv6-only 客户端下，apex 无 AAAA 的 full/partial 站只有 **19.7%** 能打开
+  （能开的是 apex 完全无地址、触发 www 回退的 www-only 站），apex 有 AAAA 的 98.0%；双栈 full 站整体 **13%**
+  在 IPv6-only 下打不开（175/1,459 为 ADDRESS_UNREACHABLE）。
 - **数据**：`results/structure/<run>/apex_trap.csv`。
 
 ### A21. ✅ 平台化：IPv6 不是站长决定的，是十来家建站平台决定的；平台站 full 率 0.8%
@@ -366,13 +368,31 @@
 - **数据**：`data/processed/dns_chain_10x10000{,_mx,_blocking_ns}.csv`（98MB，本机 + Drive `processed-large/`）；
   `results/dns_readiness/<run>/{site_dns_readiness,three_layer_by_country,blocking_zones}.csv`。
 
-### A23. 🟡 IPv6-only 客户端实验（进行中，2026-09-19 启动）
+### A23. ✅ IPv6-only 客户端实验：partial 站 99% 有资源实际加载失败、93% 是功能性资源，但可见内容几乎不受影响；13% 的「full」站根本打不开
 
 - **设计**：6,000 站样本（每国 500 个 AAAA 站 + 100 个 IPv4-only 对照），同一 VPS 背靠背两轮：双栈 →
   进程级 IPv4 REJECT（`scripts/setup_ipv6only.sh`，`measure.py --ipv6-only`）。记录每个资源的实际加载
   错误（`load_error`）与可见文本量（`page_text_len`）。
-- **回答**：partial 到底坏不坏（A10 functional/decorative 的预测力）；apex 陷阱（A20）实测；
-  IPv4-only 对照应 100% 失败（验证阻断）。报告：`ipv6only_report.py` → `results/ipv6only/`。
+- **结果（2026-09-19/20 两轮，双栈成功站 5,850；`results/ipv6only/.../report.md`）**：
+  - **阻断验证**：IPv4-only 对照组 IPv6-only 下加载成功 **3.6%**（37 站，均为两轮间 DNS 变化或 www 回退落到有 AAAA 的主机）。
+  - **主文档**：双栈 full 站 **87.0%** 能开，partial 76.7%——失败几乎全是 ADDRESS_UNREACHABLE = apex 陷阱（A20）：
+    apex 有 AAAA 的站 98.0% 能开，apex 无 AAAA 的 19.7%。→ 论文口径的 "IPv6-full" 里有 13% 对 IPv6-only 用户是打不开的。
+  - **partial 到底坏不坏**：能打开的 partial 站 **98.6%** 至少一个资源实际加载失败（ERR_ADDRESS_UNREACHABLE），
+    **93.4%** 失败的是功能性资源（script/css/xhr/document）；但页面可见文本量（`innerText` 长度）中位比值 1.00，
+    低于双栈一半的只有 **2.2%**（俄 4.0%、印 3.8%）。→ partial 的损失主要在广告/追踪/挑战脚本层，**正文渲染基本不受
+    影响**；A10 的 functional 判定在"资源会失败"意义上准确（functional 组 99.5% 有功能性失败；decorative 组也有 68.6%，
+    因分类表把部分追踪脚本归到 other/social），在"页面可用性"意义上偏严——需要更细的可用性指标（交互/JS 错误）。
+  - **预测力**：IPv6-only 下实际失败的主机 **89.9%** 是双栈轮预测的阻塞者（无 AAAA）；反向覆盖率只有 39.7%，
+    因为一个阻塞者失败后其下游主机根本不会被请求（级联）——DNS 口径高估了"会失败的主机数"，但没高估"会失败的站"。
+  - **实际失败最多的主机**：ad.doubleclick.net 548、hagen.challenges.cloudflare.com 489、www.clarity.ms 310、
+    googleadservices 192、analytics.tiktok.com 144、klaviyo、trustpilot、monorail-edge.shopifysvc.com、s.yimg.jp——
+    与 A14 反事实排序一致。
+  - 分国家（AAAA 站 IPv6-only 可开率）：韩国 90.0%、俄 87.5%、印 84.9%、中 83.1% > 日 79.0% > 英 73.8%、**美 64.8%**
+    ——美国 apex 陷阱最重（A20：full 站 21.9% apex 有 A 无 AAAA）。
+- **方法注记**：两轮相隔 ~5h（同 VPS，先双栈后 IPv6-only）；IPv6-only 轮 0.84 站/s（失败快）。measure.py 的
+  requestfailed 钩子曾把纯失败站写进 resources.csv（已修：主文档无任何响应 → 只写失败行；两轮已清洗，
+  备份 `resources.prefix.csv.bak`）。样本 `data/processed/sites_v6only_sample_6000.csv`；原始数据归档 Drive。
+- **数据**：`results/ipv6only/<run>/{site_ipv6only,groups}.csv`；`results/2026-09-19_jp-conoha_v6only-sample_dualstack/`。
 
 ### A24. ✅ 供需缺口：用户侧 IPv6 普及解释不了网站侧的国别差异——日本供需比最低（0.27），意大利/韩国网站侧反超用户侧
 

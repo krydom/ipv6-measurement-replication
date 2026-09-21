@@ -18,11 +18,11 @@
 | 9 | **不可达前缀聚类** | 中国移动 2409:8c6a::/32 上 52 站 33 站从日本不可达；俄 Timeweb 25/69 | — | A17 |
 | 10 | **软失败 / 爬虫偏差** | 中国 39% 成功站非 2xx；美英 4xx 20% | Zeber WWW'20 / Jueckstock WWW'21 | A18 |
 
-## 进行中（今晚/明早出结果）
+## 已完成的两项实验（2026-09-19 启动，09-22 出结果）
 
 | # | 实验 | 状态 | 回答什么 |
 |---|---|---|---|
-| 11 | **IPv6-only 客户端实测**（6,000 站，双栈 vs IPv4 阻断） | VPS 跑中，~10h | partial 到底坏不坏；apex 陷阱实测；A10 functional 判定的预测力 |
+| 11 | **IPv6-only 客户端实测**（6,000 站，双栈 vs IPv4 阻断） | ✅ 完成：「full」站 **13%** 打不开（apex 陷阱实测：apex 无 AAAA 的站仅 19.7% 能开）；partial 站 98.6% 有资源实际失败、93% 功能性资源，但可见文本量几乎不变（<50% 的仅 2.2%）；实际失败主机 90% 被 DNS 口径预测到 | findings A23；RFC 6586 |
 | 12 | **DNS 链 + MX 三层就绪度**（301k 主机 + 99k 域） | ✅ 完成：韩国 **59.5%** 的头部域名 IPv6-only 解析不到（Naver/Daum/Kakao/Gabia/Cafe24 的 NS 无 AAAA）、俄 42.6%、日 32%；有 AAAA 的站 6.1% 解析不到；MX 有 AAAA 45% > 网页 31%（邮件外包给 Google/MS） | findings A22；Streibelt PAM'23 |
 
 ## 待决定（需要投入）
@@ -61,11 +61,11 @@
 | 9 | **Unreachable-prefix clusters** | China Mobile 2409:8c6a::/32: 33 of 52 sites unreachable from Japan; Timeweb (RU) 25/69 | — | A17 |
 | 10 | **Soft failures / crawler bias** | China: 39% of "successful" loads non-2xx; USA/UK 4xx 20% | Zeber WWW'20 / Jueckstock WWW'21 | A18 |
 
-## Running (results tonight / tomorrow morning)
+## Two experiments launched 2026-09-19, results 2026-09-22
 
 | # | Experiment | Status | Question answered |
 |---|---|---|---|
-| 11 | **IPv6-only client experiment** (6,000 sites, dual-stack vs IPv4-rejected) | running on the VPS, ~10 h | does "partial" actually break; apex trap measured; predictive power of A10's functional/decorative split |
+| 11 | **IPv6-only client experiment** (6,000 sites, dual-stack vs IPv4-rejected) | ✅ done: **13%** of "full" sites do not open at all (apex trap measured: only 19.7% of apex-without-AAAA sites load); 98.6% of partial sites have real resource failures, 93% functional resources, yet visible text is almost unchanged (<50% for only 2.2%); 90% of failing hosts were predicted by the DNS view | findings A23; RFC 6586 |
 | 12 | **DNS chain + MX three-layer readiness** (301k hosts + 99k domains) | ✅ done: **59.5%** of Korea's top domains cannot be resolved IPv6-only (Naver/Daum/Kakao/Gabia/Cafe24 NS lack AAAA), Russia 42.6%, Japan 32%; 6.1% of AAAA sites unresolvable; MX with AAAA 45% > web 31% (mail outsourced to Google/MS) | findings A22; Streibelt PAM'23 |
 
 ## To decide (need investment)

@@ -1,0 +1,6 @@
+group,sites,any_failed,any_functional_failed,median_failed,failed_total,pred_hit,pred_total,median_text_ratio,text_ratio_lt_50,n_ratio
+full,1269,108,77,0,288,8,10,1.0,4,1167
+partial,2579,2543,2408,2,10997,9886,24898,1.0,54,2462
+partial/functional,1736,1728,1727,2.0,8269,7617,19189,1.0,42,1657
+partial/decorative,497,474,341,2,1276,1031,2303,1.0,2,477
+partial/unknown,346,341,340,2.0,1452,1238,3406,1.0,10,328

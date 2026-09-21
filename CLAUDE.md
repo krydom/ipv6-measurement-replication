@@ -210,7 +210,8 @@ www. 回退 ✅（捞回 3,770）→ 递补 6,092 ✅（中国缺 406）→ http
 组织类型：CN gov 67% / KR gov 0.5%；中国不可达集中在中国移动；成功站里中国 39% 非 2xx；
 追加 A20 apex 陷阱（full 站 11.3% apex 有 A 无 AAAA）、A21 平台化（Cafe24 托管韩国 10.8% 站、AAAA 1%；平台站 full 0.8%）、
 CF 主动关闭率（JP 20.2%）、组织级反事实（四家公司 → Tranco full 23.2%））｜
-**进行中（2026-09-19 启动）**：IPv6-only 客户端实验（6k 站，`setup_ipv6only.sh` + `measure.py --ipv6-only`，A23）；
+**IPv6-only 客户端实验 ✅ 2026-09-22**（6k 站，`setup_ipv6only.sh` + `measure.py --ipv6-only` → `results/ipv6only/`：「full」站 13% 打不开、
+apex 无 AAAA 站仅 19.7% 能开；partial 站 98.6% 有资源实际失败但可见文本几乎不变；失败主机 90% 被 DNS 口径预测到，A23）；
 DNS 链 + MX 三层就绪度 ✅（`dns_chain.py` → `results/dns_readiness/`：韩国 59.5% 头部域名 IPv6-only 解析不到、有 AAAA 站 6.1% 解析不到、MX AAAA 45% > 网页 31%，A22）；会议决策清单 `docs/meetings/2026-09-19-analysis-candidates.md` ｜
 **合作者（lsh）2026-09-21**：候选 #15 供需缺口 ✅（A24：用户侧 × 网站 AAAA ρ=0.60，日本供需比 0.27，意/韩网站侧反超）、
 #13 IP→ASN ✅（A25：Cloudflare 发布十国 65% 的 AAAA 首页；本土 AS 上的站 AAAA 率 11% vs 外来 47%，韩国本土 0%；`results/asn/`）｜

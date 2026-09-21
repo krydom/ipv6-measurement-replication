@@ -75,7 +75,8 @@ Python 3.10+；测量端 `playwright + dnspython + tldextract`（setup 脚本自
 - [x] 结构分析 ✅ 2026-09-19 — 「代理式 IPv6」（韩国 AAAA 站 87% 在 Cloudflare，本土托管 3%）、full 率随依赖数指数下降、
       反事实修复排序（Cloudflare 挑战主机一个 = Tranco full 15.7→22.0%；四家公司 23.2%）、组织类型 × IPv6、不可达前缀聚类、软失败、
       apex 陷阱（full 站 11.3%）、平台化（Cafe24/Bitrix/Shopify 决定 IPv6）、CF 主动关闭率（`results/structure/`，findings A12–A21）
-- [ ] IPv6-only 客户端实验（6k 站，双栈 vs IPv4 阻断；`scripts/setup_ipv6only.sh`）— 跑中 2026-09-19（A23）
+- [x] IPv6-only 客户端实验 ✅ 2026-09-22（6k 站，双栈 vs IPv4 阻断；`results/ipv6only/`）— 「full」站 13% 打不开（apex 陷阱）；
+      partial 站 99% 有资源实际失败但可见内容几乎不变；实际失败主机 90% 被 DNS 口径预测到（A23）
 - [x] DNS 链 + MX 三层就绪度 ✅ 2026-09-19（`dns_chain.py` → `dns_readiness_report.py`，`results/dns_readiness/`）— 韩国 59.5% 头部域名 IPv6-only 解析不到；
       有 AAAA 的站 6.1% 解析不到；MX 有 AAAA 45% > 网页 31%（A22）
 - 会议决策清单：`docs/meetings/2026-09-19-analysis-candidates.md`

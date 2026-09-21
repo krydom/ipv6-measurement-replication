@@ -261,7 +261,8 @@ async def measure_site(browser, prober, row, vantage, n_links=0, scheme="https",
     if failure_msg is not None:
         failure = {**base, "failure_reason": classify_failure(failure_msg),
                    "failure_detail": failure_msg}
-    if failure and not requests:
+    # 主文档从未得到响应（只有 requestfailed 事件）= 加载失败：不写资源行，只写失败行
+    if failure and not any(status for _u, _t, status, _s, _e in requests):
         return [], failure
 
     site_e1 = etld1(site)
