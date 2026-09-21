@@ -1,0 +1,118 @@
+country,asn,org,as_cc,sites,share_pct,sites_with_aaaa,aaaa_rate_pct
+Japan,16509,Amazon,US,9,56.2,0,0.0
+Japan,16625,Akamai,US,2,12.5,0,0.0
+Japan,23816,LY Corporation,JP,1,6.2,0,0.0
+Japan,23820,"Rakuten Group, Inc.",JP,1,6.2,0,0.0
+Japan,54113,Fastly,US,1,6.2,0,0.0
+Japan,7684,SAKURA Internet Inc.,JP,1,6.2,0,0.0
+Japan,2497,Internet Initiative Japan Inc.,JP,1,6.2,0,0.0
+China,137718,"Beijing Volcano Engine Technology Co., Ltd.",CN,2,11.1,0,0.0
+China,23724,"IDC, China Telecommunications Corporation",CN,2,11.1,0,0.0
+China,132203,Tencent,CN,2,11.1,0,0.0
+China,37963,Alibaba,CN,2,11.1,2,100.0
+China,55990,Huawei Cloud Service data center,CN,1,5.6,0,0.0
+China,4837,CHINA UNICOM China169 Backbone,CN,1,5.6,0,0.0
+China,54113,Fastly,US,1,5.6,0,0.0
+China,9808,"China Mobile Communications Group Co., Ltd.",CN,1,5.6,0,0.0
+China,4808,China Unicom Beijing Province Network,CN,1,5.6,0,0.0
+China,4134,"No.31,Jin-rong Street",CN,1,5.6,0,0.0
+China,45090,Tencent,CN,1,5.6,0,0.0
+China,45102,Alibaba,CN,1,5.6,0,0.0
+China,45062,"NetEase Building No.16 Ke Yun Road,",CN,1,5.6,0,0.0
+China,4811,China Telecom (Group),CN,1,5.6,1,100.0
+Korea,3786,LG DACOM Corporation,KR,3,15.8,0,0.0
+Korea,4766,Korea Telecom,KR,3,15.8,0,0.0
+Korea,16509,Amazon,US,2,10.5,0,0.0
+Korea,13335,Cloudflare,US,2,10.5,2,100.0
+Korea,9318,SK Broadband Co Ltd,KR,2,10.5,0,0.0
+Korea,18160,Kakao Corp,KR,1,5.3,0,0.0
+Korea,23576,NAVER Cloud Corp.,KR,1,5.3,0,0.0
+Korea,38099,Kakao Corp,KR,1,5.3,0,0.0
+Korea,9952,Hostway IDC,KR,1,5.3,0,0.0
+Korea,9644,SK Telecom,KR,1,5.3,0,0.0
+Korea,38676,flexnetworks,KR,1,5.3,0,0.0
+Korea,135354,NAVER BUSINESS PLATFORM ASIA PACIFIC PTE. LTD.,SG,1,5.3,0,0.0
+USA,15169,Google,US,2,10.0,2,100.0
+USA,20940,Akamai,NL,2,10.0,1,50.0
+USA,54113,Fastly,US,2,10.0,1,50.0
+USA,16625,Akamai,US,2,10.0,1,50.0
+USA,32934,"Facebook, Inc.",US,1,5.0,1,100.0
+USA,714,Apple Inc.,US,1,5.0,1,100.0
+USA,13335,Cloudflare,US,1,5.0,0,0.0
+USA,14907,Wikimedia Foundation Inc.,US,1,5.0,1,100.0
+USA,12217,UNITED PARCEL SERVICE,US,1,5.0,0,0.0
+USA,8075,Microsoft,US,1,5.0,1,100.0
+USA,7941,Internet Archive,US,1,5.0,0,0.0
+USA,5774,United States Postal Service,US,1,5.0,0,0.0
+USA,14618,Amazon,US,1,5.0,0,0.0
+USA,26101,Yahoo Holdings Inc.,US,1,5.0,1,100.0
+USA,22697,Roblox,US,1,5.0,0,0.0
+USA,16509,Amazon,US,1,5.0,1,100.0
+Germany,16509,Amazon,US,8,40.0,3,37.5
+Germany,20940,Akamai,NL,3,15.0,1,33.3
+Germany,12337,noris network AG,DE,1,5.0,0,0.0
+Germany,15456,InterNetX GmbH,DE,1,5.0,0,0.0
+Germany,5539,SpaceNet AG,DE,1,5.0,0,0.0
+Germany,13335,Cloudflare,US,1,5.0,1,100.0
+Germany,8560,IONOS SE,DE,1,5.0,0,0.0
+Germany,16107,Commerzbank Aktiengesellschaft,DE,1,5.0,0,0.0
+Germany,34156,DB Systel GmbH,DE,1,5.0,0,0.0
+Germany,16625,Akamai,US,1,5.0,1,100.0
+Germany,19551,Incapsula Inc,US,1,5.0,0,0.0
+India,16509,Amazon,US,2,16.7,0,0.0
+India,,(unrouted),,1,8.3,0,0.0
+India,45644,IT-Networking Department,IN,1,8.3,0,0.0
+India,133231,Goods And Services Tax Network,IN,1,8.3,0,0.0
+India,137661,Rajcomp Info Services Ltd.,IN,1,8.3,1,100.0
+India,4758,National Informatics Centre,IN,1,8.3,0,0.0
+India,40009,"BitGravity, Inc.",US,1,8.3,0,0.0
+India,9829,National Internet Backbone,IN,1,8.3,0,0.0
+India,45596,Centre For Railway Information Systems,IN,1,8.3,0,0.0
+India,133037,KERALA STATE IT MISSION,IN,1,8.3,0,0.0
+India,134029,Unique Identification Authority of India,IN,1,8.3,0,0.0
+France,16509,Amazon,US,5,31.2,1,20.0
+France,20940,Akamai,NL,2,12.5,1,50.0
+France,13335,Cloudflare,US,1,6.2,0,0.0
+France,35676,La Poste S.A.,FR,1,6.2,0,0.0
+France,34177,Celeste SAS,FR,1,6.2,0,0.0
+France,41628,Alter Way SAS,FR,1,6.2,0,0.0
+France,12322,Free SAS,FR,1,6.2,1,100.0
+France,9159,Credit Agricole SA,FR,1,6.2,0,0.0
+France,8839,SDV6TM SAS,FR,1,6.2,0,0.0
+France,24600,Orange S.A.,FR,1,6.2,0,0.0
+France,43311,CCM Benchmark Group SAS,FR,1,6.2,0,0.0
+Italy,16509,Amazon,US,5,26.3,1,20.0
+Italy,20940,Akamai,NL,4,21.1,0,0.0
+Italy,8075,Microsoft,US,2,10.5,0,0.0
+Italy,13335,Cloudflare,US,1,5.3,1,100.0
+Italy,54113,Fastly,US,1,5.3,0,0.0
+Italy,8660,Italiaonline S.p.A.,IT,1,5.3,0,0.0
+Italy,16625,Akamai,US,1,5.3,0,0.0
+Italy,202095,RCS MediaGroup S.p.a.,IT,1,5.3,0,0.0
+Italy,31034,Aruba S.p.A.,IT,1,5.3,0,0.0
+Italy,207697,Immobiliare.it S.p.A.,IT,1,5.3,0,0.0
+Italy,396982,Google,US,1,5.3,0,0.0
+UK,16509,Amazon,US,7,35.0,0,0.0
+UK,20940,Akamai,NL,2,10.0,1,50.0
+UK,16625,Akamai,US,2,10.0,1,50.0
+UK,13335,Cloudflare,US,2,10.0,1,50.0
+UK,54113,Fastly,US,2,10.0,1,50.0
+UK,396982,Google,US,1,5.0,0,0.0
+UK,2134,"Santander Global Technology and Operations, S.L.",ES,1,5.0,0,0.0
+UK,5607,Sky UK Limited,GB,1,5.0,0,0.0
+UK,174,"Cogent Communications, LLC",US,1,5.0,0,0.0
+UK,19551,Incapsula Inc,US,1,5.0,0,0.0
+Russia,47541,LLC VK,RU,3,15.8,0,0.0
+Russia,47764,LLC VK,RU,3,15.8,2,66.7
+Russia,51115,HLL LLC,RU,2,10.5,0,0.0
+Russia,44386,LLC Internet Solutions,RU,1,5.3,0,0.0
+Russia,12389,PJSC Rostelecom,RU,1,5.3,0,0.0
+Russia,57073,LLC Wildberries,RU,1,5.3,1,100.0
+Russia,13238,YANDEX LLC,RU,1,5.3,1,100.0
+Russia,8901,"GKU ""Mosgortelecom""",RU,1,5.3,0,0.0
+Russia,47724,Limited Liability Company HeadHunter,RU,1,5.3,0,0.0
+Russia,49675,SKB Kontur Production JSC,RU,1,5.3,0,0.0
+Russia,15632,"JSC ""Alfa-Bank""",RU,1,5.3,0,0.0
+Russia,35237,Sberbank of Russia PJSC,RU,1,5.3,0,0.0
+Russia,24638,Rambler Internet Holding LLC,RU,1,5.3,0,0.0
+Russia,201012,KEH eCommerce LLC,RU,1,5.3,0,0.0

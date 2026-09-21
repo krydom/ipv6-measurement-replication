@@ -1,0 +1,283 @@
+country,asn,org,as_cc,hosts_without_aaaa,sites_affected,share_of_measured_pct
+Japan,15169,Google,US,11,9,56.2
+Japan,16509,Amazon,US,56,9,56.2
+Japan,24572,Yahoo Japan,JP,5,8,50.0
+Japan,8075,Microsoft,US,8,7,43.8
+Japan,54113,Fastly,US,15,7,43.8
+Japan,13335,Cloudflare,US,11,6,37.5
+Japan,20940,Akamai,NL,6,5,31.2
+Japan,16625,Akamai,US,4,5,31.2
+Japan,396982,Google,US,47,5,31.2
+Japan,2514,"NTT PC Communications, Inc.",JP,3,4,25.0
+Japan,38631,LY Corporation,JP,1,4,25.0
+Japan,138552,RTB HOUSE PTE. LTD.,SG,2,3,18.8
+Japan,62713,"PubMatic, Inc.",US,7,3,18.8
+Japan,23816,LY Corporation,JP,5,2,12.5
+Japan,63949,Akamai,SG,2,2,12.5
+Japan,26667,"Magnite, Inc.",US,1,2,12.5
+Japan,16276,OVH SAS,FR,3,2,12.5
+Japan,14618,Amazon,US,4,2,12.5
+Japan,131957,"MicroAd, Inc.",JP,2,2,12.5
+Japan,46562,Performive LLC,US,1,1,6.2
+Japan,199524,G-Core Labs S.A.,LU,4,1,6.2
+Japan,2497,Internet Initiative Japan Inc.,JP,1,1,6.2
+Japan,4694,IDC Frontier Inc.,JP,3,1,6.2
+Japan,200478,Taboola.com ltd,IL,1,1,6.2
+Japan,15830,Equinix (EMEA) Acquisition Enterprises B.V.,NL,1,1,6.2
+Japan,4686,BEKKOAME INTERNET INC.,JP,1,1,6.2
+Japan,60068,Datacamp Limited,GB,3,1,6.2
+Japan,39832,Opera Norway AS,NO,2,1,6.2
+Japan,198622,Adform A/S,DK,1,1,6.2
+Japan,59253,LEASEWEB SINGAPORE PTE. LTD.,SG,3,1,6.2
+Japan,22075,"Outbrain, Inc.",US,1,1,6.2
+Japan,398989,"DeepIntent, Inc.",US,1,1,6.2
+Japan,45974,NHNCLOUD,KR,2,1,6.2
+Japan,45102,Alibaba,CN,1,1,6.2
+Japan,43515,Google,IE,2,1,6.2
+Japan,29066,velia.net Internetdienste GmbH,DE,1,1,6.2
+Japan,31898,Oracle Corporation,US,1,1,6.2
+Japan,60350,VENTE-PRIVEE.COM SA,FR,1,1,6.2
+Japan,200197,HYBRID ADTECH SP.Z.O.O.,PL,1,1,6.2
+Japan,204995,RTB Marketing and Tech Services Ltd,CY,1,1,6.2
+Japan,59210,PhoenixNAP,SG,1,1,6.2
+Japan,62610,Zenlayer Inc,US,1,1,6.2
+Japan,54312,Rocket Fuel Inc.,US,1,1,6.2
+Japan,30419,"PaeDae, Inc.",US,1,1,6.2
+China,24429,Alibaba,CN,15,7,38.9
+China,54994,Meteverse Limited.,CA,8,3,16.7
+China,20940,Akamai,NL,11,3,16.7
+China,45102,Alibaba,CN,10,3,16.7
+China,8075,Microsoft,US,4,2,11.1
+China,139341,ACE,SG,2,2,11.1
+China,37963,Alibaba,CN,1,2,11.1
+China,4811,China Telecom (Group),CN,2,2,11.1
+China,396986,Bytedance Inc.,US,1,1,5.6
+China,16509,Amazon,US,1,1,5.6
+China,54113,Fastly,US,1,1,5.6
+China,15169,Google,US,1,1,5.6
+China,13335,Cloudflare,US,2,1,5.6
+China,58540,"Jinan,250000",CN,1,1,5.6
+China,151185,China Telecom,CN,1,1,5.6
+China,132203,Tencent,CN,1,1,5.6
+China,9808,"China Mobile Communications Group Co., Ltd.",CN,1,1,5.6
+China,134963,Alibaba,SG,1,1,5.6
+China,16625,Akamai,US,2,1,5.6
+China,138552,RTB HOUSE PTE. LTD.,SG,1,1,5.6
+China,55992,Beijing Qihu Technology Company Limited,CN,1,1,5.6
+China,139203,Guizhou GuiAn IDC,CN,2,1,5.6
+China,4837,CHINA UNICOM China169 Backbone,CN,2,1,5.6
+China,55967,"Beijing Baidu Netcom Science and Technology Co.,",CN,1,1,5.6
+Korea,20940,Akamai,NL,15,6,31.6
+Korea,15169,Google,US,3,6,31.6
+Korea,23576,NAVER Cloud Corp.,KR,5,5,26.3
+Korea,16625,Akamai,US,5,4,21.1
+Korea,16509,Amazon,US,15,4,21.1
+Korea,3786,LG DACOM Corporation,KR,3,3,15.8
+Korea,9318,SK Broadband Co Ltd,KR,3,3,15.8
+Korea,396982,Google,US,7,3,15.8
+Korea,4766,Korea Telecom,KR,5,3,15.8
+Korea,13335,Cloudflare,US,2,3,15.8
+Korea,54113,Fastly,US,3,3,15.8
+Korea,18160,Kakao Corp,KR,3,2,10.5
+Korea,7625,Kakao Corp,KR,2,2,10.5
+Korea,152199,Kakao Corp,KR,3,2,10.5
+Korea,8075,Microsoft,US,3,2,10.5
+Korea,16276,OVH SAS,FR,1,2,10.5
+Korea,39832,Opera Norway AS,NO,2,2,10.5
+Korea,396986,Bytedance Inc.,US,1,1,5.3
+Korea,46003,CONNECTWAVE,KR,1,1,5.3
+Korea,55569,Criteo APAC,JP,1,1,5.3
+Korea,38676,flexnetworks,KR,1,1,5.3
+Korea,45974,NHNCLOUD,KR,2,1,5.3
+Korea,14618,Amazon,US,2,1,5.3
+Korea,54994,Meteverse Limited.,CA,1,1,5.3
+Korea,45996,DAOU TECHNOLOGY,KR,1,1,5.3
+Korea,9286,KINX,KR,1,1,5.3
+USA,54113,Fastly,US,18,7,35.0
+USA,16509,Amazon,US,55,7,35.0
+USA,396982,Google,US,31,7,35.0
+USA,8075,Microsoft,US,9,5,25.0
+USA,15169,Google,US,9,5,25.0
+USA,16625,Akamai,US,10,5,25.0
+USA,14618,Amazon,US,10,5,25.0
+USA,62713,"PubMatic, Inc.",US,8,5,25.0
+USA,13335,Cloudflare,US,8,5,25.0
+USA,26667,"Magnite, Inc.",US,3,5,25.0
+USA,60068,Datacamp Limited,GB,2,4,20.0
+USA,20940,Akamai,NL,7,3,15.0
+USA,16276,OVH SAS,FR,3,3,15.0
+USA,43515,Google,IE,3,3,15.0
+USA,39832,Opera Norway AS,NO,2,3,15.0
+USA,2514,"NTT PC Communications, Inc.",JP,1,3,15.0
+USA,200478,Taboola.com ltd,IL,2,2,10.0
+USA,59210,PhoenixNAP,SG,3,2,10.0
+USA,4686,BEKKOAME INTERNET INC.,JP,1,2,10.0
+USA,54312,Rocket Fuel Inc.,US,3,1,5.0
+USA,8987,Amazon,US,1,1,5.0
+USA,136907,HUAWEI CLOUDS,HK,1,1,5.0
+USA,59253,LEASEWEB SINGAPORE PTE. LTD.,SG,1,1,5.0
+USA,46475,"Limestone Networks, Inc.",US,1,1,5.0
+USA,14340,"Salesforce.com, Inc.",US,1,1,5.0
+USA,14061,"DigitalOcean, LLC",US,1,1,5.0
+USA,204995,RTB Marketing and Tech Services Ltd,CY,1,1,5.0
+USA,63949,Akamai,SG,1,1,5.0
+USA,198622,Adform A/S,DK,1,1,5.0
+USA,62610,Zenlayer Inc,US,1,1,5.0
+USA,2635,"Automattic, Inc",US,1,1,5.0
+Germany,16509,Amazon,US,15,8,40.0
+Germany,20940,Akamai,NL,3,2,10.0
+Germany,16625,Akamai,US,4,2,10.0
+Germany,8560,IONOS SE,DE,4,1,5.0
+Germany,396982,Google,US,1,1,5.0
+Germany,5539,SpaceNet AG,DE,1,1,5.0
+Germany,34624,Megaspace Internet Services GmbH,DE,1,1,5.0
+Germany,14618,Amazon,US,1,1,5.0
+Germany,13335,Cloudflare,US,1,1,5.0
+India,16509,Amazon,US,14,3,25.0
+India,13335,Cloudflare,US,2,2,16.7
+India,140641,YOTTA NETWORK SERVICES PRIVATE LIMITED,IN,1,1,8.3
+India,54113,Fastly,US,1,1,8.3
+India,16625,Akamai,US,2,1,8.3
+India,396982,Google,US,10,1,8.3
+India,62713,"PubMatic, Inc.",US,6,1,8.3
+India,15169,Google,US,3,1,8.3
+India,59253,LEASEWEB SINGAPORE PTE. LTD.,SG,2,1,8.3
+India,16276,OVH SAS,FR,1,1,8.3
+India,2514,"NTT PC Communications, Inc.",JP,1,1,8.3
+India,60068,Datacamp Limited,GB,2,1,8.3
+India,39832,Opera Norway AS,NO,2,1,8.3
+France,16509,Amazon,US,59,8,50.0
+France,396982,Google,US,27,6,37.5
+France,16276,OVH SAS,FR,15,5,31.2
+France,54113,Fastly,US,13,4,25.0
+France,20940,Akamai,NL,13,3,18.8
+France,8075,Microsoft,US,6,3,18.8
+France,14618,Amazon,US,8,3,18.8
+France,13335,Cloudflare,US,6,2,12.5
+France,16625,Akamai,US,11,2,12.5
+France,200478,Taboola.com ltd,IL,1,1,6.2
+France,8891,Orange S.A.,FR,1,1,6.2
+France,11054,"LivePerson, Inc.",US,2,1,6.2
+France,15169,Google,US,10,1,6.2
+France,55569,Criteo APAC,JP,1,1,6.2
+France,133210,EN Technologies Pte Ltd,SG,1,1,6.2
+France,59253,LEASEWEB SINGAPORE PTE. LTD.,SG,3,1,6.2
+France,62713,"PubMatic, Inc.",US,7,1,6.2
+France,210855,Meetscale SAS,FR,1,1,6.2
+France,136907,HUAWEI CLOUDS,HK,2,1,6.2
+France,24940,Hetzner Online GmbH,DE,2,1,6.2
+France,198622,Adform A/S,DK,2,1,6.2
+France,26667,"Magnite, Inc.",US,3,1,6.2
+France,2514,"NTT PC Communications, Inc.",JP,1,1,6.2
+France,63949,Akamai,SG,2,1,6.2
+France,60068,Datacamp Limited,GB,2,1,6.2
+France,30633,"Leaseweb USA, Inc.",US,1,1,6.2
+France,45102,Alibaba,CN,1,1,6.2
+France,22075,"Outbrain, Inc.",US,2,1,6.2
+France,46636,NatCoWeb Corp.,US,2,1,6.2
+France,19189,Pulsepoint Inc,US,1,1,6.2
+France,398989,"DeepIntent, Inc.",US,1,1,6.2
+France,204995,RTB Marketing and Tech Services Ltd,CY,1,1,6.2
+France,39832,Opera Norway AS,NO,2,1,6.2
+France,43515,Google,IE,3,1,6.2
+France,59210,PhoenixNAP,SG,3,1,6.2
+France,4686,BEKKOAME INTERNET INC.,JP,1,1,6.2
+France,30419,"PaeDae, Inc.",US,1,1,6.2
+France,60350,VENTE-PRIVEE.COM SA,FR,1,1,6.2
+France,24961,WIIT AG,DE,1,1,6.2
+France,18568,Bidtellect Inc.,US,1,1,6.2
+France,36086,Telx,US,1,1,6.2
+France,54312,Rocket Fuel Inc.,US,1,1,6.2
+France,62610,Zenlayer Inc,US,1,1,6.2
+Italy,16509,Amazon,US,28,13,68.4
+Italy,20940,Akamai,NL,6,5,26.3
+Italy,396982,Google,US,5,4,21.1
+Italy,16276,OVH SAS,FR,2,2,10.5
+Italy,54113,Fastly,US,2,2,10.5
+Italy,15169,Google,US,3,2,10.5
+Italy,13335,Cloudflare,US,1,2,10.5
+Italy,8660,Italiaonline S.p.A.,IT,3,1,5.3
+Italy,204995,RTB Marketing and Tech Services Ltd,CY,1,1,5.3
+Italy,8075,Microsoft,US,2,1,5.3
+Italy,24940,Hetzner Online GmbH,DE,1,1,5.3
+Italy,16625,Akamai,US,3,1,5.3
+Italy,199524,G-Core Labs S.A.,LU,3,1,5.3
+UK,16509,Amazon,US,8,5,25.0
+UK,396982,Google,US,10,4,20.0
+UK,13335,Cloudflare,US,5,3,15.0
+UK,20940,Akamai,NL,6,2,10.0
+UK,54113,Fastly,US,3,2,10.0
+UK,15169,Google,US,2,2,10.0
+UK,16625,Akamai,US,1,1,5.0
+UK,14618,Amazon,US,1,1,5.0
+UK,16276,OVH SAS,FR,1,1,5.0
+UK,11054,"LivePerson, Inc.",US,2,1,5.0
+UK,8075,Microsoft,US,1,1,5.0
+UK,199524,G-Core Labs S.A.,LU,3,1,5.0
+UK,139341,ACE,SG,2,1,5.0
+Russia,47764,LLC VK,RU,22,13,68.4
+Russia,47541,LLC VK,RU,54,7,36.8
+Russia,39134,EDINAYA SET LIMITED LIABILITY COMPANY,RU,2,6,31.6
+Russia,200350,Yandex.Cloud LLC,RU,11,5,26.3
+Russia,15169,Google,US,6,5,26.3
+Russia,396982,Google,US,4,5,26.3
+Russia,63023,GTHost,US,3,4,21.1
+Russia,215013,Yandex.Cloud LLC,RU,6,4,21.1
+Russia,197695,"""Domain names registrar REG.RU"", Ltd",RU,6,4,21.1
+Russia,52007,LLC AdRiver,RU,3,4,21.1
+Russia,16276,OVH SAS,FR,2,4,21.1
+Russia,49505,JSC Selectel,RU,7,4,21.1
+Russia,34879,"OOO ""Sovremennye setevye tekhnologii""",RU,4,3,15.8
+Russia,205675,Hybrid Adtech GmbH,DE,2,3,15.8
+Russia,200197,HYBRID ADTECH SP.Z.O.O.,PL,6,3,15.8
+Russia,43226,Data Storage Center JSC,RU,1,3,15.8
+Russia,8075,Microsoft,US,1,3,15.8
+Russia,16345,"PJSC ""Vimpelcom""",RU,2,3,15.8
+Russia,48061,Limited Liability Company GPM Digital Technologi,RU,1,3,15.8
+Russia,50340,JSC Selectel,RU,11,3,15.8
+Russia,29209,MTS PJSC,RU,3,2,10.5
+Russia,28753,Leaseweb Deutschland GmbH,DE,1,2,10.5
+Russia,24940,Hetzner Online GmbH,DE,1,2,10.5
+Russia,45102,Alibaba,CN,1,2,10.5
+Russia,34959,KVIKTEL LLC,RU,2,2,10.5
+Russia,47542,LLC VK,RU,2,2,10.5
+Russia,208677,"""Cloud Technologies"" LLC trading as Cloud.ru",RU,2,2,10.5
+Russia,51115,HLL LLC,RU,6,2,10.5
+Russia,44066,firstcolo GmbH,DE,1,2,10.5
+Russia,29182,JSC IOT,RU,3,2,10.5
+Russia,7979,"Servers.com, Inc.",US,1,2,10.5
+Russia,44386,LLC Internet Solutions,RU,2,1,5.3
+Russia,49179,Tendence LLC,RU,2,1,5.3
+Russia,13238,YANDEX LLC,RU,1,1,5.3
+Russia,47724,Limited Liability Company HeadHunter,RU,1,1,5.3
+Russia,13335,Cloudflare,US,1,1,5.3
+Russia,46636,NatCoWeb Corp.,US,1,1,5.3
+Russia,200478,Taboola.com ltd,IL,1,1,5.3
+Russia,49675,SKB Kontur Production JSC,RU,2,1,5.3
+Russia,48096,Enterprise Cloud Ltd.,RU,1,1,5.3
+Russia,59253,LEASEWEB SINGAPORE PTE. LTD.,SG,1,1,5.3
+Russia,35237,Sberbank of Russia PJSC,RU,2,1,5.3
+Russia,24638,Rambler Internet Holding LLC,RU,1,1,5.3
+Russia,201706,SERVICEPIPE LLC,RU,1,1,5.3
+Russia,207353,Ruform LLC,RU,2,1,5.3
+Russia,199860,ATOMDATA JSC,RU,1,1,5.3
+Russia,8901,"GKU ""Mosgortelecom""",RU,1,1,5.3
+Russia,204878,"OOO ""Sovremennye setevye tekhnologii""",RU,1,1,5.3
+Russia,60476,Digital Transformation Plus LLC,RU,1,1,5.3
+Russia,1299,Arelion Sweden AB,SE,1,1,5.3
+Russia,8849,Melbikomas UAB,LT,6,1,5.3
+Russia,210756,EdgeCenter LLC,RU,6,1,5.3
+Russia,201012,KEH eCommerce LLC,RU,1,1,5.3
+Russia,50214,QWARTA LLC,RU,5,1,5.3
+Russia,210656,Yandex.Cloud LLC,RU,1,1,5.3
+Russia,205387,Hybrid LLC,RU,1,1,5.3
+Russia,61400,Start2 LLC,RU,3,1,5.3
+Russia,29226,JSC Mastertel,RU,2,1,5.3
+Russia,39572,DataWeb Global Group B.V.,NL,1,1,5.3
+Russia,56694,LLC Smart Ape,RU,5,1,5.3
+Russia,3175,Citytelecom LLC,RU,1,1,5.3
+Russia,42632,MnogoByte LLC,RU,1,1,5.3
+Russia,41722,Miran Ltd.,RU,1,1,5.3
+Russia,48716,PS Internet Company LLP,KZ,1,1,5.3
+Russia,48347,MTW-AS,RU,1,1,5.3
+Russia,16509,Amazon,US,2,1,5.3

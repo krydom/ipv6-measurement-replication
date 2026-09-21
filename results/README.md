@@ -13,6 +13,8 @@
   （`structure_report.py`，输入 resources.csv + site_classification{,_home}.csv + dep_categories.csv）
 - `dns_readiness/<run>/` — DNS 链 IPv6 就绪度三层表（Web/DNS/Mail）、阻塞 zone、NS 提供商（`dns_readiness_report.py`，输入 `dns_chain.py` 输出）
 - `ipv6only/<run>/` — IPv6-only 客户端实验报告（`ipv6only_report.py`）
+- `asn/<run>/` — IP→ASN（RouteViews RIB + pyasn）：各国 AAAA 首页落在本土 AS / Cloudflare / 全球 CDN·云 / 其他外来 AS 的份额与 HHI、
+  IPv6 提供者排名、最大托管商 × IPv6 开通率、无 AAAA 第三方主机按 ASN（`asn_report.py`，输入 resources.csv + site_classification.csv + `data/external/routeviews-*/`）
 - `supply_demand/<run>/` — 供需缺口：网站侧 AAAA/full 率 vs 用户侧 IPv6 采用率（APNIC / Google / Cloudflare Radar 三源中位数），缺口、供需比、相关
   （`supply_demand.py`，输入 summary_by_country.csv + `data/external/user-side-ipv6-*/`；图 `figures/supply_demand_<run>.{pdf,png}`）
 - `longitudinal/`、`cohort_compare/`、`original_paper_validation/` — 纵向、队列对照、原论文校验报告

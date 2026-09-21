@@ -1,0 +1,28 @@
+country,asn,org,as_cc,sites,share_pct,cum_pct
+China,37963,Alibaba,CN,2,66.7,66.7
+China,4811,China Telecom (Group),CN,1,33.3,100.0
+Korea,13335,Cloudflare,US,2,100.0,100.0
+USA,15169,Google,US,2,18.2,18.2
+USA,20940,Akamai,NL,2,18.2,36.4
+USA,32934,"Facebook, Inc.",US,1,9.1,45.5
+USA,714,Apple Inc.,US,1,9.1,54.5
+USA,14907,Wikimedia Foundation Inc.,US,1,9.1,63.6
+USA,8075,Microsoft,US,1,9.1,72.7
+USA,54113,Fastly,US,1,9.1,81.8
+USA,26101,Yahoo Holdings Inc.,US,1,9.1,90.9
+USA,16509,Amazon,US,1,9.1,100.0
+Germany,16509,Amazon,US,3,50.0,50.0
+Germany,20940,Akamai,NL,2,33.3,83.3
+Germany,13335,Cloudflare,US,1,16.7,100.0
+India,137661,Rajcomp Info Services Ltd.,IN,1,100.0,100.0
+France,20940,Akamai,NL,1,33.3,33.3
+France,16509,Amazon,US,1,33.3,66.7
+France,12322,Free SAS,FR,1,33.3,100.0
+Italy,13335,Cloudflare,US,1,50.0,50.0
+Italy,16509,Amazon,US,1,50.0,100.0
+UK,20940,Akamai,NL,2,50.0,50.0
+UK,13335,Cloudflare,US,1,25.0,75.0
+UK,54113,Fastly,US,1,25.0,100.0
+Russia,47764,LLC VK,RU,2,50.0,50.0
+Russia,57073,LLC Wildberries,RU,1,25.0,75.0
+Russia,13238,YANDEX LLC,RU,1,25.0,100.0

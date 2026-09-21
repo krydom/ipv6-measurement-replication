@@ -1,0 +1,180 @@
+country,site,asn4,asn6,org4,org6,bucket6,bucket4
+Japan,docomo.ne.jp,16509,,Amazon,,,global_cdn_cloud
+Japan,yahoo.co.jp,23816,,LY Corporation,,,domestic
+Japan,rakuten.co.jp,23820,,"Rakuten Group, Inc.",,,domestic
+Japan,benesse.ne.jp,16509,,Amazon,,,global_cdn_cloud
+Japan,ameba.jp,54113,,Fastly,,,global_cdn_cloud
+Japan,amazon.co.jp,16509,,Amazon,,,global_cdn_cloud
+Japan,monex.co.jp,16625,,Akamai,,,global_cdn_cloud
+Japan,mbga.jp,16509,,Amazon,,,global_cdn_cloud
+Japan,sengokuixa.jp,16625,,Akamai,,,global_cdn_cloud
+Japan,ib-game.jp,7684,,SAKURA Internet Inc.,,,domestic
+Japan,dmm.co.jp,16509,,Amazon,,,global_cdn_cloud
+Japan,pia.jp,2497,,Internet Initiative Japan Inc.,,,domestic
+China,bilibili.com,55990,,Huawei Cloud Service data center,,,domestic
+Japan,auone.jp,16509,,Amazon,,,global_cdn_cloud
+China,feishu.cn,137718,,"Beijing Volcano Engine Technology Co., Ltd.",,,domestic
+Japan,sbisec.co.jp,16509,,Amazon,,,global_cdn_cloud
+China,baidu.com,4837,,CHINA UNICOM China169 Backbone,,,domestic
+Japan,nicovideo.jp,16509,,Amazon,,,global_cdn_cloud
+Japan,dmm.com,16509,,Amazon,,,global_cdn_cloud
+China,temu.com,54113,,Fastly,,,global_cdn_cloud
+China,baidu-int.com,9808,,"China Mobile Communications Group Co., Ltd.",,,domestic
+China,xiaomi.com,4808,,China Unicom Beijing Province Network,,,domestic
+China,qq.com,4134,,"No.31,Jin-rong Street",,,domestic
+China,douban.com,45090,,Tencent,,,global_cdn_cloud
+China,chsi.com.cn,23724,,"IDC, China Telecommunications Corporation",,,domestic
+China,jd.com,23724,,"IDC, China Telecommunications Corporation",,,domestic
+Korea,coupang.com,16509,,Amazon,,,global_cdn_cloud
+China,xiaohongshu.com,132203,,Tencent,,,global_cdn_cloud
+Korea,kakao.com,18160,,Kakao Corp,,,domestic
+China,douyin.com,137718,,"Beijing Volcano Engine Technology Co., Ltd.",,,domestic
+China,zhihu.com,132203,,Tencent,,,global_cdn_cloud
+China,alibaba.com,45102,,Alibaba,,,global_cdn_cloud
+Korea,xbbg.tv,13335,13335,Cloudflare,Cloudflare,cloudflare,cloudflare
+Korea,naver.com,23576,,NAVER Cloud Corp.,,,domestic
+China,aliyun.com,37963,37963,Alibaba,Alibaba,global_cdn_cloud,global_cdn_cloud
+Korea,dcinside.com,9318,,SK Broadband Co Ltd,,,domestic
+Korea,daum.net,38099,,Kakao Corp,,,domestic
+Korea,ppomppu.co.kr,3786,,LG DACOM Corporation,,,domestic
+China,taobao.com,37963,37963,Alibaba,Alibaba,global_cdn_cloud,global_cdn_cloud
+Korea,inven.co.kr,3786,,LG DACOM Corporation,,,domestic
+Korea,ruliweb.com,9952,,Hostway IDC,,,domestic
+Korea,dhlottery.co.kr,4766,,Korea Telecom,,,domestic
+Korea,11st.co.kr,9644,,SK Telecom,,,domestic
+Korea,donga.com,4766,,Korea Telecom,,,domestic
+Korea,filejo.com,38676,,flexnetworks,,,domestic
+Korea,ddal.xyz,13335,13335,Cloudflare,Cloudflare,cloudflare,cloudflare
+Korea,chosun.com,16509,,Amazon,,,global_cdn_cloud
+Korea,gmarket.co.kr,3786,,LG DACOM Corporation,,,domestic
+USA,google.com,15169,15169,Google,Google,global_cdn_cloud,global_cdn_cloud
+Korea,pdpop.com,9318,,SK Broadband Co Ltd,,,domestic
+USA,facebook.com,32934,32934,"Facebook, Inc.","Facebook, Inc.",domestic,domestic
+China,163.com,45062,,"NetEase Building No.16 Ke Yun Road,",,,domestic
+USA,apple.com,714,714,Apple Inc.,Apple Inc.,domestic,domestic
+USA,ebay.com,20940,,Akamai,,,global_cdn_cloud
+Korea,khan.co.kr,135354,,NAVER BUSINESS PLATFORM ASIA PACIFIC PTE. LTD.,,,other_foreign
+Korea,danawa.com,4766,,Korea Telecom,,,domestic
+USA,indeed.com,13335,,Cloudflare,,,cloudflare
+USA,weather.gov,20940,20940,Akamai,Akamai,global_cdn_cloud,global_cdn_cloud
+USA,wikipedia.org,14907,14907,Wikimedia Foundation Inc.,Wikimedia Foundation Inc.,domestic,domestic
+USA,youtube.com,15169,15169,Google,Google,global_cdn_cloud,global_cdn_cloud
+USA,ups.com,12217,,UNITED PARCEL SERVICE,,,domestic
+USA,microsoft.com,8075,8075,Microsoft,Microsoft,global_cdn_cloud,global_cdn_cloud
+USA,archive.org,7941,,Internet Archive,,,domestic
+USA,usps.com,5774,,United States Postal Service,,,domestic
+USA,amazon.com,14618,,Amazon,,,global_cdn_cloud
+USA,reddit.com,54113,54113,Fastly,Fastly,global_cdn_cloud,global_cdn_cloud
+USA,uscis.gov,16625,20940,Akamai,Akamai,global_cdn_cloud,global_cdn_cloud
+USA,walmart.com,16625,,Akamai,,,global_cdn_cloud
+Germany,mobile.de,16509,16509,Amazon,Amazon,global_cdn_cloud,global_cdn_cloud
+USA,yahoo.com,26101,26101,Yahoo Holdings Inc.,Yahoo Holdings Inc.,domestic,domestic
+Germany,ebay.de,20940,,Akamai,,,global_cdn_cloud
+USA,roblox.com,22697,,Roblox,,,domestic
+Germany,t-online.de,16509,,Amazon,,,global_cdn_cloud
+China,eastmoney.com,4811,4811,China Telecom (Group),China Telecom (Group),domestic,domestic
+Germany,bild.de,20940,,Akamai,,,global_cdn_cloud
+USA,nytimes.com,54113,,Fastly,,,global_cdn_cloud
+Germany,arbeitsagentur.de,12337,,noris network AG,,,domestic
+Germany,rtl.de,16509,,Amazon,,,global_cdn_cloud
+Germany,markt.de,15456,,InterNetX GmbH,,,domestic
+Germany,check24.de,5539,,SpaceNet AG,,,domestic
+USA,espn.com,16509,16509,Amazon,Amazon,global_cdn_cloud,global_cdn_cloud
+Germany,immobilienscout24.de,16509,,Amazon,,,global_cdn_cloud
+Germany,amazon.de,16509,,Amazon,,,global_cdn_cloud
+Germany,ladies.de,13335,13335,Cloudflare,Cloudflare,cloudflare,cloudflare
+Germany,kleinanzeigen.de,20940,20940,Akamai,Akamai,global_cdn_cloud,global_cdn_cloud
+Germany,gmx.net,8560,,IONOS SE,,,domestic
+Germany,otto.de,16509,,Amazon,,,global_cdn_cloud
+Germany,comdirect.de,16107,,Commerzbank Aktiengesellschaft,,,domestic
+Germany,telekom.de,16509,16509,Amazon,Amazon,global_cdn_cloud,global_cdn_cloud
+Germany,bahn.de,34156,,DB Systel GmbH,,,domestic
+India,dord.gov.in,,,(unrouted),,,other_foreign
+India,sbi.bank.in,45644,,IT-Networking Department,,,domestic
+Germany,dhl.de,16625,20940,Akamai,Akamai,global_cdn_cloud,global_cdn_cloud
+Germany,vodafone.de,19551,,Incapsula Inc,,,other_foreign
+Germany,zalando.de,16509,16509,Amazon,Amazon,global_cdn_cloud,global_cdn_cloud
+India,gst.gov.in,133231,,Goods And Services Tax Network,,,domestic
+India,rajasthan.gov.in,137661,137661,Rajcomp Info Services Ltd.,Rajcomp Info Services Ltd.,domestic,domestic
+India,up.nic.in,4758,,National Informatics Centre,,,domestic
+India,eci.gov.in,40009,,"BitGravity, Inc.",,,other_foreign
+India,digilocker.gov.in,16509,,Amazon,,,global_cdn_cloud
+India,tn.gov.in,9829,,National Internet Backbone,,,domestic
+India,samarth.edu.in,16509,,Amazon,,,global_cdn_cloud
+India,indianrail.gov.in,45596,,Centre For Railway Information Systems,,,domestic
+France,cdiscount.com,13335,,Cloudflare,,,cloudflare
+France,lefigaro.fr,20940,20940,Akamai,Akamai,global_cdn_cloud,global_cdn_cloud
+France,interieur.gouv.fr,16509,16509,Amazon,Amazon,global_cdn_cloud,global_cdn_cloud
+France,laposte.fr,35676,,La Poste S.A.,,,domestic
+France,impots.gouv.fr,34177,,Celeste SAS,,,domestic
+France,ameli.fr,41628,,Alter Way SAS,,,domestic
+France,free.fr,12322,12322,Free SAS,Free SAS,domestic,domestic
+India,kerala.gov.in,133037,,KERALA STATE IT MISSION,,,domestic
+France,20minutes.fr,16509,,Amazon,,,global_cdn_cloud
+France,franceinfo.fr,20940,,Akamai,,,global_cdn_cloud
+France,leparisien.fr,16509,,Amazon,,,global_cdn_cloud
+India,uidai.gov.in,134029,,Unique Identification Authority of India,,,domestic
+France,amazon.fr,16509,,Amazon,,,global_cdn_cloud
+France,bfmtv.com,16509,,Amazon,,,global_cdn_cloud
+France,credit-agricole.fr,9159,,Credit Agricole SA,,,domestic
+Italy,repubblica.it,16509,,Amazon,,,global_cdn_cloud
+Italy,agenziaentrate.gov.it,20940,,Akamai,,,global_cdn_cloud
+Italy,everyeye.it,13335,13335,Cloudflare,Cloudflare,cloudflare,cloudflare
+Italy,tim.it,16509,,Amazon,,,global_cdn_cloud
+Italy,interno.gov.it,20940,,Akamai,,,global_cdn_cloud
+Italy,inps.it,54113,,Fastly,,,global_cdn_cloud
+Italy,virgilio.it,8660,,Italiaonline S.p.A.,,,domestic
+Italy,snai.it,20940,,Akamai,,,global_cdn_cloud
+Italy,subito.it,16625,,Akamai,,,global_cdn_cloud
+France,ladepeche.fr,8839,,SDV6TM SAS,,,domestic
+France,orange.fr,24600,,Orange S.A.,,,domestic
+Italy,corriere.it,202095,,RCS MediaGroup S.p.a.,,,domestic
+Italy,giallozafferano.it,16509,,Amazon,,,global_cdn_cloud
+Italy,poste.it,8075,,Microsoft,,,global_cdn_cloud
+Italy,aruba.it,31034,,Aruba S.p.A.,,,domestic
+Italy,mediaset.it,16509,16509,Amazon,Amazon,global_cdn_cloud,global_cdn_cloud
+Italy,amazon.it,16509,,Amazon,,,global_cdn_cloud
+UK,ebay.co.uk,20940,,Akamai,,,global_cdn_cloud
+Italy,immobiliare.it,207697,,Immobiliare.it S.p.A.,,,domestic
+UK,tesco.com,16625,,Akamai,,,global_cdn_cloud
+UK,account.gov.uk,16509,,Amazon,,,global_cdn_cloud
+UK,sainsburys.co.uk,20940,20940,Akamai,Akamai,global_cdn_cloud,global_cdn_cloud
+UK,lloydsbank.co.uk,396982,,Google,,,global_cdn_cloud
+UK,asda.com,13335,13335,Cloudflare,Cloudflare,cloudflare,cloudflare
+France,journaldesfemmes.fr,43311,,CCM Benchmark Group SAS,,,domestic
+UK,santander.co.uk,2134,,"Santander Global Technology and Operations, S.L.",,,other_foreign
+Italy,gazzetta.it,396982,,Google,,,global_cdn_cloud
+UK,morrisons.com,16509,,Amazon,,,global_cdn_cloud
+UK,tax.service.gov.uk,16509,,Amazon,,,global_cdn_cloud
+UK,homeoffice.gov.uk,54113,,Fastly,,,global_cdn_cloud
+UK,next.co.uk,16625,20940,Akamai,Akamai,global_cdn_cloud,global_cdn_cloud
+UK,company-information.service.gov.uk,16509,,Amazon,,,global_cdn_cloud
+UK,sky.com,5607,,Sky UK Limited,,,domestic
+UK,amazon.co.uk,16509,,Amazon,,,global_cdn_cloud
+Italy,lavoro.gov.it,8075,,Microsoft,,,global_cdn_cloud
+UK,bbc.com,54113,54113,Fastly,Fastly,global_cdn_cloud,global_cdn_cloud
+UK,citizensadvice.org.uk,16509,,Amazon,,,global_cdn_cloud
+Russia,ozon.ru,44386,,LLC Internet Solutions,,,domestic
+UK,newsnow.co.uk,174,,"Cogent Communications, LLC",,,other_foreign
+Italy,istruzione.it,20940,,Akamai,,,global_cdn_cloud
+UK,vivastreet.co.uk,13335,,Cloudflare,,,cloudflare
+UK,ee.co.uk,19551,,Incapsula Inc,,,other_foreign
+Russia,gosuslugi.ru,12389,,PJSC Rostelecom,,,domestic
+UK,shein.co.uk,16509,,Amazon,,,global_cdn_cloud
+Russia,wildberries.ru,57073,57073,LLC Wildberries,LLC Wildberries,domestic,domestic
+Russia,drom.ru,51115,,HLL LLC,,,domestic
+Russia,yandex.ru,13238,13238,YANDEX LLC,YANDEX LLC,domestic,domestic
+Russia,mos.ru,8901,,"GKU ""Mosgortelecom""",,,domestic
+Russia,hh.ru,47724,,Limited Liability Company HeadHunter,,,domestic
+Russia,kontur.ru,49675,,SKB Kontur Production JSC,,,domestic
+Russia,alfabank.ru,15632,,"JSC ""Alfa-Bank""",,,domestic
+Russia,sberbank.ru,35237,,Sberbank of Russia PJSC,,,domestic
+Russia,vk.ru,47541,,LLC VK,,,domestic
+Russia,vk.com,47541,,LLC VK,,,domestic
+Russia,mail.ru,47764,47764,LLC VK,LLC VK,domestic,domestic
+Russia,rambler.ru,24638,,Rambler Internet Holding LLC,,,domestic
+Russia,tutu.ru,51115,,HLL LLC,,,domestic
+Russia,max.ru,47764,,LLC VK,,,domestic
+Russia,dzen.ru,47764,47764,LLC VK,LLC VK,domestic,domestic
+Russia,vkvideo.ru,47541,,LLC VK,,,domestic
+Russia,avito.ru,201012,,KEH eCommerce LLC,,,domestic
