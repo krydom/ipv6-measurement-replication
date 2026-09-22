@@ -66,3 +66,4 @@ tmp/
 !data/external/paper/**
 !data/external/user-side-ipv6-*/**
 !data/external/routeviews-*/**
+.claude/launch.json
