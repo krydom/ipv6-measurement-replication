@@ -2,24 +2,20 @@
 <html lang="en"><head><meta charset="utf-8"><title>IPv6 adoption — advisor meeting 22 Sep 2026</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-:root{--bg:#0b0f19;--ink:#1f2937}
-*{box-sizing:border-box} html,body{margin:0;height:100%;background:var(--bg);font-family:'IBM Plex Sans','Helvetica Neue',Arial,'Noto Sans SC',sans-serif;overflow:hidden}
+:root{--bg:#0b0f19} *{box-sizing:border-box} html,body{margin:0;height:100%;background:var(--bg);font-family:'IBM Plex Sans','Helvetica Neue',Arial,'Noto Sans SC',sans-serif;overflow:hidden}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
-section{position:absolute;left:0;top:0;width:1920px;height:1080px;display:none;box-sizing:border-box;overflow:hidden}
-section:not(.on){display:none!important}
+section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden} section:not(.on){display:none!important}
 h1,h2,h3,p,ul,ol{margin:0} h1{font-size:96px;font-weight:600;line-height:1.1} h2{font-size:64px;font-weight:600;line-height:1.15} h3{font-size:44px;font-weight:600;line-height:1.2} p{font-size:32px;line-height:1.4}
-table{border-collapse:collapse;table-layout:fixed} th,td{padding:0.35em 0.6em;border:1px solid #d9dbd6;vertical-align:top;line-height:1.3;font-weight:400} th{font-weight:600}
-img{display:block} b{font-weight:600}
+table{border-collapse:collapse;table-layout:fixed} th,td{padding:0.35em 0.6em;border:1px solid #d9dbd6;vertical-align:top;line-height:1.3;font-weight:400} th{font-weight:600} img{display:block} b{font-weight:600}
 #hud{position:fixed;right:16px;bottom:12px;color:#8a94a6;font:14px/1.4 -apple-system,Arial,sans-serif;z-index:5;user-select:none}
-#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:#f7f7f3;color:#1f2937;border-top:3px solid #2a78d6;padding:14px 22px;font:17px/1.5 -apple-system,Arial,sans-serif;display:none;z-index:6}
-#notes.on{display:block} #notes b{color:#2a78d6}
 #help{position:fixed;left:16px;bottom:12px;color:#8a94a6;font:14px/1.4 -apple-system,Arial,sans-serif;z-index:5}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:#f7f7f3;color:#1f2937;border-top:3px solid #2a78d6;padding:14px 22px;font:17px/1.5 -apple-system,Arial,sans-serif;display:none;z-index:6} #notes.on{display:block} #notes b{color:#2a78d6}
 @media print{ html,body{overflow:visible;background:#fff;height:auto} #stage{position:static;transform:none!important;width:auto;height:auto} section{display:flex!important;position:relative;page-break-after:always;transform:scale(0.5);transform-origin:top left;margin-bottom:-540px} #hud,#help,#notes{display:none!important} }
 </style></head><body>
 <div id="stage">
 <section id="cover" data-transition="fade" style="background:#111827; color:#f7f7f3; font-family:'IBM Plex Sans', 'Noto Sans SC', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column; gap:36px">
   <p style="font-size:28px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#9ec3f2">Advisor meeting · 22 September 2026 · progress since 8 September</p>
-  <h1 style="font-family:'Source Serif 4', Georgia, serif; font-size:100px; font-weight:600; line-height:1.05; color:#f7f7f3">Measurement is done.<br>Three ways to write the paper.</h1>
+  <h1 style="font-family:'Source Serif 4', Georgia, serif; font-size:100px; font-weight:600; line-height:1.05; color:#f7f7f3">Measurement is done.<br>Progress since 8 September.</h1>
   <div style="flex:1"></div>
   <p style="font-size:32px; line-height:1.4; color:#c7cdd6">A non-binary view of IPv6 adoption, replicated and extended across ten countries<br>The University of Tokyo</p>
   <p style="position:absolute; left:128px; bottom:64px; width:1664px; font-size:24px; color:#8a94a6">English · advisor meeting · Osaka vantage · findings A1–A25</p>
@@ -38,7 +34,7 @@ img{display:block} b{font-weight:600}
     </div>
     <div style="flex:1; display:flex; flex-direction:column; gap:12px; background:#ffffff; padding:32px; border:1px solid #d9dbd6; border-radius:16px">
     <h3 style="font-size:29px; font-weight:600; line-height:1.2">Analysis, figures, first draft</h3>
-    <p style="font-size:25px; line-height:1.35; color:#4b5563">Planned for October. <b>Done 22 Sep</b>: 17 new findings (A9–A25), three complete drafts, ten figures from one script.</p>
+    <p style="font-size:25px; line-height:1.35; color:#4b5563">Planned for October. <b>Done 22 Sep</b>: 17 new findings (A9–A25), draft text for every section, ten figures from one script.</p>
     </div>
   </div>
   <p style="position:absolute; left:128px; bottom:64px; width:1664px; font-size:24px; color:#4b5563">Totals now: ≈300k page loads over three campaigns · 25 findings with evidence · replication P = R = 100% against the authors' data</p>
@@ -54,7 +50,7 @@ img{display:block} b{font-weight:600}
     <tr><td style="width:10%; text-align:left">19 Sep</td><td style="width:34%; text-align:left">DNS chain + MX readiness (301k hosts, 99k domains)</td><td style="width:44%; text-align:left">Korea 59.5% unresolvable IPv6-only; email ahead of web</td><td style="width:12%; text-align:left">A22</td></tr>
     <tr><td style="width:10%; text-align:left">19–22 Sep</td><td style="width:34%; text-align:left">IPv6-only client experiment, 6,000 sites</td><td style="width:44%; text-align:left">13% of full sites do not load; partial loses scripts, keeps text</td><td style="width:12%; text-align:left">A23</td></tr>
     <tr><td style="width:10%; text-align:left">21 Sep</td><td style="width:34%; text-align:left">Supply–demand gap; IP → ASN attribution (RouteViews)</td><td style="width:44%; text-align:left">ρ = 0.60; Cloudflare originates 65% of AAAA pages; domestic AS 11%</td><td style="width:12%; text-align:left">A24–A25</td></tr>
-    <tr><td style="width:10%; text-align:left">22 Sep</td><td style="width:34%; text-align:left">Three paper drafts, ten figures</td><td style="width:44%; text-align:left">docs/paper, figures/paper_*</td><td style="width:12%; text-align:left">—</td></tr>
+    <tr><td style="width:10%; text-align:left">22 Sep</td><td style="width:34%; text-align:left">Paper draft sections, ten figures</td><td style="width:44%; text-align:left">docs/paper, figures/paper_*</td><td style="width:12%; text-align:left">—</td></tr>
   </table>
 </section>
 <section id="deps" data-transition="fade" style="background:#f7f7f3; color:#1f2937; font-family:'IBM Plex Sans', 'Noto Sans SC', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column; gap:36px">
@@ -157,28 +153,17 @@ img{display:block} b{font-weight:600}
   </div>
   <p style="position:absolute; left:128px; bottom:64px; width:1664px; font-size:24px; color:#4b5563">results/ipv6only · scripts/setup_ipv6only.sh · measure.py --ipv6-only</p>
 </section>
-<section id="storylines" data-transition="fade" style="background:#f7f7f3; color:#1f2937; font-family:'IBM Plex Sans', 'Noto Sans SC', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column; gap:36px">
-  <p style="font-size:28px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#2a78d6">Three drafts, one decision</p>
-  <h2 style="font-family:'Source Serif 4', Georgia, serif; font-size:64px; font-weight:600; line-height:1.15">Which story does the paper tell?</h2>
-  <table style="font-size:25px; width:1664px; border:1px solid #d9dbd6">
-    <tr style="background:#eef0ee"><th style="width:12%; text-align:left"></th><th style="width:30%; text-align:left">A · Non-binary view across countries</th><th style="width:30%; text-align:left">B · IPv6 by proxy</th><th style="width:28%; text-align:left">C · IPv6-only usability</th></tr>
-    <tr><td style="width:12%; text-align:left">Claim</td><td style="width:30%; text-align:left">The original holds and accelerates; national lists differ by an order of magnitude; 4/5 of partial is third-party</td><td style="width:30%; text-align:left">The IPv6 decision has moved from webmasters to CDNs, clouds and site builders</td><td style="width:28%; text-align:left">Between an AAAA record and a usable page there are four layers, each losing sites</td></tr>
-    <tr><td style="width:12%; text-align:left">Headline numbers</td><td style="width:30%; text-align:left">full 11.5 → 14.6%; India 19.1 vs Japan 3.4; scopes 16 / 20 / 40%</td><td style="width:30%; text-align:left">Cloudflare 65%; domestic 11% vs foreign 47%; one host 15.7 → 22.0%; platform sites full 0.8%</td><td style="width:28%; text-align:left">Korea 60% unresolvable; full sites 13% unreachable at apex; email 45% vs web 31%</td></tr>
-    <tr><td style="width:12%; text-align:left">Strength</td><td style="width:30%; text-align:left">Safest; replication carries the thesis</td><td style="width:30%; text-align:left">One line to the end; literature anchors; actionable</td><td style="width:28%; text-align:left">Most user-facing; the funnel is a new framing</td></tr>
-    <tr><td style="width:12%; text-align:left">Risk</td><td style="width:30%; text-align:left">Highlights are spread thin</td><td style="width:30%; text-align:left">Replication shrinks to one section</td><td style="width:28%; text-align:left">Partial pages mostly render; DNS chain is an upper bound</td></tr>
-  </table>
-  <p style="position:absolute; left:128px; bottom:64px; width:1664px; font-size:24px; color:#4b5563">Drafts: docs/paper/draft-{A,B,C}-*.md · comparison: docs/paper/README.md · each 3–4k words with figures</p>
-</section>
-<section id="recommend" data-transition="fade" style="background:#111827; color:#f7f7f3; font-family:'IBM Plex Sans', 'Noto Sans SC', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column; gap:36px">
-  <p style="font-size:28px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#9ec3f2">Recommendation</p>
-  <h2 style="font-family:'Source Serif 4', Georgia, serif; font-size:72px; font-weight:600; line-height:1.1; color:#f7f7f3">B as the spine, A as the method section, C as the "domestic layer" section</h2>
-  <p style="font-size:33px; line-height:1.45; color:#c7cdd6; max-width:1500px">The three drafts are one story told three ways. Every layer a country outsources to a US platform (web fronting, email) is IPv6-ready. Every layer it still runs itself (authoritative DNS, domestic hosting, site builders) is not.</p>
+<section id="direction" data-transition="fade" style="background:#111827; color:#f7f7f3; font-family:'IBM Plex Sans', 'Noto Sans SC', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column; gap:36px">
+  <p style="font-size:28px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#9ec3f2">Paper direction</p>
+  <h2 style="font-family:'Source Serif 4', Georgia, serif; font-size:72px; font-weight:600; line-height:1.1; color:#f7f7f3">IPv6 by proxy: who actually decides whether a country's websites speak IPv6</h2>
+  <p style="font-size:33px; line-height:1.45; color:#c7cdd6; max-width:1560px">Every layer a country outsources to a US platform (web fronting, email) is IPv6-ready. Every layer it still runs itself (authoritative DNS, domestic hosting, site builders) is not. National adoption numbers therefore measure the market share of a few companies more than the diligence of website operators.</p>
   <div style="flex:1"></div>
   <div style="display:flex; gap:28px">
-    <div style="flex:1; background:#1f2a44; padding:32px; border-radius:16px"><h3 style="font-size:30px; color:#f7f7f3">Replication (from A)</h3><p style="font-size:25px; color:#c7cdd6; line-height:1.35">P = R = 100%; fourth longitudinal point; three scopes. One section, keeps the thesis honest.</p></div>
-    <div style="flex:1; background:#1f2a44; padding:32px; border-radius:16px"><h3 style="font-size:30px; color:#f7f7f3">Who decides (B)</h3><p style="font-size:25px; color:#c7cdd6; line-height:1.35">ASN attribution, opt-out, platforms, counterfactual ranking, mandates. The main results.</p></div>
-    <div style="flex:1; background:#1f2a44; padding:32px; border-radius:16px"><h3 style="font-size:30px; color:#f7f7f3">Domestic layer (from C)</h3><p style="font-size:25px; color:#c7cdd6; line-height:1.35">DNS chain, apex trap, IPv6-only experiment. What no CDN can fix for a country.</p></div>
+    <div style="flex:1; background:#1f2a44; padding:32px; border-radius:16px"><h3 style="font-size:30px; color:#f7f7f3">1 · Replication and method</h3><p style="font-size:25px; color:#c7cdd6; line-height:1.35">Classifier equivalent to the original (P = R = 100%); fourth longitudinal point (full 11.5 → 14.6%); ten national lists; three scopes.</p></div>
+    <div style="flex:1; background:#1f2a44; padding:32px; border-radius:16px"><h3 style="font-size:30px; color:#f7f7f3">2 · Who decides</h3><p style="font-size:25px; color:#c7cdd6; line-height:1.35">ASN attribution (Cloudflare 65%, domestic 11% vs foreign 47%), opt-out, platforms, mandates, counterfactual ranking (one host: 15.7 → 22.0%).</p></div>
+    <div style="flex:1; background:#1f2a44; padding:32px; border-radius:16px"><h3 style="font-size:30px; color:#f7f7f3">3 · The domestic layer</h3><p style="font-size:25px; color:#c7cdd6; line-height:1.35">DNS chain (Korea 59.5% unresolvable), apex trap (13% of full sites unreachable), IPv6-only experiment. What no CDN can fix for a country.</p></div>
   </div>
+  <p style="position:absolute; left:128px; bottom:64px; width:1664px; font-size:24px; color:#8a94a6">Draft material: docs/paper/ (≈10k words across the working drafts, ten figures) · literature anchors: Kashaf IMC'20, Moura IMC'20, Zembruzki NOMS'22, Zirngibl IMC'23, Streibelt PAM'23</p>
 </section>
 <section id="decisions" data-transition="fade" style="background:#f7f7f3; color:#1f2937; font-family:'IBM Plex Sans', 'Noto Sans SC', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column; gap:36px">
   <p style="font-size:28px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#2a78d6">Decisions needed today</p>
@@ -186,8 +171,8 @@ img{display:block} b{font-weight:600}
   <div style="display:flex; gap:28px">
     <div style="flex:1; display:flex; flex-direction:column; gap:12px; background:#ffffff; padding:32px; border:1px solid #d9dbd6; border-radius:16px">
     <p style="font-family:'Source Serif 4', Georgia, serif; font-size:80px; font-weight:600; line-height:1; color:#2a78d6">1</p>
-    <h3 style="font-size:29px; font-weight:600; line-height:1.2">1 · Storyline</h3>
-    <p style="font-size:25px; line-height:1.35; color:#4b5563">A, B, C, or the combination on the previous slide. Everything downstream (merge, figures, bib) waits on this.</p>
+    <h3 style="font-size:29px; font-weight:600; line-height:1.2">1 · Paper direction</h3>
+    <p style="font-size:25px; line-height:1.35; color:#4b5563">Confirm the story and the three-section structure on the previous slide. Consolidation, figures and bibliography follow from it.</p>
     </div>
     <div style="flex:1; display:flex; flex-direction:column; gap:12px; background:#ffffff; padding:32px; border:1px solid #d9dbd6; border-radius:16px">
     <p style="font-family:'Source Serif 4', Georgia, serif; font-size:80px; font-weight:600; line-height:1; color:#2a78d6">2</p>
@@ -202,7 +187,7 @@ img{display:block} b{font-weight:600}
   </div>
   <div style="background:#eef0ee; padding:28px 36px; border-radius:16px; display:flex; flex-direction:column; gap:8px">
     <h3 style="font-size:28px">4 · Small: Cloudflare's second ASN (AS209242)</h3>
-    <p style="font-size:25px; color:#4b5563; line-height:1.35">AAAA rate 31–46% vs 72–88% on AS13335, stable across all campaigns. Explain as a product tier, or verify first? Affects one paragraph of draft B.</p>
+    <p style="font-size:25px; color:#4b5563; line-height:1.35">AAAA rate 31–46% vs 72–88% on AS13335, stable across all campaigns. Explain as a product tier, or verify first? Affects one paragraph.</p>
   </div>
 </section>
 <section id="next" data-transition="fade" style="background:#f7f7f3; color:#1f2937; font-family:'IBM Plex Sans', 'Noto Sans SC', Arial, sans-serif; padding:128px 128px 160px; display:flex; flex-direction:column; gap:36px">
@@ -210,22 +195,22 @@ img{display:block} b{font-weight:600}
   <h2 style="font-family:'Source Serif 4', Georgia, serif; font-size:64px; font-weight:600; line-height:1.15">What happens next week</h2>
   <table style="font-size:25px; width:1664px; border:1px solid #d9dbd6">
     <tr style="background:#eef0ee"><th style="width:40%; text-align:left">Step</th><th style="width:22%; text-align:left">Depends on</th><th style="width:38%; text-align:left">Note</th></tr>
-    <tr><td style="width:40%; text-align:left">Merge three drafts into one</td><td style="width:22%; text-align:left">Decision 1</td><td style="width:38%; text-align:left">≈6k words for a full paper, ≈3k for short</td></tr>
+    <tr><td style="width:40%; text-align:left">Consolidate the working drafts into one paper</td><td style="width:22%; text-align:left">Decision 1</td><td style="width:38%; text-align:left">≈6k words for a full paper, ≈3k for short</td></tr>
     <tr><td style="width:40%; text-align:left">Bibliography (≈11 references cited in text)</td><td style="width:22%; text-align:left">—</td><td style="width:38%; text-align:left">Kashaf, Moura, Zembruzki, Zirngibl, Streibelt, Iordanou, Zeber, Jueckstock, Pochat, Ruth, TVH25</td></tr>
-    <tr><td style="width:40%; text-align:left">Two remaining figures (blocking zones, partial severity by country)</td><td style="width:22%; text-align:left">—</td><td style="width:38%; text-align:left">Only if C material stays in</td></tr>
-    <tr><td style="width:40%; text-align:left">Soft-failure 2xx-only sensitivity table (A18)</td><td style="width:22%; text-align:left">—</td><td style="width:38%; text-align:left">Drafts promise it in the appendix</td></tr>
-    <tr><td style="width:40%; text-align:left">Interaction-level usability round (JS errors, forms)</td><td style="width:22%; text-align:left">Only if C is the spine</td><td style="width:38%; text-align:left">A23 measured visible text only</td></tr>
+    <tr><td style="width:40%; text-align:left">Two remaining figures (blocking zones, partial severity by country)</td><td style="width:22%; text-align:left">—</td><td style="width:38%; text-align:left">Data already in results/</td></tr>
+    <tr><td style="width:40%; text-align:left">Soft-failure 2xx-only sensitivity table (A18)</td><td style="width:22%; text-align:left">—</td><td style="width:38%; text-align:left">Promised in the appendix</td></tr>
+    <tr><td style="width:40%; text-align:left">Interaction-level usability round (JS errors, forms)</td><td style="width:22%; text-align:left">Decision 1</td><td style="width:38%; text-align:left">Only if the domestic-layer section needs it; A23 measured visible text only</td></tr>
     <tr><td style="width:40%; text-align:left">Cloudflare note</td><td style="width:22%; text-align:left">Decision 2</td><td style="width:38%; text-align:left">One email with the host, the count, the fix</td></tr>
   </table>
-  <p style="position:absolute; left:128px; bottom:64px; width:1664px; font-size:24px; color:#4b5563">Everything above is analysis and writing. No new measurement is required unless C becomes the main line.</p>
+  <p style="position:absolute; left:128px; bottom:64px; width:1664px; font-size:24px; color:#4b5563">Everything above is analysis and writing. No new measurement is required unless the usability round is wanted.</p>
 </section>
 
 </div>
 <div id="help">← → / space: next · N: notes · P: print · Home/End</div>
-<div id="hud"><span id="cur">1</span> / 13</div>
+<div id="hud"><span id="cur">1</span> / 12</div>
 <div id="notes"><b>Notes</b> · <span id="ntext"></span></div>
 <script>
-const S=[...document.querySelectorAll('#stage > section')], N=["Two weeks since the last meeting. Everything planned for September and October is done or cancelled; today needs three decisions.","Frame it against the 8 Sep plan. The order of the next slides follows the dates.","Do not read every row; say the shape: classification first, then structure, then three experiments, then drafts.","VirusTotal alone labels 27% of blocking pairs; the fallback chain is what makes full coverage possible. Say this once because the authors used VirusTotal only.","The challenge host is a fetch resource and the entry challenges.cloudflare.com is dual-stack, so operators cannot see or fix it. This is the disclosure question later.","Six boxes, one sentence each. The common thread is the next slide&#x27;s ASN result.","lsh&#x27;s work from 21 Sep. This is the spine of storyline B: a country&#x27;s headline number is roughly its Cloudflare share minus its AWS share.","No glue check, so resolvability is an upper bound. Zones blocking the most dependencies: ax-msedge.net, criteo.com, naver.com.","6,000 sites, 500 AAAA + 100 IPv4-only controls per country, dual-stack then IPv4 rejected at the process level. Controls loaded 3.6%, explained by DNS churn.","Each draft is complete: abstract, method, results, discussion, figures. Merging into one will cut half the text.","A proposal, not a conclusion. If the advisor prefers A for a master&#x27;s thesis, A is the most complete draft.","Item 2 is one email, no exploit. Item 3 decides the page budget, which decides how much of A survives.","Close: the 8 Sep plan had drafts in October; we are a month ahead, and the remaining work is editorial."]; let i=0;
+const S=[...document.querySelectorAll('#stage > section')], N=["Two weeks since the last meeting. Everything planned for September and October is done or cancelled; today: confirm the paper direction, the Cloudflare note, and the venue.","Frame it against the 8 Sep plan. The order of the next slides follows the dates.","Do not read every row; say the shape: classification first, then structure, then three experiments, then drafts.","VirusTotal alone labels 27% of blocking pairs; the fallback chain is what makes full coverage possible. Say this once because the authors used VirusTotal only.","The challenge host is a fetch resource and the entry challenges.cloudflare.com is dual-stack, so operators cannot see or fix it. This is the disclosure question later.","Six boxes, one sentence each. The common thread is the next slide&#x27;s ASN result.","lsh&#x27;s work from 21 Sep. This is the spine of storyline B: a country&#x27;s headline number is roughly its Cloudflare share minus its AWS share.","No glue check, so resolvability is an upper bound. Zones blocking the most dependencies: ax-msedge.net, criteo.com, naver.com.","6,000 sites, 500 AAAA + 100 IPv4-only controls per country, dual-stack then IPv4 rejected at the process level. Controls loaded 3.6%, explained by DNS churn.","One story in three sections. Section 1 keeps the replication honest; section 2 is the main result; section 3 is what the CDN cannot fix. Ask the advisor to confirm the direction and the three-section structure.","Item 2 is one email, no exploit. Item 3 decides the page budget, which decides how much of the replication section survives.","Close: the 8 Sep plan had drafts in October; we are a month ahead, and the remaining work is editorial."]; let i=0;
 function fit(){const s=Math.min(innerWidth/1920, innerHeight/1080); document.getElementById('stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
 function show(k){i=Math.max(0,Math.min(S.length-1,k)); S.forEach((x,j)=>x.classList.toggle('on',j===i)); document.getElementById('cur').textContent=i+1; document.getElementById('ntext').textContent=N[i]||''; location.hash='s'+(i+1);}
 addEventListener('resize',fit); fit();
