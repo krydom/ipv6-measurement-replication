@@ -216,6 +216,7 @@ DNS 链 + MX 三层就绪度 ✅（`dns_chain.py` → `results/dns_readiness/`�
 **合作者（lsh）2026-09-21**：候选 #15 供需缺口 ✅（A24：用户侧 × 网站 AAAA ρ=0.60，日本供需比 0.27，意/韩网站侧反超）、
 #13 IP→ASN ✅（A25：Cloudflare 发布十国 65% 的 AAAA 首页；本土 AS 上的站 AAAA 率 11% vs 外来 47%，韩国本土 0%；`results/asn/`）｜
 **各国本地轮已取消（2026-09-21 导师决定，含中国境内轮）**｜
-下一步：收 IPv6-only 实验结果（A23）→ 分析收口与作图 → 论文撰写；导师要求文献锚定的深挖（候选见 roadmap §四.3）｜
+**IMC 2026 投稿稿第一版 ✅ 2026-10-06**（`docs/paper/imc2026/`：模仿原论文结构，ACM sigconf 双盲 12 页含参考文献，主线 B 为主 + A 复现 + C 客户端视角；`tectonic main.tex` 可编译）｜
+下一步：导师定主线/投稿目标 → 按反馈改稿、核对参考文献、Cloudflare 披露；导师要求文献锚定的深挖（候选见 roadmap §四.3）｜
 作者已于 2026-09-03 回信（VirusTotal + 爬虫源码，见 `docs/correspondence.md`），我方已回复并追问 VT 细节 ｜
 **路线图：`docs/roadmap.md`**。

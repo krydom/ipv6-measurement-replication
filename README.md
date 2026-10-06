@@ -80,6 +80,7 @@ Python 3.10+；测量端 `playwright + dnspython + tldextract`（setup 脚本自
 - [x] DNS 链 + MX 三层就绪度 ✅ 2026-09-19（`dns_chain.py` → `dns_readiness_report.py`，`results/dns_readiness/`）— 韩国 59.5% 头部域名 IPv6-only 解析不到；
       有 AAAA 的站 6.1% 解析不到；MX 有 AAAA 45% > 网页 31%（A22）
 - 会议决策清单：`docs/meetings/2026-09-19-analysis-candidates.md`
+- [x] IMC 2026 投稿稿第一版 ✅ 2026-10-06 — `docs/paper/imc2026/`（ACM 双栏双盲，12 页含参考文献；`tectonic main.tex`）
 - ~~[ ] 各国本地轮（中国 = 本人境内；其余 8 国出口待定）~~ ❌ 取消 2026-09-21（导师决定）
 - [x] 纵向分析（`longitudinal.py`：四点轨迹、平衡面板转移矩阵、噪声基线、死亡归类、流失偏差）
 - [ ] 比较分析与论文撰写
