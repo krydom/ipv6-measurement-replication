@@ -1,5 +1,7 @@
 # IMC 2026 投稿稿（docs/paper/imc2026/）
 
+> 2026-10-10：定位改为**课程报告**，不投稿、不发表（因此不通知 Cloudflare）。排版保持不变。
+
 模仿原论文（Thottungal Valapu & Heidemann, IMC '25）的结构与写法，按 IMC 的投稿要求写成的完整一版：
 ACM `acmart` sigconf 双栏、双盲（`review,anonymous`，作者栏匿名）、含 Ethical Considerations 节与附录。
 IMC 2026 CFP：正文 + 图表 ≤ 13 页，参考文献与附录不限页；投稿时需声明 artifact 可用性。
@@ -31,9 +33,20 @@ Table 7 ← `results/dns_readiness/`；Table 8 ← `results/ipv6only/`。
 ## 投稿前待办
 
 1. 作者/机构（现为 Anonymous），去掉 `nonacm`、填 `\acmConference` 等 ACM 元数据（camera-ready 时）。
-2. 参考文献逐条核对（尤其 Zirngibl 2023 的会议、Ruth 2022 的标题/DOI、Streibelt 2023 页码）。
-3. Cloudflare 披露：§10 写了"intend to notify"，投稿前需真的发出或改措辞。
+2. ~~参考文献逐条核对~~ ✅ 2026-10-10（修正 Bajpai DOI、Streibelt/Zembruzki 作者、Ruth 标题、Zeber 作者名、中国两份政策文件拆分）。
+3. ~~Cloudflare 披露~~ 课程报告不发表，不通知；§10 相关句已删。
 4. AS209242 的"产品档位"解释仍是猜测（脚注已注明）。
 5. Table 2 的 "Users on IPv6" 列与 Fig. 3 的用户侧来源日期要与 `data/external/user-side-ipv6-20260921/SOURCE.md` 对齐。
 6. artifact 声明：选 full / partial（原论文数据受 DUA 限制不能再分发 → partial）。
-7. 页数仍有 ~2 页余量：可补 A18 软失败 2xx-only 敏感性（附录 C 目前只列状态码分布）与 C 线两张次要图。
+7. ~~A18 软失败 2xx-only 敏感性~~ ✅ 2026-10-10 已算（附录 C 第二张表；十国 full 10.1→7.3%，美国 10.5→4.7%）。C 线两张次要图仍未画。
+
+## 2026-10-10 数字核对（只改与数据/来源明显不符之处，结构与行文保持原样）
+
+对照 `results/`、`data/processed/*/site_classification.csv`、代码与引用原文逐条核对后的更正：
+韩国本土托管 0/5,900 → 2/5,195（NAVER Cloud 注册在新加坡，算外国）；俄罗斯"本土占多数"→ 与 Cloudflare 大致持平；
+解析失败 vs 不可达"一个量级"（6.1% vs 0.5%，分母不同）→ 约 4 倍（6.1% vs 1.5%）；TLS 探测"两天"→ 每次运行一次；
+IPv6-only 两轮间隔 5 小时 → 2–4 小时；IPv4-only 对照组 3.6% → 1.0%（955 个对照）；摘要"98% partial 正文不变"→ 加载成功者中 98% 保留至少一半正文；
+CloudFront（原论文：默认开启）与 Cloudflare 关闭 IPv6（官方文档：仅 Enterprise 可关，partial 接入 apex 无 IPv6 → 改为上界）；
+原论文数据为 DUA 申请获得（非公开发布）；伦理节加载次数（最多 5 次首页尝试 / 10 次页面加载）；
+另有若干 http 补测前的旧值（一致率 98.5%、96.3%、77%、81.8% 等）、Table 1 首轮日期（Nov 2024）、Table 2 分母（99.4k）、
+印度前三阻塞者、"three-scope labels for 280k" → 264k 等。未改动的待人处理项（opt-out 记录、功能性阻塞者类别重算、Playwright 版本）保持原文。
