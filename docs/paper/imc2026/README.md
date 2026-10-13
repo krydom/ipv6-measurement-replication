@@ -1,6 +1,7 @@
 # IMC 2026 投稿稿（docs/paper/imc2026/）
 
-> 2026-10-10：定位改为**课程报告**，不投稿、不发表（因此不通知 Cloudflare）。排版保持不变。
+> 2026-10-10：定位改为**课程报告**，不投稿、不发表（因此不通知 Cloudflare）。
+> 2026-10-13：去掉审稿行号与匿名设置（`review,anonymous`），作者栏暂时留空；正文做了一轮语言修改（去破折号与口号式短句，数字、结构不变）。
 
 模仿原论文（Thottungal Valapu & Heidemann, IMC '25）的结构与写法，按 IMC 的投稿要求写成的完整一版：
 ACM `acmart` sigconf 双栏、双盲（`review,anonymous`，作者栏匿名）、含 Ethical Considerations 节与附录。
