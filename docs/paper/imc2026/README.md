@@ -31,6 +31,28 @@ IMC 2026 CFP：正文 + 图表 ≤ 13 页，参考文献与附录不限页；投
 Table 5 ← `results/structure/.../platforms*.csv`；Table 6 ← `results/*/summary_by_country.csv`；
 Table 7 ← `results/dns_readiness/`；Table 8 ← `results/ipv6only/`。
 
+## 作者与分工（2026-11-10 写入 tex 的 Author Contributions 节）
+
+作者：**Ruiyang KONG**（krydom@g.ecc.u-tokyo.ac.jp）、**Sihao LIU**（邮箱待补），均为东京大学硕士生；导师 Daishi KONDO 是否署名待定（tex 中留了注释行）。
+
+| 工作 | 负责人 | 对应仓库产出 |
+|---|---|---|
+| 目标数据集：十国 CrUX 榜单 + Chinaz 补充、档位/flags 标注、10 万站核对 | Ruiyang | `code/dataset/`、`docs/dataset/`、`code/common/dataset_rules.py` |
+| 测量机：ConoHa VPS 置备、测量礼仪说明页与 opt-out 邮箱、防火墙/安全组、Drive 归档 | Ruiyang | `scripts/setup_vantage.sh`、`scripts/backup_run.sh`、`docs/vantage-runbook.md` |
+| 爬虫：Playwright 测量程序（入口协议、www 回退、判定阶梯、驱动自愈、IPv6-only 模式） | Ruiyang | `code/measurement/measure.py`、`verify_failures.py`、`plan_supplement.py`、`scripts/setup_ipv6only.sh` |
+| 全部浏览器轮次：Tranco 固定/新队列、十国轮及递补、http 补测、www 敏感性、IPv6-only 实验 | Ruiyang | `data/raw/*`、`results/<run>/` |
+| 原论文复现与校验（P=R=100%）、与原作者通信（爬虫配置、VirusTotal） | Ruiyang | `code/analysis/validate_original.py`、`docs/correspondence.md` |
+| 三层口径分类器、纵向/队列对照、依赖分类（VT 学术 API + 兜底链）与依赖报告 | Ruiyang | `classify.py`、`longitudinal.py`、`cohort_compare.py`、`categorize_deps.py`、`dependency_report.py` |
+| 结构分析（Cloudflare 前置/主动关闭、平台化、apex 陷阱、反事实排序、组织类型）、DNS 链 + MX、IPv6-only 报告 | Ruiyang | `structure_report.py`、`dns_chain.py`、`dns_readiness_report.py`、`ipv6only_report.py`，findings A1–A23 |
+| 本稿第一版全文（2026-10-06） | Ruiyang | `main.tex` v1 |
+| 住宅网第二 vantage 失败站复核（三轮，一致率 94.7–97.9%） | Sihao | `data/raw/*/failure_verdicts_jp-home.csv`，findings A7 |
+| 供需缺口：用户侧 IPv6（APNIC/Google/Radar）× 网站侧 | Sihao | `supply_demand.py`、`results/supply_demand/`，findings A24 |
+| IP→origin AS 归因（RouteViews RIB + pyasn）：本土/外来、托管商 AAAA 率、阻塞者按组织 | Sihao | `asn_report.py`、`results/asn/`，findings A25 |
+| 论文图（10 张）与三条主线初稿 | Sihao | `paper_figures.py`、`figures/paper_*`、`docs/paper/draft-{A,B,C}-*.md` |
+| 本稿事实核对（对照 results/ 修正数字与表述）与语言润色（2026-10-10/13） | Sihao | `main.tex` v2 |
+| 导师会议：进展简报、幻灯片、讲稿，**会上由 Sihao 汇报** | Sihao | `docs/meetings/2026-09-08-*`、`2026-09-22-*` |
+| 审稿、修改 | 两人 | — |
+
 ## 投稿前待办
 
 1. 作者/机构（现为 Anonymous），去掉 `nonacm`、填 `\acmConference` 等 ACM 元数据（camera-ready 时）。

@@ -22,6 +22,20 @@
 
 \title{IPv6 by Proxy: A Non-Binary View of Web IPv6 Adoption Across Ten Countries}
 
+\author{Ruiyang Kong}
+\email{krydom@g.ecc.u-tokyo.ac.jp}
+\affiliation{\institution{The University of Tokyo}\city{Tokyo}\country{Japan}}
+
+\author{Sihao Liu}
+\email{} % TODO: Sihao's university address
+\affiliation{\institution{The University of Tokyo}\city{Tokyo}\country{Japan}}
+
+%% TODO (decide with the advisor): list Prof.\ Daishi Kondo as an author / supervisor.
+%\author{Daishi Kondo}
+%\affiliation{\institution{The University of Tokyo}\city{Tokyo}\country{Japan}}
+
+\renewcommand{\shortauthors}{Kong and Liu}
+
 
 \begin{abstract}
 Web-side IPv6 adoption is usually reported as the share of popular sites whose home page has an AAAA record. Thottungal Valapu and Heidemann recently showed that this binary view hides a large intermediate group: in the Tranco top-100k, 42\% of home pages are IPv6-enabled, but only 12.6\% of sites load every resource from a host with an AAAA record. We reimplemented their classification, checked that it reproduces their published labels site for site, and re-measured their list in 2026. We then extended the study in three ways: to the 10,000 most-visited sites in each of ten countries; from DNS records to actual IPv6 connections, IPv6-only name resolution and a browser with IPv4 disabled; and to the question of who decides a site's IPv6 status. The national lists differ widely (\full{} ranges from 19.1\% in India to 2.6\% in Russia), and much of this difference does not come from website operators. Cloudflare originates 65\% of the IPv6-enabled home pages across the ten lists (88\% in Korea). Sites hosted on domestic networks have AAAA records 11\% of the time, against 47\% for sites on foreign networks; in Korea, only 2 of the 5,195 domestically hosted sites have one. A single Cloudflare hostname without an AAAA record keeps 5,243 Tranco sites from being \full{}, and fixing it would raise the global \full{} rate from 15.7\% to 22.0\%. From the client side, the AAAA record is an imperfect guide in both directions. 59.5\% of Korea's top domains cannot be resolved by an IPv6-only resolver, and 13\% of \full{} sites fail to load in an IPv6-only browser, mostly because the bare domain has no AAAA record. On the other hand, 98\% of the \partialv{} sites that do load keep at least half of their visible text, because what fails is mostly advertising, tracking and bot-challenge code. We suggest reporting adoption on domestic networks and per-layer readiness alongside the usual headline number.
@@ -448,6 +462,20 @@ Structured second-level domains reveal the organisation type in five of our coun
 \section{Conclusion}
 
 The non-binary classification asks whether every organisation a page depends on supports IPv6. Asking who those organisations are turns a table of national adoption rates into a fairly short list of companies. In most of the countries we studied, web IPv6 largely comes from outside: one CDN originates nearly two thirds of the IPv6-enabled home pages people visit, site-building platforms decide for roughly another tenth of sites, and the hosting and DNS operators that countries run themselves have barely started. Government sites in countries with a mandate are the main exception. Seen from an IPv6-only client, the AAAA record overstates reachability at the address bar and overstates breakage inside the page. We plan to release the pipeline, the three-scope labels for 264k site measurements and the blocking-host ranking, so that future measurements can start from the organisations rather than from individual sites.
+
+\section*{Author Contributions}
+\label{sec:contrib}
+Both authors are master's students at The University of Tokyo and designed the study together with their advisor. The division of work was as follows.
+
+\textbf{Ruiyang Kong} built the target lists (the ten CrUX-derived national lists with the Chinaz supplement, the rank-tier and flag annotations, and the audit of the 100k-site dataset) and the measurement infrastructure: the Japanese vantage point (provisioning, the notice page and opt-out contact required by measurement ethics), the Playwright-based crawler with its entry-protocol, \texttt{www} fallback, failure-ladder and self-healing logic, and the three-scope classifier. He ran all browser campaigns (Tranco fixed and fresh cohorts, the ten national lists and their refills, the IPv6-only client experiment) and the DNS-chain and MX walks; validated the classifier against the original authors' published data and corresponded with them about the crawler configuration and VirusTotal categorisation; obtained the VirusTotal academic licence and built the dependency-categorisation pipeline and fallback chain; and wrote the longitudinal, cohort-comparison, dependency, structure (Cloudflare fronting, opt-out, platformisation, apex trap, counterfactual ranking), DNS-readiness and IPv6-only analyses (\S\ref{sec:replication}--\S\ref{sec:deps}, \S\ref{sec:client} except the attribution data, \S\ref{sec:mandates}). He wrote the first full draft of this report.
+
+\textbf{Sihao Liu} ran the residential second vantage point in Japan and the second-vantage verification of all loading failures on the three campaigns (\S\ref{sec:method}, failure ladder); collected the user-side adoption data from APNIC, Google and Cloudflare Radar and wrote the supply--demand analysis (\S\ref{sec:countries}, Figure~\ref{fig:supply}); built the IP-to-origin-AS attribution from the RouteViews RIBs with pyasn, including the domestic/foreign split, the hoster-level AAAA rates and the blocker-by-organisation tables (\S\ref{sec:proxy}, Tables~\ref{tab:origin}--\ref{tab:native}, Figure~\ref{fig:asn}); produced the figures from the result tables (\texttt{paper\_figures.py}); wrote the three candidate storyline drafts from which this report's structure was chosen; fact-checked the draft against the result tables and cited sources and did the final language pass; and prepared and presented the progress reports and slides at the advisor meetings.
+
+Both authors reviewed and edited the manuscript.
+
+\begin{acks}
+We thank Sulyab Thottungal Valapu and John Heidemann for releasing their data and for answering our questions about their crawler configuration and categorisation method, and VirusTotal for the academic API licence.
+\end{acks}
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{refs}
