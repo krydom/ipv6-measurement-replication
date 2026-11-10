@@ -33,7 +33,7 @@ Table 7 ← `results/dns_readiness/`；Table 8 ← `results/ipv6only/`。
 
 ## 作者与分工（2026-11-10 写入 tex 的 Author Contributions 节）
 
-作者：**Ruiyang KONG**（krydom@g.ecc.u-tokyo.ac.jp）、**Sihao LIU**（邮箱待补），均为东京大学硕士生；导师 Daishi KONDO 是否署名待定（tex 中留了注释行）。
+作者：**Ruiyang KONG**、**Sihao LIU**（同一单位：The University of Tokyo，不列邮箱），均为东京大学硕士生；导师 Daishi KONDO 是否署名待定（tex 中留了注释行）。
 
 | 工作 | 负责人 | 对应仓库产出 |
 |---|---|---|
