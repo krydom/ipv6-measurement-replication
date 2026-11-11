@@ -1,0 +1,121 @@
+provider,country,sites,aaaa_pct
+Cloudflare AS13335,Japan,1080,72.3
+Cloudflare AS13335,China,1076,88.2
+Cloudflare AS13335,Korea,1937,86.7
+Cloudflare AS13335,USA,3236,76.9
+Cloudflare AS13335,Germany,2758,77.0
+Cloudflare AS13335,India,3199,81.8
+Cloudflare AS13335,France,3243,81.9
+Cloudflare AS13335,Italy,2881,80.7
+Cloudflare AS13335,UK,4421,78.0
+Cloudflare AS13335,Russia,353,85.6
+Cloudflare AS209242,Japan,23,73.9
+Cloudflare AS209242,China,9,22.2
+Cloudflare AS209242,Korea,32,18.8
+Cloudflare AS209242,USA,829,32.7
+Cloudflare AS209242,Germany,83,59.0
+Cloudflare AS209242,India,83,45.8
+Cloudflare AS209242,France,105,66.7
+Cloudflare AS209242,Italy,50,64.0
+Cloudflare AS209242,UK,313,31.3
+Cloudflare AS209242,Russia,45,24.4
+Amazon AS16509,Japan,3258,12.2
+Amazon AS16509,China,174,27.6
+Amazon AS16509,Korea,1563,6.5
+Amazon AS16509,USA,1345,22.5
+Amazon AS16509,Germany,863,32.4
+Amazon AS16509,India,2195,27.7
+Amazon AS16509,France,742,23.6
+Amazon AS16509,Italy,996,21.0
+Amazon AS16509,UK,1478,20.0
+Amazon AS16509,Russia,18,5.6
+Amazon AS14618,Japan,8,0.0
+Amazon AS14618,China,6,16.7
+Amazon AS14618,Korea,11,0.0
+Amazon AS14618,USA,521,2.3
+Amazon AS14618,Germany,4,0.0
+Amazon AS14618,India,39,0.0
+Amazon AS14618,France,8,0.0
+Amazon AS14618,Italy,13,0.0
+Amazon AS14618,UK,30,0.0
+Amazon AS14618,Russia,2,0.0
+Google Cloud AS396982,Japan,194,6.7
+Google Cloud AS396982,China,21,0.0
+Google Cloud AS396982,Korea,65,3.1
+Google Cloud AS396982,USA,260,3.1
+Google Cloud AS396982,Germany,143,14.7
+Google Cloud AS396982,India,172,5.2
+Google Cloud AS396982,France,176,4.5
+Google Cloud AS396982,Italy,266,5.6
+Google Cloud AS396982,UK,166,2.4
+Google Cloud AS396982,Russia,6,0.0
+Microsoft AS8075,Japan,151,15.2
+Microsoft AS8075,China,20,50.0
+Microsoft AS8075,Korea,102,9.8
+Microsoft AS8075,USA,624,22.6
+Microsoft AS8075,Germany,168,33.9
+Microsoft AS8075,India,262,7.3
+Microsoft AS8075,France,174,22.4
+Microsoft AS8075,Italy,231,22.1
+Microsoft AS8075,UK,801,23.5
+Microsoft AS8075,Russia,7,0.0
+Akamai AS20940,Japan,237,27.4
+Akamai AS20940,China,81,56.8
+Akamai AS20940,Korea,58,48.3
+Akamai AS20940,USA,281,61.9
+Akamai AS20940,Germany,231,70.6
+Akamai AS20940,India,146,83.6
+Akamai AS20940,France,194,71.6
+Akamai AS20940,Italy,229,43.2
+Akamai AS20940,UK,175,66.3
+Akamai AS20940,Russia,4,75.0
+Fastly AS54113,Japan,121,24.0
+Fastly AS54113,China,24,25.0
+Fastly AS54113,Korea,26,26.9
+Fastly AS54113,USA,506,43.3
+Fastly AS54113,Germany,119,21.8
+Fastly AS54113,India,53,45.3
+Fastly AS54113,France,156,30.8
+Fastly AS54113,Italy,94,28.7
+Fastly AS54113,UK,258,41.9
+Fastly AS54113,Russia,7,14.3
+DigitalOcean AS14061,Japan,0,
+DigitalOcean AS14061,China,4,0.0
+DigitalOcean AS14061,Korea,8,0.0
+DigitalOcean AS14061,USA,78,1.3
+DigitalOcean AS14061,Germany,44,9.1
+DigitalOcean AS14061,India,170,3.5
+DigitalOcean AS14061,France,38,7.9
+DigitalOcean AS14061,Italy,79,0.0
+DigitalOcean AS14061,UK,152,2.0
+DigitalOcean AS14061,Russia,10,10.0
+OVH AS16276,Japan,6,0.0
+OVH AS16276,China,10,20.0
+OVH AS16276,Korea,7,0.0
+OVH AS16276,USA,23,8.7
+OVH AS16276,Germany,94,7.4
+OVH AS16276,India,50,12.0
+OVH AS16276,France,2150,13.9
+OVH AS16276,Italy,458,14.6
+OVH AS16276,UK,77,10.4
+OVH AS16276,Russia,19,10.5
+Hetzner AS24940,Japan,1,0.0
+Hetzner AS24940,China,2,50.0
+Hetzner AS24940,Korea,1,0.0
+Hetzner AS24940,USA,3,66.7
+Hetzner AS24940,Germany,1402,30.0
+Hetzner AS24940,India,79,3.8
+Hetzner AS24940,France,64,20.3
+Hetzner AS24940,Italy,435,10.3
+Hetzner AS24940,UK,53,15.1
+Hetzner AS24940,Russia,70,12.9
+Hostinger AS47583,Japan,1,100.0
+Hostinger AS47583,China,5,60.0
+Hostinger AS47583,Korea,15,86.7
+Hostinger AS47583,USA,4,50.0
+Hostinger AS47583,Germany,15,40.0
+Hostinger AS47583,India,587,66.1
+Hostinger AS47583,France,57,50.9
+Hostinger AS47583,Italy,51,52.9
+Hostinger AS47583,UK,19,36.8
+Hostinger AS47583,Russia,8,50.0

@@ -217,6 +217,7 @@ DNS 链 + MX 三层就绪度 ✅（`dns_chain.py` → `results/dns_readiness/`�
 #13 IP→ASN ✅（A25：Cloudflare 发布十国 65% 的 AAAA 首页；本土 AS 上的站 AAAA 率 11% vs 外来 47%，韩国本土 0%；`results/asn/`）｜
 **各国本地轮已取消（2026-09-21 导师决定，含中国境内轮）**｜
 **IMC 2026 投稿稿第一版 ✅ 2026-10-06**（`docs/paper/imc2026/`：模仿原论文结构，ACM sigconf 双盲 12 页含参考文献，主线 B 为主 + A 复现 + C 客户端视角；`tectonic main.tex` 可编译）｜
-下一步：导师定主线/投稿目标 → 按反馈改稿、核对参考文献、Cloudflare 披露；导师要求文献锚定的深挖（候选见 roadmap §四.3）｜
+**报告按导师反馈修订 ✅ 2026-11-11**（lsh；近藤老师意见：停留在描述层面，要补「为什么」和「意味着什么」）：解释性分析 `insights_report.py` → `results/insights/`（findings A26–A30：托管方解释站点 AAAA 方差 36.7% vs 国家 6.9%，十国差异 70% 是托管构成；固定队列新开 IPv6 的站 69% 在 Cloudflare、IPv6 不是棘轮；最弱环 q = 0.866；apex 陷阱 = 记录级默认值效应）；**更正：反事实「修一个 Cloudflare 主机 +6 点」98.5% 是爬虫拿到的挑战页（403），2xx 页面上无单点（A29）**；`main.tex` 16 页，修订说明见 `docs/paper/imc2026/README.md` 文末 ｜
+下一步：导师会议当面听具体意见 → 定稿；纵向转移归因（候选 #14）仍需原论文数据 ｜
 作者已于 2026-09-03 回信（VirusTotal + 爬虫源码，见 `docs/correspondence.md`），我方已回复并追问 VT 细节 ｜
 **路线图：`docs/roadmap.md`**。

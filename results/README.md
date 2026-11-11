@@ -17,4 +17,7 @@
   IPv6 提供者排名、最大托管商 × IPv6 开通率、无 AAAA 第三方主机按 ASN（`asn_report.py`，输入 resources.csv + site_classification.csv + `data/external/routeviews-*/`）
 - `supply_demand/<run>/` — 供需缺口：网站侧 AAAA/full 率 vs 用户侧 IPv6 采用率（APNIC / Google / Cloudflare Radar 三源中位数），缺口、供需比、相关
   （`supply_demand.py`，输入 summary_by_country.csv + `data/external/user-side-ipv6-*/`；图 `figures/supply_demand_<run>.{pdf,png}`）
+- `insights/<run>/` — 解释性分析（回应导师 2026-11 的反馈，不做新测量）：托管方 vs 国家的方差分解（η²）、Kitagawa 分解（托管构成 / 就绪度）、
+  最弱环模型 q^(n−1)、apex 陷阱按落地网络、固定队列新获得 / 失去 AAAA 的站在谁的网络上、用户侧 × 网站侧各成分、反事实在 2xx 页面上的稳健性
+  （`insights_report.py`，输入 site_classification.csv + `results/asn/` + `results/structure/` + `results/supply_demand/` + resources.csv）
 - `longitudinal/`、`cohort_compare/`、`original_paper_validation/` — 纵向、队列对照、原论文校验报告

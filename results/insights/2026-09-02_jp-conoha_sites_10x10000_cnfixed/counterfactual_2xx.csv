@@ -1,0 +1,3 @@
+run,loaded,loaded_2xx,full_n,full_2xx_n,full_pct,full_pct_2xx,partial,challenge_blocker_sites,challenge_sole_blocker_sites,sole_4xx_pct,sole_3hosts_pct,flips_all_k1,full_all_k1,flips_2xx_k1,full_2xx_k1,flips_all_k10,full_all_k10,flips_2xx_k10,full_2xx_k10,flips_all_k100,full_all_k100,flips_2xx_k100,full_2xx_k100,top_host_2xx,single_blocker_pct_all,single_blocker_pct_2xx
+ten_countries,99448,79621,10044,5831,10.1,7.32,20593,3669,3299,98.6,98.1,3299,13.42,224,7.6,4168,14.29,884,8.43,5731,15.86,2367,10.3,ad.doubleclick.net,30.4,16.9
+tranco_2026,82887,61335,12980,7766,15.66,12.66,24849,5669,5224,98.5,97.8,5224,21.96,281,13.12,6096,23.01,938,14.19,7722,24.98,2456,16.67,ad.doubleclick.net,34.7,17.4

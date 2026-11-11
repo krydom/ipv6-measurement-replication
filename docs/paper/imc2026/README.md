@@ -1,6 +1,7 @@
 # IMC 2026 投稿稿（docs/paper/imc2026/）
 
 > 2026-10-10：定位改为**课程报告**，不投稿、不发表（因此不通知 Cloudflare）。
+> 2026-11-11：**按导师（近藤老师）反馈修订**——报告「停留在描述层面」，要补「为什么会这样」和「这对 IPv6 普及意味着什么」。详见文末「2026-11-11 修订」一节。
 > 2026-10-13：去掉审稿行号与匿名设置（`review,anonymous`），作者栏暂时留空；正文做了一轮语言修改（去破折号与口号式短句，数字、结构不变）。
 
 模仿原论文（Thottungal Valapu & Heidemann, IMC '25）的结构与写法，按 IMC 的投稿要求写成的完整一版：
@@ -26,7 +27,8 @@ IMC 2026 CFP：正文 + 图表 ≤ 13 页，参考文献与附录不限页；投
 
 ## 数字出处
 
-全部取自 `docs/findings.md`（A1–A25、C1–C11）与 `results/`；未新算任何数。
+全部取自 `docs/findings.md`（A1–A25、C1–C11）与 `results/`；10 月的版本未新算任何数。**2026-11-11 修订新增的数字**全部来自
+`code/analysis/insights_report.py` → `results/insights/<run>/`（findings A26–A30），见文末。
 关键表：Table 2 ← `results/2026-09-02_.../country_report.md` + `results/structure/`；Table 3–4 ← `results/asn/`；
 Table 5 ← `results/structure/.../platforms*.csv`；Table 6 ← `results/*/summary_by_country.csv`；
 Table 7 ← `results/dns_readiness/`；Table 8 ← `results/ipv6only/`。
@@ -73,3 +75,48 @@ CloudFront（原论文：默认开启）与 Cloudflare 关闭 IPv6（官方文�
 原论文数据为 DUA 申请获得（非公开发布）；伦理节加载次数（最多 5 次首页尝试 / 10 次页面加载）；
 另有若干 http 补测前的旧值（一致率 98.5%、96.3%、77%、81.8% 等）、Table 1 首轮日期（Nov 2024）、Table 2 分母（99.4k）、
 印度前三阻塞者、"three-scope labels for 280k" → 264k 等。未改动的待人处理项（opt-out 记录、功能性阻塞者类别重算、Playwright 版本）保持原文。
+
+## 2026-11-11 修订：回应导师反馈（补「为什么」和「意味着什么」）
+
+导师（近藤老师）看过 2026-11-10 版后的意见：定量分析很多，但整篇停留在描述层面，没有分析结果为什么出现、对 IPv6 普及意味着什么。
+本次修订不做新测量，只把已有的站点级结果按「机制」重新拆开（`code/analysis/insights_report.py` → `results/insights/`），并据此重写解释与讨论。
+编译结果 **16 页**（11-10 版 13 页；正文约 13.5 页）。
+
+### 新增的解释（每条 = 机制 + 证据 + 含义）
+
+| # | 见解 | 关键证据 | 位置 |
+|---|---|---|---|
+| 1 | **IPv6 跟着托管网络走，不跟着站长或国家走**（默认值效应） | 站点级「有无 AAAA」的方差：国家解释 6.9%，托管分组解释 36.7%（5 倍），加上国家只多 2.2 点；十国之间 70% 的方差来自「站点托管在哪」，30% 来自「同类网络在该国的就绪度」（Kitagawa 分解）；日本站：Cloudflare 上 72% / Amazon 上 12% / 本土网络 2% | §3.7、§6.1、新图 `paper_hosting`（Fig. 4） |
+| 2 | **用户侧不会把内容侧拉上来** | 用户侧 × 本土 AS 上的 AAAA 率 ρ = 0.19；过渡技术保证 IPv4-only 站不丢访客，成本落在接入网；日本接入侧是「改成默认」后才从 <1% 涨到约一半（JPNIC/APNIC 2018） | §5 |
+| 3 | **增长也走同一条路；IPv6 不是棘轮** | 固定队列 13 个月：4,541 站新获得 AAAA（69% 在 Cloudflare）、2,804 站失去（12.5% 在 Cloudflare），净增 1,737 | §4 |
+| 4 | **full 是最弱环属性** | 2xx 页面上 P(full) = q^(n−1)，q = 0.866，分档拟合良好；页面复杂度解释各国「AAAA 站中 full 占比」r = 0.80；21 个主机的页面 full 概率 6%，要到一半需 q = 0.966 | §7.2 |
+| 5 | **「修一个主机名 full +6 点」是挑战页造成的**（对原稿结论的更正） | 唯一阻塞者是 `hagen.challenges.cloudflare.com` 的站，98.6%（十国榜 3,299 站）/ 98.5%（Tranco）主文档为 4xx、98% 恰好 3 个主机 = Cloudflare 给数据中心爬虫的挑战页；只看 2xx 页面，最好的单个主机只加 0.3–0.4 点，100 个主机加 3–4 点 | §7.3、重画的 `paper_counterfactual`（Fig. 8） |
+| 6 | **IPv6-only 客户端卡在入口而不是页面里；apex 陷阱 = 记录级的默认值效应** | www 走 CNAME 自动拿到 AAAA，裸域名要手工加一条：落地在 Cloudflare 的站陷阱率 16%，Amazon 46% / Fastly 50% / Akamai 56% / Microsoft 73%；1,253 个陷阱站的 apex 指向 Shopify 的固定 IPv4 | §8.2–8.4 |
+| 7 | **强制令 = 对范围内的站改了默认值** | 韩国 NIRS 274 站 0.4%、印度 NIC 284 站 1.8%；中国政令到了政府/运营商/教育网，没到私有云（阿里 7.5%、腾讯 6.8%） | §9 |
+
+§10 改名为「What the Results Mean for IPv6 Adoption」，按上述见解重写（采用单位是中介而不是站点；需求不会完成迁移；进口的 IPv6 真实但窄；
+full 是最弱环指标；入口层最要紧；该找谁）；局限单列为 §11。摘要、引言（新增「What we find and what it means」段）、结论同步重写。
+
+### 对原稿结论的更正（需要两位作者都确认）
+
+- **反事实**：摘要、§7.3、§10 里「修 Cloudflare 一个主机名，Tranco full 15.7% → 22.0%」原来被读成「一家公司一条 DNS 记录就能 +6 点」。核查后这 5,243 个站
+  几乎全是爬虫被拦时拿到的挑战页，不是站点自己的页面。数字本身保留（它是全部已加载页面上的实测结果），解读改为：(a) 测量上，云上爬虫会把挑战页当成站点；
+  (b) IPv6 上，被挑战的 IPv6-only 访客会拿到一个依赖 IPv4-only 主机的页面。`paper_counterfactual` 图 (b) 由「按组织」换成「只看 2xx 页面」。
+- **partial 的构成**：十国榜 16%、Tranco 21% 的 partial 站是挑战页；2xx 页面上 functional 占比 62–63%（原 69–70%），单阻塞者占比 17%（原 30–35%）。已写进 §7.1 和 §11。
+- **full 的纵向增长**：固定队列 2xx 页面上 2026 年 full 为 11.1%（全部页面 14.6%）；非 2xx 页面的站 AAAA 率 51%，所以真实值在两者之间。§4 加了这条提醒，原句未删。
+  首页 AAAA 的增长不受影响。
+
+### 新增 / 改动的文件
+
+- `code/analysis/insights_report.py`（新）→ `results/insights/<run>/report.md` + CSV；§4（apex）与 §7（反事实）要读 `data/raw/<run>/resources.csv`，`--skip-raw` 可跳过。
+  Tranco 新队列的本机 raw 是 http 补测前的版本，覆盖 24,606 / 24,849 个 partial 站（所以脚本里是 5,224 站，正文沿用结构报告的 5,243）。
+- `code/analysis/paper_figures.py`：新增 `hosting`；`counterfactual` 重画（两个面板：全部页面 / 仅 2xx 页面）。
+- `refs.bib`：新增 9 条（Nikkhah & Guérin ToN 2016；Johnson & Goldstein Science 2003；Kitagawa JASA 1955；Kawabata APNIC Blog 2018；RFC 7597；RFC 6333；
+  Shopify / Route 53 / Cloudflare CNAME flattening 文档）。其中 Kitagawa 的 DOI 未填；三条文档类引用的访问日期为 2026-11。
+- Author Contributions 的 Sihao Liu 段末加了一句说明本次修订的内容——**措辞请两位作者确认**。
+
+### 留给会议 / 之后
+
+- 候选 #14（纵向转移归因）仍未做：需要原论文三轮的依赖数据（不在这台机器上）。做了它才能回答「partial → full 是第三方补了 AAAA 还是页面变了」。
+- 挑战页问题的根治办法是从住宅网或带浏览器指纹的爬虫重测一个样本；本稿只做了 2xx 过滤。
+- 篇幅比 11-10 版多 3 页。若要压回去，可以移到附录的描述性段落：§4 Loading failures、§5 Entry conventions、§8.2 Mail、§7.3 National ecosystems。

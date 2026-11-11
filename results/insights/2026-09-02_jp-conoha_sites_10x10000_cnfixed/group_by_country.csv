@@ -1,0 +1,41 @@
+country,group,sites,share_pct,aaaa_pct
+Japan,Cloudflare,1103,11.1,72.3
+China,Cloudflare,1085,12.0,87.6
+Korea,Cloudflare,1969,19.8,85.6
+USA,Cloudflare,4065,40.7,67.9
+Germany,Cloudflare,2841,28.4,76.5
+India,Cloudflare,3282,33.0,80.9
+France,Cloudflare,3348,33.5,81.4
+Italy,Cloudflare,2931,29.3,80.4
+UK,Cloudflare,4734,47.3,74.9
+Russia,Cloudflare,398,4.0,78.6
+Japan,US clouds/CDNs,4170,42.1,13.7
+China,US clouds/CDNs,443,4.9,35.4
+Korea,US clouds/CDNs,1883,19.0,8.9
+USA,US clouds/CDNs,3815,38.2,25.1
+Germany,US clouds/CDNs,1634,16.3,36.6
+India,US clouds/CDNs,3072,30.9,29.1
+France,US clouds/CDNs,1532,15.3,28.7
+Italy,US clouds/CDNs,2135,21.4,20.2
+UK,US clouds/CDNs,3152,31.5,24.4
+Russia,US clouds/CDNs,48,0.5,14.6
+Japan,Domestic,4230,42.7,2.3
+China,Domestic,6050,67.1,27.5
+Korea,Domestic,5195,52.4,0.0
+USA,Domestic,1897,19.0,3.8
+Germany,Domestic,4727,47.3,22.4
+India,Domestic,1608,16.1,2.3
+France,Domestic,4135,41.4,10.9
+Italy,Domestic,3031,30.3,11.5
+UK,Domestic,969,9.7,6.5
+Russia,Domestic,8164,81.8,3.8
+Japan,Other foreign,411,4.1,4.6
+China,Other foreign,1436,15.9,18.2
+Korea,Other foreign,873,8.8,6.8
+USA,Other foreign,208,2.1,8.7
+Germany,Other foreign,802,8.0,23.3
+India,Other foreign,1995,20.0,22.3
+France,Other foreign,983,9.8,21.3
+Italy,Other foreign,1893,18.9,11.3
+UK,Other foreign,1148,11.5,9.1
+Russia,Other foreign,1372,13.7,3.9

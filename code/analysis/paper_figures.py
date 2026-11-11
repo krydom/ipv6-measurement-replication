@@ -6,7 +6,10 @@ Usage:  .venv/bin/python code/analysis/paper_figures.py [--only name,name]
 Outputs figures/paper_<name>.{pdf,png}:
   trajectory        balanced-panel four-point full/partial/v4only (Draft A Fig. 2)
   country_scopes    ten countries: AAAA composition + full under scopes A/B/C (A Fig. 3)
-  counterfactual    cumulative full vs hosts fixed, Tranco fresh + ten countries; org-level inset (A Fig. 4 / B Fig. 5)
+  counterfactual    cumulative full vs hosts fixed, Tranco fresh + ten countries: all loaded pages vs 2xx pages only
+                    (the first step on all pages is Cloudflare's bot-challenge page; needs results/insights/)
+  hosting           AAAA rate by hosting network, one dot per country + each country's gap split into hosting mix
+                    and readiness (results/insights/, insights_report.py)
   deps_vs_class     full rate and home-AAAA rate by dependency-count bin (B Fig. 4)
   aaaa_by_class     AAAA rate of third-party dependencies by category (A Fig. 5)
   optout            Cloudflare-fronted sites with IPv6 switched off, per country (B Fig. 3)
@@ -139,49 +142,92 @@ def fig_country_scopes():
 
 
 # ---------------------------------------------------------------- 3 counterfactual
+INS = RES / "insights" / RUN10
+CC = {"Japan": "JP", "China": "CN", "Korea": "KR", "USA": "US", "Germany": "DE", "India": "IN", "France": "FR",
+      "Italy": "IT", "UK": "UK", "Russia": "RU"}
+
+
 def fig_counterfactual():
-    def curve(run):
+    base2 = pd.read_csv(INS / "counterfactual_2xx.csv").set_index("run")
+    g2 = pd.read_csv(INS / "counterfactual_2xx_greedy.csv")
+
+    def curve_all(run):
         g = pd.read_csv(RES / "structure" / run / "counterfactual_greedy.csv"); g = g[g.scope == "ALL"]
         s = summary(run); base, meas = s.dns_full.sum(), s.measured.sum()
-        k = [0] + g.k.tolist(); y = [base / meas * 100] + ((base + g.cumulative_flipped) / meas * 100).tolist()
-        return k, y, g, base, meas
-    def orgs(run):
-        o = pd.read_csv(RES / "structure" / run / "counterfactual_org.csv"); o = o[o.scope == "ALL"].head(5)
-        s = summary(run); base, meas = s.dns_full.sum(), s.measured.sum()
-        return o.org.tolist(), [base / meas * 100] + ((base + o.cumulative_flipped) / meas * 100).tolist()
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(10, 3.8), gridspec_kw={"width_ratios": [1.5, 1], "wspace": 0.3}); fig.patch.set_facecolor(SURF)
-    for run, col, name in [(RUNTR, C1, "Tranco top-100k (2026-08)"), (RUN10, C2, "ten national top-10k lists")]:
-        k, y, g, base, meas = curve(run)
-        ax.plot(k, y, color=col, lw=2, label=name)
-        ax.scatter([0, 1], [y[0], y[1]], color=col, s=30, zorder=3, edgecolor=SURF)
-        ax.text(1.8, y[1], f"{y[1]:.1f}  after fixing {g.iloc[0].host}", va="center", fontsize=7.5, color=TEXT2)
-        ax.text(-1.5, y[0], f"{y[0]:.1f}", va="center", ha="right", fontsize=7.5, color=TEXT2)
-        ax.text(101, y[-1], f"{y[-1]:.1f}", va="center", ha="left", fontsize=7.5, color=TEXT2)
-    ax.set_xlim(-8, 108); ax.set_xlabel("IPv4-only hostnames given an AAAA record, greedy order")
-    ax.set_ylabel("IPv6-full rate (%)"); ax.set_ylim(8, 28)
-    ax.legend(loc="lower right", frameon=False, fontsize=8, labelcolor=TEXT2)
-    ax.set_title("(a) One hostname does most of the work", loc="left", fontsize=9.5)
-    tidy(ax, xgrid=False, ygrid=True)
+        return [0] + g.k.tolist(), [base / meas * 100] + ((base + g.cumulative_flipped) / meas * 100).tolist(), g.iloc[0].host
 
-    names, ytr = orgs(RUNTR); _, y10 = orgs(RUN10)
-    steps = ["baseline"] + names
-    x = range(len(steps))
-    ax2 = bx
-    ax2.plot(x, ytr, color=C1, lw=2, marker="o", markersize=5, markeredgecolor=SURF)
-    ax2.plot(x, y10, color=C2, lw=2, marker="o", markersize=5, markeredgecolor=SURF)
-    for xi, (a, b) in enumerate(zip(ytr, y10)):
-        if xi == 0:
-            ax2.text(xi - 0.12, a, f"{a:.1f}", ha="right", va="center", fontsize=7.5, color=TEXT2)
-            ax2.text(xi - 0.12, b, f"{b:.1f}", ha="right", va="center", fontsize=7.5, color=TEXT2)
-        else:
-            ax2.text(xi, a + 0.5, f"{a:.1f}", ha="center", fontsize=7.5, color=TEXT2)
-            ax2.text(xi, b - 1.1, f"{b:.1f}", ha="center", fontsize=7.5, color=TEXT2)
-    ax2.set_xlim(-0.7, len(steps) - 0.6)
-    ax2.set_xticks(list(x)); ax2.set_xticklabels(steps, rotation=30, ha="right", fontsize=8)
-    ax2.set_ylim(8, 28); ax2.set_xlabel("organisations fixed, cumulative")
-    ax2.set_title("(b) By organisation", loc="left", fontsize=9.5)
-    tidy(ax2, xgrid=False, ygrid=True)
+    def curve_2xx(key):
+        b, g = base2.loc[key], g2[g2.run == key]
+        return ([0] + g.k.tolist(), [b.full_2xx_n / b.loaded_2xx * 100] + ((b.full_2xx_n + g.cumulative_flipped) / b.loaded_2xx * 100).tolist(),
+                g.iloc[0].host)
+
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.8), sharey=True, gridspec_kw={"wspace": 0.1}); fig.patch.set_facecolor(SURF)
+    series = [(RUNTR, "tranco_2026", C1, "Tranco top-100k (2026-08)"), (RUN10, "ten_countries", C2, "ten national top-10k lists")]
+    for ax, which in zip(axes, ("all", "2xx")):
+        for run, key, col, name in series:
+            k, y, first = curve_all(run) if which == "all" else curve_2xx(key)
+            ax.plot(k, y, color=col, lw=2, label=name)
+            ax.scatter([0, 1], [y[0], y[1]], color=col, s=30, zorder=3, edgecolor=SURF)
+            ax.text(-1.5, y[0], f"{y[0]:.1f}", va="center", ha="right", fontsize=7.5, color=TEXT2)
+            ax.text(101, y[-1], f"{y[-1]:.1f}", va="center", ha="left", fontsize=7.5, color=TEXT2)
+            if which == "all":
+                ax.text(1.8, y[1] - 0.15, f"{y[1]:.1f}  after {first}\n(Cloudflare's bot-challenge page)", va="top", fontsize=7.5, color=TEXT2)
+            else:
+                ax.text(2.5, y[1] - 0.9, f"{y[1]:.1f}  after {first}", va="top", fontsize=7.5, color=TEXT2)
+        ax.set_xlim(-9, 109); ax.set_ylim(5, 27)
+        ax.set_xlabel("IPv4-only hostnames given an AAAA record, greedy order")
+        tidy(ax, xgrid=False, ygrid=True)
+    axes[0].set_ylabel("IPv6-full rate (%)")
+    axes[1].legend(loc="upper right", frameon=False, fontsize=8, labelcolor=TEXT2)
+    axes[0].set_title("(a) All loaded pages", loc="left", fontsize=9.5)
+    axes[1].set_title("(b) Only pages whose main document returned 2xx", loc="left", fontsize=9.5)
     save(fig, "counterfactual")
+
+
+# ---------------------------------------------------------------- 3b hosting vs country
+def fig_hosting():
+    g = pd.read_csv(INS / "group_by_country.csv")
+    kg = pd.read_csv(INS / "kitagawa.csv").sort_values("gap_pp").reset_index(drop=True)
+    groups = ["Cloudflare", "US clouds/CDNs", "Domestic", "Other foreign"]
+    names = {"Cloudflare": "Cloudflare", "US clouds/CDNs": "Amazon, Google, Microsoft,\nAkamai, Fastly",
+             "Domestic": "Networks registered in\nthe site's own country", "Other foreign": "Other foreign networks"}
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(10, 3.9), gridspec_kw={"width_ratios": [1.2, 1], "wspace": 0.5}); fig.patch.set_facecolor(SURF)
+    tot = g.sites.sum()
+    for i, grp in enumerate(groups):
+        d = g[(g.group == grp) & (g.sites >= 100)]
+        y = len(groups) - 1 - i
+        pooled = (g[g.group == grp].aaaa_pct * g[g.group == grp].sites).sum() / g[g.group == grp].sites.sum()
+        ax.hlines(y, d.aaaa_pct.min(), d.aaaa_pct.max(), color=GRID, lw=4, zorder=1)
+        ax.scatter(d.aaaa_pct, [y] * len(d), s=46, color=C1, edgecolor=SURF, linewidth=1.2, zorder=3)
+        ax.vlines(pooled, y - 0.2, y + 0.2, color=TEXT, lw=1.4, zorder=4)
+        ax.text(pooled, y - 0.27, f"all ten {pooled:.0f}", ha="center", va="top", fontsize=7.5, color=TEXT2)
+        lo, hi = d.loc[d.aaaa_pct.idxmin()], d.loc[d.aaaa_pct.idxmax()]
+        ax.text(lo.aaaa_pct - 1.5, y + 0.02, f"{CC[lo.country]} {lo.aaaa_pct:.0f}", ha="right", va="center", fontsize=7.5, color=TEXT2)
+        ax.text(hi.aaaa_pct + 1.5, y + 0.02, f"{CC[hi.country]} {hi.aaaa_pct:.0f}", ha="left", va="center", fontsize=7.5, color=TEXT2)
+        jp = d[d.country == "Japan"]
+        if len(jp) and jp.index[0] not in (lo.name, hi.name):
+            ax.annotate("JP", (jp.aaaa_pct.iloc[0], y), xytext=(0, 9), textcoords="offset points", ha="center", fontsize=7.5, color=TEXT2)
+        names[grp] += f"\n({g[g.group == grp].sites.sum() / tot * 100:.0f}% of sites)"
+    ax.set_yticks(range(len(groups))); ax.set_yticklabels([names[x] for x in reversed(groups)], color=TEXT, fontsize=8)
+    ax.set_xlim(-8, 100); ax.set_ylim(-0.75, len(groups) - 0.45)
+    ax.set_xlabel("sites with a home-page AAAA record (%)")
+    ax.set_title("(a) AAAA rate by the network a site is hosted on; one dot per country", loc="left", fontsize=9.5)
+    tidy(ax)
+
+    y = range(len(kg)); h = 0.36
+    bx.barh([i + h / 2 for i in y], kg.mix_pp, height=h, color=C1, edgecolor=SURF, label="hosting mix: where the sites are hosted")
+    bx.barh([i - h / 2 for i in y], kg.rate_pp, height=h, color=C2, edgecolor=SURF, label="readiness: AAAA rate on the same kind of network")
+    bx.vlines(0, -0.6, len(kg) - 0.4, color=TEXT2, lw=0.8, zorder=2)
+    for i, r in kg.iterrows():
+        bx.text(21.5, i, f"{r.gap_pp:+.1f}", va="center", ha="right", fontsize=7.5, color=TEXT2)
+    bx.text(21.5, len(kg) - 0.4, "total", va="bottom", ha="right", fontsize=7.5, color=TEXT2)
+    bx.set_yticks(list(y)); bx.set_yticklabels(kg.country, color=TEXT)
+    bx.set_xlim(-21, 22); bx.set_ylim(-2.7, len(kg) + 0.35)
+    bx.set_xlabel("percentage points relative to the ten-country AAAA rate")
+    bx.legend(loc="lower left", frameon=False, fontsize=7.5, labelcolor=TEXT2, handlelength=1.2, borderaxespad=0.1)
+    bx.set_title("(b) Each country's gap to the ten-country rate, split in two", loc="left", fontsize=9.5)
+    tidy(bx)
+    save(fig, "hosting")
 
 
 # ---------------------------------------------------------------- 4 deps vs class
@@ -376,6 +422,7 @@ def fig_web_vs_mx():
 
 
 FIGS = {"trajectory": fig_trajectory, "country_scopes": fig_country_scopes, "counterfactual": fig_counterfactual,
+        "hosting": fig_hosting,
         "deps_vs_class": fig_deps_vs_class, "aaaa_by_class": fig_aaaa_by_class, "optout": fig_optout,
         "ipv6only": fig_ipv6only, "funnel": fig_funnel, "apex_trap": fig_apex_trap, "web_vs_mx": fig_web_vs_mx}
 

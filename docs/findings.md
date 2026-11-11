@@ -174,6 +174,7 @@
   **functional**（script/xhr/fetch/stylesheet/document 类阻塞者且非 ads/analytics → IPv6-only
   客户端下功能会坏）、**decorative**（阻塞者全是广告/统计或仅图片/像素/字体）、
   **unknown**（功能类阻塞者只剩 uncategorized）。
+- **⚠ 2026-11-11（见 A29）**：partial 站里 16–21% 是 Cloudflare 挑战页，全部计入 functional；只看 2xx 页面 functional 为 62–63%。
 - **证据（三轮一致；2026-09-16 VT 全覆盖后终值）**：新队列 partial 24,849 = functional **69.9%** /
   decorative 20.7% / unknown 9.3%；固定队列 70.8 / 20.3 / 8.9；10 国轮 68.8 / 20.2 / 11.1。functional
   partial 占成功站的 **21.0%**（固定 20.8%，10 国轮 14.2%）。分类补全把 unknown 从 ~16% 压到 ~9%，
@@ -251,6 +252,8 @@
 
 ### A14. ✅ 反事实：Cloudflare 一个 A-only 主机名压住了全球榜 5,243 个站——修它一个，full 15.7% → 22.0%
 
+- **⚠ 2026-11-11 更正（见 A29）**：下面第一步升 full 的站 98.5% 是 Cloudflare 给爬虫的挑战页（主文档 403），不是站点自己的页面；
+  只看 2xx 页面时最好的单个主机只加 0.3–0.4 点。数字保留，「一条 DNS 记录 +6 点」的读法不成立。
 - **主张**：把"谁拖后腿"做成可操作的排序：对每个 partial 站取阻塞集合（无 AAAA 的主机，含第一方
   子域），贪心地逐个"修复"能让最多站立刻升 full 的主机。结果极度头部集中。
 - **证据（§10）**：Tranco 新队列修复 `hagen.challenges.cloudflare.com` 一个主机 → **5,243 站升 full**
@@ -488,6 +491,58 @@
 - **数据**：`results/asn/<run>/{summary_by_country,ipv6_providers,hosters_ipv6_rate,blockers_by_asn,site_asn}.csv` + `report.md`；
   图 `figures/asn_providers_<run>.{pdf,png}`（(a) 各国 AAAA 首页按提供者类型构成；(b) 本土 vs 外来 AS 上的站的 AAAA 率）。
   Tranco 两队列同一脚本已跑（证据 2）；`as_country.csv` = AAAA 首页按 AS 注册国。
+
+### A26. ✅ 站点有没有 AAAA，托管方比国家更能解释（5 倍）；十国差异的 70% 是「托管构成」
+
+- **主张**：国别差异的主要来源不是各国站长的行为，而是各国站点托管在谁的网络上，以及那个网络的默认值。
+- **证据（`insights_report.py` §1–2，10 国轮 98,767 个有 IPv4 origin AS 的成功站；托管四分组 = Cloudflare / 美系云与 CDN（Amazon、Google、Microsoft、
+  Akamai、Fastly）/ 本土网络 / 其他外来网络，各国同一口径）**：站点级「首页有无 AAAA」的方差，国家解释 **6.9%**，托管分组 **36.7%**，origin AS 45.5%；
+  在托管分组之上加国家只多 2.2 点。各组 AAAA 率在十国间的范围：Cloudflare 68–88%、美系云 9–37%、本土 0–28%、其他外来 4–23%。
+  Kitagawa 分解（各国 AAAA 率与十国合并值 31.0% 之差 = 构成效应 + 就绪度效应）：十国之间构成效应占方差 **70%**、就绪度 30%。
+  英 +13.8 = +15.8 / −2.1；美 +7.1 = +11.9 / −4.8；印 +9.4 = +7.8 / +1.7（靠 Cloudflare）；德 +9.2 = +0.6 / +8.6、中 +2.7 = −10.8 / +13.5（靠本土网络）；
+  俄 −24.2 = −18.2 / −6.0（没有 CDN）；日 −16.0 = −8.1 / −7.9、韩 −11.7 = −5.2 / −6.5（两头都亏）。日本站：Cloudflare 上 72%、Amazon AS16509 上 12%、本土网络 2%。
+- **含义**：同一批站长在不同默认值下结果完全不同 → 采用的「单位」是中介而不是站点；与原论文在云服务级别的结论（默认开的服务采用率高）一致，这里推到国家层面并量化。
+  注意是核算分解不是因果估计（在意 IPv6 的站长可能主动选了有 IPv6 的托管方）。
+- **数据**：`results/insights/<run>/{variance_explained,group_by_country,provider_by_country,kitagawa}.csv`；图 `figures/paper_hosting.{pdf,png}`。
+
+### A27. ✅ IPv6 不是棘轮：固定队列 13 个月里 4,541 站新开、2,804 站关掉；新开的 69% 在 Cloudflare
+
+- **证据（`insights_report.py` §5；Tranco 固定队列 2025-07 与 2026-08 都成功且 2026 有 IPv4 origin AS 的 76,681 站）**：新获得首页 AAAA 4,541 站，
+  2026 年 **68.8%** 在 Cloudflare（一直有 AAAA 的站 70.1%）；失去 AAAA 2,804 站，12.5% 在 Cloudflare、24.7% 在 Amazon（一直 IPv4-only 的站 12.3% / 22.3%）。净增 1,737。
+- **含义**：新开 IPv6 的站长得和老 IPv6 站一样，关掉的长得和 IPv4-only 站一样 → 增长是「加入 / 离开默认开 IPv6 的网络」，不是站长在原有基础设施上开 IPv6。
+  只有 2026 年的托管方数据，不能区分「迁移」和「原地开关」；候选 #14（纵向归因）仍需原论文数据。
+- **数据**：`results/insights/<run>/fixed_cohort_flows.csv`。
+
+### A28. ✅ 最弱环模型：2xx 页面上 P(full) = q^(n−1)，q = 0.866；页面复杂度解释各国「AAAA 站中 full 占比」r = 0.80
+
+- **证据（`insights_report.py` §3；只用主文档 2xx 的页面，因为挑战页会污染 n = 3 这一档，见 A29）**：22,510 个 2xx 且首页有 AAAA 的站，极大似然 q = **0.866**；
+  实测 / 模型：2–5 个主机 70% / 70%，6–10 个 40% / 38%，11–20 个 16% / 14%，21–50 个 0.9% / 2.1%。AAAA 站主机数中位数：美 26、日 23、英 21、法意 17、德印 11、俄 10、韩 9、中 5。
+  只用页面复杂度预测各国「AAAA 站中 full 占比」，与实测 r = **0.80**；印、韩高于预测（q = 0.91 / 0.90），中、德低于预测（0.77 / 0.81）。
+- **含义**：full 率大半在测页面设计。21 个主机的页面（2xx partial 站中位数）full 概率 5.6%；要到一半，q 需 0.966（无 AAAA 主机占比从 13.4% 降到 3.4%）
+  → full 会长期落后于主机级就绪度。A13 的定量版。
+- **数据**：`results/insights/<run>/{weakest_link,full_by_hosts_2xx}.csv`。
+
+### A29. ✅ 更正 A10 / A14：「修一个主机名 full +6 点」里几乎全是 Cloudflare 挑战页；2xx 页面上没有单点
+
+- **主张**：`hagen.challenges.cloudflare.com` 之所以是最大单一阻塞者，是因为数据中心爬虫被 Cloudflare 拦下时拿到的挑战页（主文档 403，恰好加载 3 个主机：
+  站点自己 + challenges.cloudflare.com + 该主机）被当成了站点。它不是这些站自己页面的依赖。
+- **证据（`insights_report.py` §7）**：十国榜唯一阻塞者是该主机的 3,299 站里 **98.6%** 主文档 4xx、98.1% 恰好 3 个主机，2xx 的只有 46 站；Tranco 新队列 5,224 站
+  （本机 raw 为 http 补测前，结构报告为 5,243）里 **98.5%**。挑战页占 partial 站的 16%（十国榜）/ 21%（Tranco）。只看 2xx 页面重做贪心：
+  Tranco full 12.7% → 最好的单个主机（ad.doubleclick.net）13.1% → 10 个 14.2% → 100 个 16.7%；十国榜 7.3% → 7.6% → 8.4% → 10.3%。
+  2xx 页面上 partial 站只有 1 个阻塞者的占 17%（全部页面 30–35%），≥6 个的占一半；functional 占比 62–63%（全部页面 69–70%）。
+- **含义**：(a) 测量：云上爬虫把挑战页当站点，A10 的 functional 占比、A14 的单点反事实、「30–35% 只有 1 个阻塞者」都被它抬高；论文口径的 partial 里有 1/6–1/5 是挑战页。
+  (b) IPv6：结论变窄但仍成立——被挑战的 IPv6-only 访客拿到的页面依赖一个 IPv4-only 主机，站长看不见也修不了。(c) 固定队列 2026 年 full 在 2xx 页面上是 11.1%
+  （全部页面 14.6%），非 2xx 页面的站 AAAA 率 51%，真实值在两者之间 → A5 的「full 加速增长」要带这个区间读；首页 AAAA 的增长不受影响。
+- **数据**：`results/insights/<run>/{counterfactual_2xx,counterfactual_2xx_greedy}.csv`；图 `figures/paper_counterfactual.{pdf,png}`（已重画为 全部页面 / 仅 2xx 两个面板）。
+
+### A30. ✅ apex 陷阱的来源：www 走 CNAME 自动拿到 AAAA，裸域名要手工加一条——记录级的默认值效应
+
+- **证据（`insights_report.py` §4；10 国轮首页有 AAAA 的 30,637 站，陷阱 = apex 有 A 无 AAAA，6,263 站 = 20.4%）**：按落地主机所在网络的陷阱率：Cloudflare **16.0%**、
+  Amazon 46.3%、Fastly 50.1%、Akamai 55.7%、Microsoft 73.2%；传统托管商 Hetzner 4.2%、OVH 9.2%。陷阱站里 45.5% 的 apex 与落地主机不在同一组织的网络上
+  （Akamai 落地的 94.9%）。apex 指向 Shopify 固定地址 23.227.38.0/24 的陷阱站 **1,253**（占陷阱站 20%）；用这个地址的 AAAA 站里 56.3% 没加 AAAA。
+- **机制（文档核对 2026-11-11）**：Shopify 手工接入说明里 apex 用 A 记录 23.227.38.65、AAAA 是单独一步，www 是 CNAME；Route 53 给 CloudFront 的 alias 要为 IPv6 另建一条 AAAA；
+  Cloudflare 自己托管 zone 时对 apex 做 CNAME flattening。→ IPv6「不用动手就有」的地方有，「要多做一步」的地方缺。美英陷阱最多（Shopify 占美 6.4% / 英 11.4% 的站），俄罗斯最少。
+- **数据**：`results/insights/<run>/apex_trap_by_provider.csv`。
 
 ## B. 原论文的边界（公允表述 = 我们的扩展空间）
 
