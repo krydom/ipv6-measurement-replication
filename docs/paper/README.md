@@ -47,4 +47,4 @@
 
 导师要求每人在论文式总结之外各交一份 1–2 页 A4 的个人报告（贡献 / 习得技能 / AI 工具使用）。
 Ruiyang 的版本在 `individual-report/kong_individual_report.tex`（`tectonic` 编译，两页），
-内容与 `imc2026/README.md` 的分工表和 tex 的 Author Contributions 节一致。Sihao 的版本由其本人另写。
+内容与 `imc2026/README.md` 的分工表和 tex 的 Author Contributions 节一致；中文译文 `kong_individual_report_zh.tex`（xeCJK，Noto Sans CJK SC）供自查，不提交给导师。Sihao 的版本由其本人另写。
