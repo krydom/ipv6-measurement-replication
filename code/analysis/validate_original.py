@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""原论文数据离线校验（CLAUDE.md §5.4 用途 1）。
+"""原论文数据离线校验。
 
 用我们 classify.py 的判定逻辑，在原作者发布的 DNS 快照上重算
 full / partial / unavailable / loading-failure，然后：

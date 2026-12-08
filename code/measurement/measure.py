@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """测量引擎：加载首页 → 记录全部请求 → A/AAAA 解析 → IPv6 连通测试 → 每资源一行 CSV。
 
-设计依据 CLAUDE.md §5.2。便携套件：同一份代码在日本 VPS 与各国本地 vantage 上运行。
+测量设置和输入输出见同目录 README.md。
 
 用法：
     python code/measurement/measure.py --targets <sites.csv> --vantage jp-conoha \\

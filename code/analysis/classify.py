@@ -8,7 +8,7 @@
   python code/analysis/classify.py --run-dir data/raw/2026-08-27_jp-conoha_sites_pilot_200 \\
       [--targets <sites.csv>]      # 提供时联结 flags/crux_country_bucket/list_source
 
-分类定义（与 CLAUDE.md §2 对齐）：
+分类定义：
   「首页」= 重定向后的落地主机（final_url 的 host，= 原论文 root_fqdn 语义；
   apex 无 AAAA 但 www. 有的站占 ~9%，按 apex 判会把首页 AAAA 率压低 7pp）。
   「资源域名」= 页面加载的全部主机，**不含**重定向跳（3xx document 的主机），与原论文

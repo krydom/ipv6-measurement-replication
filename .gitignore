@@ -12,7 +12,7 @@ data/external/**
 !data/**/SOURCE.md
 # 【数据入库策略（2026-08-29）】非大文件（<50MB）且非原论文数据 → 都入库同步。
 # 原论文数据（ipv6-nonbinary-adoption-server-*，DUA 禁止再分发）永远不入库。
-# 公开仓库前：按 CLAUDE.md §7 清理（git filter-repo 或另开新公开仓库）。
+# The August 2026 target-list snapshot has a separate provenance record in its SOURCE.md.
 !data/external/ipv6-target-lists-20260827/**
 !data/external/tranco-*/**
 !data/processed/tranco100k_*.csv

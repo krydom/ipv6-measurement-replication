@@ -1,11 +1,12 @@
-# scripts/
+# Collection and archive scripts
 
-运维 / 编排脚本（分析逻辑都在 `code/`，这里只做串接与置备）：
+Run these Bash scripts from the repository root. The [historical replay](../README.md) uses the recorded data and runs directly in Python.
 
-- `setup_vantage.sh` — 新测量点一键置备（幂等）：系统依赖、venv、Playwright/Chromium、防火墙、说明页；
-  用法与新 vantage 清单见 `docs/vantage-runbook.md`
-- `backup_run.sh <run-dir>` — 单个 `data/raw/<run>` 目录打包 + sha256 → Google Drive
-  `gdrive:ipv6-measurement/raw-archives`（拒绝原论文数据目录；约定见 `docs/backup.md`）
-- `vt_daily_loop.sh [MAX_DAYS=30] [MAX_QUERIES=19500]` — VirusTotal 学术配额每日续跑：轮询 `used`
-  计数等 00:00 UTC 重置 → 跑一轮 `code/analysis/categorize_deps.py` → 全部主机覆盖或到天数上限即停。
-  在仓库根目录后台 / tmux 运行；纳入的测量轮 = 脚本内 RUN_DIRS + `data/processed/vt_run_dirs.txt`
+| Script | Purpose |
+|---|---|
+| `setup_vantage.sh` | Provision a dedicated Linux collection host, including Chromium, system packages and the public research notice. |
+| `setup_ipv6only.sh` | Configure the Linux group and IPv4 firewall rule used for the IPv6-only browser experiment. |
+| `backup_run.sh` | Package a project measurement run with a SHA-256 checksum and copy it to the project's configured rclone remote. |
+| `vt_daily_loop.sh` | Resume dependency classification using the project's VirusTotal academic API access. |
+
+For inputs and output paths, see the [collection protocol](../code/measurement/README.md) and the [archived-data instructions](../README.md#inputs-for-additional-analyses).

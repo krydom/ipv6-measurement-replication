@@ -1,22 +1,10 @@
 #!/usr/bin/env python3
-"""Paper figures for docs/paper/draft-{A,B,C}.md — all from CSVs under results/ (no raw data needed).
+"""Generate the course report plots from CSVs under results/.
 
-Usage:  .venv/bin/python code/analysis/paper_figures.py [--only name,name]
+Usage: python code/analysis/paper_figures.py [--only name,name]
 
-Outputs figures/paper_<name>.{pdf,png}:
-  trajectory        balanced-panel four-point full/partial/v4only (Draft A Fig. 2)
-  country_scopes    ten countries: AAAA composition + full under scopes A/B/C (A Fig. 3)
-  counterfactual    cumulative full vs hosts fixed, Tranco fresh + ten countries: all loaded pages vs 2xx pages only
-                    (the first step on all pages is Cloudflare's bot-challenge page; needs results/insights/)
-  hosting           AAAA rate by hosting network, one dot per country + each country's gap split into hosting mix
-                    and readiness (results/insights/, insights_report.py)
-  deps_vs_class     full rate and home-AAAA rate by dependency-count bin (B Fig. 4)
-  aaaa_by_class     AAAA rate of third-party dependencies by category (A Fig. 5)
-  optout            Cloudflare-fronted sites with IPv6 switched off, per country (B Fig. 3)
-  ipv6only          IPv6-only client experiment: main-document load, per-country, resource failures (A Fig. 7 / C Fig. 4)
-  funnel            per-country readiness funnel: resolvable → AAAA → reachable → full → apex OK (C Fig. 1)
-  apex_trap         full/partial sites whose apex has A but no AAAA (C Fig. 5)
-  web_vs_mx         home-page AAAA vs MX AAAA per country (C Fig. 6)
+Available names and input descriptions are listed in figures/README.md.
+Each plot is written to figures/paper_<name>.{pdf,png}.
 """
 import argparse
 from pathlib import Path

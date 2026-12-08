@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pilot 门槛判定报告（CLAUDE.md §5.3 预注册规则）。
+"""Pilot 门槛判定报告（预注册的损耗与成功率规则）。
 
 输入 classify.py 产出的 site_classification.csv，输出 markdown 报告到 results/<run名>/。
 门槛：

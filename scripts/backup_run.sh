@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 把一个测量 run 目录打包 + 校验 + 上传到 Google Drive 归档。
 # 用法：bash scripts/backup_run.sh data/raw/<run目录名>
-# 前提：rclone 已配置 remote「gdrive」（见 docs/backup.md）。
+# Requires an rclone remote named gdrive. See scripts/README.md.
 # ⛔ 原论文数据（ipv6-nonbinary-adoption-server-*）受 DUA 约束，禁止用本脚本上传。
 set -euo pipefail
 RUN_DIR="${1:?用法: backup_run.sh data/raw/<run目录名>}"

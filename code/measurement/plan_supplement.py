@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""递补计划：loading-failure 的站点按序从递补池补位（CLAUDE.md §3）。
+"""递补计划：loading-failure 的站点按序从递补池补位。
 
 规则：只替换「纯失败」站（首页完全没加载出来的）；部分加载(load_incomplete)算已测量。
 每国失败 k 个 → 从该国递补池按 in_country_pos 顺序取前 k 个未用过的。

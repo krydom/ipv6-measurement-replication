@@ -6,7 +6,7 @@
 |---|---|
 | PREDICT ID | `USC-LANDER/ipv6-nonbinary-adoption-server-20241016` |
 | 提供方 | USC/ISI ANT (LANDER) — https://ant.isi.edu/ |
-| 下载 URL | `https://ant.isi.edu/tracedist/GSQWGJrhPdc9j6zZeHUF/ipv6-nonbinary-adoption-server-20241016/` |
+| 数据申请入口 | https://ant.isi.edu/datasets/ipv6/ |
 | 下载日期 | 2026-08-27 |
 | 采集区间 | 2024-10-16 — 2025-07-23 |
 | 体积 | 1,024,311,566 B (~977 MiB)，21 个 CSV |
@@ -73,4 +73,4 @@ Measurement Conference (IMC), Oct. 2025.
 ## 完整性校验
 
 服务器根目录提供 `.shasum` / `.shasum.fsdb` 与 `ls-lR`。
-校验脚本见 `code/common/`（或 `scripts/verify_external_data.sh`）。
+下载后对照数据提供方的校验值检查文件。

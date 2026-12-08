@@ -6,7 +6,7 @@
       data/processed/dep_categories.csv（可选，用于反事实表的类别标注）。
 输出：results/structure/<run>/report.md + 各节 CSV。
 
-各节（对应 docs/findings.md A12–A19）：
+报告各节：
   1 Cloudflare 前置 × IPv6           首页 A 记录落在 Cloudflare 公布网段 → "代理式 IPv6"份额
   2 AAAA 首页的 IPv6 /32 集中度      各国有 AAAA 的站落在哪些前缀（谁在提供 IPv6）
   3 AAAA-but-unreachable 的前缀聚类  不可达站按 /32 分布与该前缀的不可达率

@@ -15,7 +15,6 @@
 |---|---|---|
 | `report/`, `docs/` | `docs/dataset/` | ✅ |
 | `scripts/` | `code/dataset/` | ✅ |
-| `CLAUDE.md` | 仓库根 `CLAUDE.md`（已适配路径） | ✅ |
 | `dataset/`, `sources/`, `intermediate/` | 本目录 | ✅ 临时（2026-08-28 起） |
 
 本目录数据在**私有仓库期间临时入库**以便合作者同步（2026-08-28 决定）；
